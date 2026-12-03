@@ -38,7 +38,7 @@ On 2026-12-03, 58 of the 63 systems resolved to 146 transiting planets or candid
 
 ## Run the survey pipeline
 
-The `ttvsurvey` package runs the workflow. Install it into a virtual environment that has Quicklook, then run the steps in order. Parallel steps default to 30 workers at niceness 18.
+The `ttvsurvey` package runs the workflow. Install it into a virtual environment that has Quicklook, then run the steps in order. Parallel steps default to 30 workers at niceness 18, with one library thread per process. On a shared server, prefix each command with `scripts/limits.sh N`, which also pins the job to N CPUs (at most 30), and pass `--workers N`. Light-curve downloads from MAST fail with HTTP 429 at 30 workers; use about 3 when the cache is empty. Planets that share a host can also read a half-downloaded file on an empty cache; rerun the step to retry them.
 
 ```bash
 uv venv .venv

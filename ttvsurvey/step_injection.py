@@ -19,6 +19,7 @@ import pandas as pd
 from ttvsurvey import lightcurves as lcm
 from ttvsurvey.config import MINUTES_PER_DAY, RESULTS_DIR, SETTINGS
 from ttvsurvey.injection import InjectionSpec, inject
+from ttvsurvey.limits import init_worker
 from ttvsurvey.ranking import false_alarm_rate
 from ttvsurvey.step_timing import ephemeris, first_light_curve, rotation_period, vet
 from ttvsurvey.timing import Ephem, local_visits, time_planet
@@ -125,7 +126,7 @@ def run(workers: int = 24) -> None:
     rng = np.random.default_rng(SETTINGS.seed)
     hosts = sorted(rng.permutation(usable.to_numpy())[:MAX_HOSTS])
     known = {t: g.to_dict("records") for t, g in unique.groupby("tic_id")}
-    with ProcessPoolExecutor(max_workers=workers) as pool:
+    with ProcessPoolExecutor(max_workers=workers, initializer=init_worker) as pool:
         batches = pool.map(
             host_trials, hosts, [known[t] for t in hosts], range(len(hosts))
         )
