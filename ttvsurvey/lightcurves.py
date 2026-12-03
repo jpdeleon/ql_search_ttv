@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -11,12 +12,14 @@ import numpy as np
 from wotan import flatten
 
 from ttvsurvey.config import ROOT, SETTINGS
+from ttvsurvey.downloads import with_backoff
 
 LOG = logging.getLogger(__name__)
 CACHE = ROOT / "cache" / "lightcurves"
 MOMENTUM_DUMP_BIT = 32
 AUTHORS = {"SPOC": 120, "TESS-SPOC": None, "QLP": None}
 TRANSIT_MASK_DURATIONS = 1.5
+CACHE_ONLY = "TTVSURVEY_CACHE_ONLY"  # set inside process-pool workers
 
 
 @dataclass(frozen=True)
@@ -103,7 +106,9 @@ def fetch(tic: int, author: str = "SPOC", cache: Path = CACHE) -> LightCurve | N
         )
     if missing.exists():
         return None
-    result = _download(tic, author)
+    if os.environ.get(CACHE_ONLY):
+        raise LookupError(f"TIC {tic} {author} is not cached; prefetch it first")
+    result = with_backoff(lambda: _download(tic, author))
     if result is None:
         missing.touch()
         return None

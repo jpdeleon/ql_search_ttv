@@ -48,6 +48,7 @@ def test_leads_keeps_a_denominator_from_candidates_to_timed_members(tmp_path, mo
     out = pd.read_csv(tmp_path / "leads_timing.csv", dtype={"gaia_id": str})
     assert out.gaia_id.tolist() == [GAIA]
     assert bool(out.planet_route_pass.iloc[0])
+    assert (tmp_path / "figures" / "leads" / "TIC7.png").stat().st_size > 0
 
 
 def test_time_lead_records_a_missing_file(tmp_path):

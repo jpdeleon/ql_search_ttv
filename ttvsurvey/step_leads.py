@@ -14,6 +14,7 @@ import logging
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import matplotlib
 import numpy as np
 import pandas as pd
 from quicklook import h5io
@@ -23,6 +24,7 @@ from ttvsurvey.limits import init_worker, worker_count
 from ttvsurvey.timing import Ephem, time_planet
 
 LOG = logging.getLogger(__name__)
+matplotlib.use("Agg")
 GALLERY = GALLERY_DIR / "Perren2023"
 MEMBERS = ROOT / "cache" / "members_selected.parquet"
 
@@ -62,6 +64,35 @@ def time_lead(path: str) -> dict:
     return row
 
 
+def figure(path: Path, out: Path) -> Path:
+    """O-C diagram and folded odd/even transits for one saved search."""
+    from matplotlib import pyplot as plt
+
+    saved = h5io.load(str(path))
+    ephem = Ephem(float(saved["period"]), float(saved["T0"]), float(saved["duration"]))
+    time, flux = np.asarray(saved["time_flat"], float), np.asarray(saved["flux_flat"], float)
+    good = np.isfinite(time) & np.isfinite(flux)
+    time, flux = time[good], flux[good]
+    epochs = time_planet(time, flux, ephem).epochs
+    cycle = np.round((time - ephem.t0) / ephem.period).astype(int)
+    hours = (time - ephem.t0 - cycle * ephem.period) * 24
+    fig, (top, bottom) = plt.subplots(2, 1, figsize=(10, 7))
+    top.errorbar(epochs.epoch, epochs.oc_min, epochs.tc_err * 1440, fmt="o", color="#14532d")
+    top.axhline(0, color="grey", lw=0.8)
+    top.set(xlabel="epoch", ylabel="O-C [min]", title=f"TIC {saved['ticid']}  P={ephem.period:.5f} d")
+    for parity, color, label in ((0, "#1e3a8a", "even"), (1, "#9a3412", "odd")):
+        near = (np.abs(hours) < 4 * ephem.duration * 24) & (cycle % 2 == parity)
+        bottom.plot(hours[near], flux[near], ".", ms=2, color=color, label=label)
+    bottom.set(xlabel="hours from linear ephemeris", ylabel="flattened flux")
+    bottom.legend()
+    fig.tight_layout()
+    out.mkdir(parents=True, exist_ok=True)
+    target = out / f"TIC{saved['ticid']}.png"
+    fig.savefig(target, dpi=90)
+    plt.close(fig)
+    return target
+
+
 def _gaia_id(path: Path) -> str:
     parts = path.name.split("_")[0].split("-")
     return parts[-1] if parts[:2] == ["Gaia", "DR2"] else ""
@@ -84,6 +115,9 @@ def run(workers: int = 30) -> None:
     out.to_csv(RESULTS_DIR / "leads_timing.csv", index=False)
     timed = out[out.status == "timed"] if len(out) else out
     passed = timed[timed.planet_route_pass.astype(bool)] if len(timed) else timed
+    paths = {p.name: p for p in matched}
+    for name in passed.file if len(passed) else []:
+        figure(paths[name], RESULTS_DIR / "figures" / "leads")
     funnel = {
         "candidate_files": len(files),
         "matched_young_member": len(matched),

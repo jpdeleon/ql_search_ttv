@@ -15,6 +15,7 @@ import pandas as pd
 from ttvsurvey import lightcurves as lcm
 from ttvsurvey.blends import centroid_offset, odd_even, secondary_depth, trial_account
 from ttvsurvey.config import RESULTS_DIR, SETTINGS
+from ttvsurvey.downloads import with_backoff
 from ttvsurvey.step_timing import ephemeris, first_light_curve
 
 LOG = logging.getLogger(__name__)
@@ -63,7 +64,9 @@ def check(row) -> dict:
         flat = lcm.detrend(lc, [ephem], ephem.duration)
         args = (lc.time, flat, ephem.period, ephem.t0, ephem.duration)
         out.update(odd_even(*args), **secondary_depth(*args))
-        offsets = difference_offsets(int(row.tic_id), row.ra, row.dec, ephem)
+        offsets = with_backoff(
+            lambda: difference_offsets(int(row.tic_id), row.ra, row.dec, ephem)
+        )
         out.update(
             n_difference_sectors=len(offsets),
             centroid_offset_arcsec=float(np.median(offsets)) if offsets else np.nan,

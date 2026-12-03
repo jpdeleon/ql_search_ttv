@@ -38,7 +38,7 @@ On 2026-12-03, 58 of the 63 systems resolved to 146 transiting planets or candid
 
 ## Run the survey pipeline
 
-The `ttvsurvey` package runs the workflow. Install it into a virtual environment that has Quicklook, then run the steps in order. Parallel steps default to 30 workers at niceness 18, with one library thread per process. On a shared server, prefix each command with `scripts/limits.sh N`, which also pins the job to N CPUs (at most 30), and pass `--workers N`. Light-curve downloads from MAST fail with HTTP 429 at 30 workers; use about 3 when the cache is empty. Planets that share a host can also read a half-downloaded file on an empty cache; rerun the step to retry them.
+The `ttvsurvey` package runs the workflow. Install it into a virtual environment that has Quicklook, then run the steps in order. Parallel steps default to 30 workers at niceness 18, with one library thread per process. On a shared server, prefix each command with `scripts/limits.sh N`, which also pins the job to N CPUs (at most 30), and pass `--workers N`. Timing steps first download with at most 4 concurrent requests, backing off on HTTP 429 or 5xx; their worker processes then read only the cache.
 
 ```bash
 uv venv .venv
@@ -75,7 +75,7 @@ One departure from step 4: the release named there (10.5281/zenodo.10779488) car
 
 ### Gallery transit-search leads
 
-The gallery marks 866 saved TLS searches as planet candidates. Their Gaia DR2 identifier equals a selected DR3 member for 834; the other 32 are unresolved. Of the 834, 281 have at least three timed transits and 2 pass the planet route: TIC 32608083 (ocsn79, period 0.80 d, amplitude 43 min) and TIC 245819740 (Hyades, 1.03 d, 106 min). Neither has been inspected or checked for novelty, so neither is ranked. Such large amplitudes at sub-day periods point to variability or an eclipsing binary more than a planet, which is an inference to test (`results/leads_timing.csv`).
+The gallery marks 866 saved TLS searches as planet candidates. Their Gaia DR2 identifier equals a selected DR3 member for 834; the other 32 are unresolved. Of the 834, 281 have at least three timed transits and 2 pass the planet route: TIC 32608083 (ocsn79, period 0.80 d, amplitude 43 min) and TIC 245819740 (Hyades, 1.03 d, 106 min). Neither is a credible transit signal: both folded light curves (`results/figures/leads/`) show continuous periodic variability with no flat baseline, so the timed events are troughs of that variation. This reading of the figures has not been independently checked. Neither is ranked (`results/leads_timing.csv`).
 
 ### Recovery of established TTVs
 
@@ -105,7 +105,7 @@ The gallery marks 866 saved TLS searches as planet candidates. Their Gaia DR2 id
 
 ### Not done
 
-- Transit search of cluster members beyond the saved gallery leads, and inspection of those leads.
+- Transit search of cluster members beyond the saved gallery leads.
 - The injection search is a plain TLS run with one fixed detrending window, not the full Quicklook retry chain, and timing was not repeated at the recovered ephemeris.
 - Controls are matched on depth, magnitude and period, not on sector coverage or variability.
 - An independent human check of the two verdicts in `data/inspection_log.csv`.
