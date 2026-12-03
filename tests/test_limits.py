@@ -38,3 +38,26 @@ def test_init_worker_works_without_torch(monkeypatch):
     limits.init_worker()
 
     assert os.environ["NUMBA_NUM_THREADS"] == "1"
+
+
+def test_worker_count_caps_at_30_and_the_pinned_cpus(monkeypatch):
+    monkeypatch.setattr(os, "sched_getaffinity", lambda pid: set(range(128)))
+    assert limits.worker_count(50) == limits.MAX_WORKERS == 30
+    assert limits.worker_count(0) == 1
+    monkeypatch.setattr(os, "sched_getaffinity", lambda pid: {0, 1, 2, 3})
+    assert limits.worker_count(24) == 4
+
+
+def test_init_worker_sets_niceness_to_exactly_18(monkeypatch):
+    current = {"nice": 5}
+
+    def fake_nice(increment):
+        current["nice"] += increment
+        return current["nice"]
+
+    monkeypatch.setattr(os, "nice", fake_nice)
+    monkeypatch.setitem(sys.modules, "torch", None)
+    limits.init_worker()
+    assert current["nice"] == limits.NICENESS == 18
+    limits.init_worker()
+    assert current["nice"] == 18

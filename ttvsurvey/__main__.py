@@ -15,7 +15,7 @@ LOG = logging.getLogger("ttvsurvey")
 WORKERS = 30
 NICENESS = 18  # shared machine: stay out of the way
 
-STEPS = ("sample", "targets", "inventory", "recovery", "discovery", "inject", "rank", "agol")
+STEPS = ("sample", "targets", "inventory", "recovery", "discovery", "inject", "rank", "blends", "blind", "agol")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -45,6 +45,14 @@ def main(argv: list[str] | None = None) -> None:
         from ttvsurvey import step_injection
 
         step_injection.run(workers=args.workers)
+    elif args.step == "blends":
+        from ttvsurvey import step_blends
+
+        step_blends.run()
+    elif args.step == "blind":
+        from ttvsurvey import step_blind
+
+        step_blind.run(workers=args.workers)
     elif args.step == "agol":
         from ttvsurvey import agol
 

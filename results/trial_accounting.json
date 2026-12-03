@@ -1,0 +1,9 @@
+{
+  "n_planet_tests": 67,
+  "n_visit_tests": 27,
+  "n_trials": 94,
+  "planet_route_false_alarm_rate": 0.03333333333333333,
+  "visit_route_false_alarm_rate": 0.027777777777777776,
+  "expected_false_alarms_empirical": 2.9833333333333334,
+  "bonferroni_alpha": 1.0638297872340426e-05
+}

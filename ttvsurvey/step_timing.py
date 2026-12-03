@@ -14,7 +14,7 @@ from astropy.timeseries import LombScargle
 
 from ttvsurvey import lightcurves as lcm
 from ttvsurvey.config import BTJD_OFFSET, RESULTS_DIR, RUNS_DIR, SETTINGS
-from ttvsurvey.limits import init_worker
+from ttvsurvey.limits import init_worker, worker_count
 from ttvsurvey.timing import Ephem, Timing, local_visits, time_planet
 from ttvsurvey.vetting import correlation, drop_tests, duration_pinned, event_flags
 
@@ -176,7 +176,7 @@ def run(table: pd.DataFrame, name: str, workers: int = 24) -> pd.DataFrame:
     unique = table.drop_duplicates("planet_id")
     hosts = {tic: g.to_dict("records") for tic, g in unique.groupby("tic_id")}
     records, epochs = [], []
-    with ProcessPoolExecutor(max_workers=workers, initializer=init_worker) as pool:
+    with ProcessPoolExecutor(max_workers=worker_count(workers), initializer=init_worker) as pool:
         futures = [pool.submit(process, r, hosts[r["tic_id"]]) for r in unique.to_dict("records")]
         for i, future in enumerate(as_completed(futures), 1):
             record, table_ = future.result()
