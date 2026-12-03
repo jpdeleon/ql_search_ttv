@@ -1,0 +1,78 @@
+# Quicklook survey of transit timing variations in young clusters
+
+The science goal is a **ranked list of previously unreported transit timing variation (TTV) candidates among transiting planets and planet candidates in young Perren2023 clusters**. The unit of discovery is a timing signal on a specific transiting object. A known planet can qualify if its TTVs are new. For each entry, the survey should show which transits departed from a constant period, whether the departures survive an independent reduction, and why another observation would help. Quicklook supplies the single-target search. This repository currently documents the survey design and a recovery pilot. [Quicklook TTV search](https://github.com/jpdeleon/quicklook/blob/4ba01b97d3f901fd547fa968f6aa21254f90dc81/docs/ttv-search.md)
+
+## Survey workflow
+
+1. **Build a planet-level recovery sample from NExScI.** Fetch transiting planets with `ttv_flag=1` from the NASA Exoplanet Archive using the query below. Retain planet names and aliases even when several rows share a TIC. Attach a paper with measured mid-times, epoch conventions and uncertainties to each benchmark. Reserve some systems for a held-out test. Build a control sample matched in cadence, transit depth, sector coverage and stellar variability. A zero or missing archive flag alone cannot establish constant timing. [Archive column definitions](https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html)
+2. **Recover established TTVs first.** Start with TOI-216 c, then test TOI-2202 b and WASP-148 b over the gallery sectors. Run blind to published mid-times, keeping the original TLS period and any aliases. Repeat at the catalog planet ephemeris to distinguish a missed transit train from a timing failure. Score each planet on observed epochs only. Record correct period, usable timings, rejection of a linear ephemeris and agreement with published mid-times as separate outcomes. For the last test, match cycle numbers, put both measurements on BJD (TDB), and report time differences with errors and any shared photometry. [TOI-216 discovery and timing analysis](https://doi.org/10.3847/1538-3881/ab24ba)
+3. **Repeat recovery on young, active hosts.** Start with TOI-6109 b and c in the approximately 75 Myr Alpha Persei cluster. Time each planet separately across sectors 18, 58 and 85. Check for the large late visit of b and compare c at the same visits. Use AU Mic b and c as an independent young moving-group benchmark with published transit tables. Restrict the comparison to overlapping observations. Report young-host recovery separately, including stars where rotation wins the blind search, flares spoil transits, or the time span samples too little of the TTV. [TOI-6109 analysis](https://escholarship.org/uc/item/9vn1j2dr) · [AU Mic observed transit times](https://doi.org/10.1051/0004-6361/202243076)
+4. **Freeze the young-cluster target list.** Use the Perren et al. Unified Cluster Catalogue (UCC) cluster table and its Gaia DR3 member table from the same release. Record the release DOI and checksum. Proposed first-pass cuts are cluster age below 1 Gyr and membership probability at least 0.70. Record age source, units, uncertainty and conflicting estimates. Report the subset below 100 Myr separately. Keep uncertain ages, ambiguous memberships and stars outside these cuts in an audit table. Cross-match Gaia DR3 to TIC with release-aware identifiers, epoch-corrected coordinates, separation and competing matches. Preserve Gaia IDs as strings or 64-bit integers throughout. One star can have several proposed memberships. [Perren et al. 2023](https://doi.org/10.1093/mnras/stad2826) · [Versioned UCC release](https://doi.org/10.5281/zenodo.10779488) · [UCC membership selection](https://ucc.ar/faq/)
+5. **Inventory transit signals and TESS coverage.** Join members to confirmed planets, TOIs/CTOIs and gallery transit-search products. Seed one run per known ephemeris. For other members with photometry, search stitched sectors for transit trains, starting with gallery TLS leads and then the remaining eligible members. Vet the underlying transit before interpreting its timing. Record searched and usable sectors, cadence, pipeline, aperture, quality mask, actual period grid, predicted epochs in coverage and losses to gaps. Keep an explicit denominator from cluster members through stars searched, signals found and planets with enough timed epochs. [ExoFOP-TESS](https://exofop.ipac.caltech.edu/tess/) · [MAST TESS holdings](https://archive.stsci.edu/missions-and-data/tess)
+6. **Time transits and calibrate the search.** Fit each mid-time and a weighted linear ephemeris. For epoch E, compute O−C = observed mid-time − (T₀ + E × P). Inspect `ttv_pvalue`, `ttv_pvalue_robust` (drop the worst timing), `ttv_beta`, `ttv_detected_raw`, the vetted `ttv_detected` and alternate cycle counts. Quicklook's flattened-light-curve test requires both p-values below 0.001 and applies period, rotation-alias and median transit S/N checks. For active stars also examine raw-flux local fits, injection-calibrated visit errors and `ttv_local_visit_pvalue`. Record which test selected each candidate. Inject constant-period and variable-time transits into real cluster light curves before detrending. Vary amplitude, modulation period, orbital period, depth and rotation phase across representative cadences and baselines. Run the same searches and retries on injections and controls. Report recovery and false-alarm counts with denominators in each bin. Freeze run settings and selection criteria before inspecting discovery rankings.
+7. **Vet the surviving timing signals.** Inspect individual transits in raw, flattened and independently reduced flux. Mark partial ingress/egress, spot crossings, flares, overlapping planets, momentum dumps and sector edges. Compare O−C with stellar rotation phase, fitted depth, duration and local slope. Repeat after dropping suspect epochs and whole visits where enough visits remain. Resolve period harmonics and competing cycle counts. Check odd/even depths, secondary eclipses, neighboring stars, difference images and centroids for binaries or blends. Archive the rationale for retaining or rejecting each signal.
+8. **Check novelty and rank for follow-up.** Search NExScI, ExoFOP and the timing literature using the host aliases, planet designation and period. Log the date and references for each check. Keep published recoveries, ambiguous associations and unresolved false positives in separate tables. Rank the survivors by the rule below and publish the timing measurements alongside the shortlist.
+
+## Fetch the NExScI positive controls
+
+Run this from the survey checkout. The composite table gives one row per planet. Use the referenced solution in the Archive's `ps` table or the timing paper to obtain a mutually consistent epoch, period, uncertainties and time standard before a targeted fit. Keep the full positive-control set when selecting the young subset because archive stellar ages can be missing.
+
+```bash
+mkdir -p catalog
+curl --fail --show-error --silent --get 'https://exoplanetarchive.ipac.caltech.edu/TAP/sync' \
+  --data-urlencode 'query=select pl_name,hostname,tic_id,ttv_flag,st_age,pl_orbper,pl_tranmid,pl_trandur from pscomppars where tran_flag=1 and ttv_flag=1 order by pl_name' \
+  --data-urlencode 'format=csv' -o catalog/nexsci_transiting_ttv.csv
+```
+
+The query returned **498 planet rows** when checked on 2026-12-03, including both TOI-216 signals, TOI-2202 b, both TOI-6109 planets and both AU Mic planets. Save the retrieval date, query and checksum with each snapshot. Use the broader transiting-planet and candidate catalogs at the discovery stage so the flag does not preselect the result. [NExScI TAP service](https://exoplanetarchive.ipac.caltech.edu/docs/TAP/usingTAP.html)
+
+## Run Quicklook on the benchmarks
+
+Use the Quicklook environment with the `ql` executable. From the survey checkout, give each target, planet and reduction its own output directory. The first example searches for the transit period. The second supplies a linear ephemeris for a spotted host and withholds its individual transit times. The six ephemeris values are mid-time and uncertainty, period and uncertainty, and duration and uncertainty. Here the epoch is full BJD (TDB), period is in days, and the 1.75-hour duration and 0.2-hour uncertainty are supplied in days. The latter pair are starting estimates from the Quicklook example. [Quicklook installation](https://github.com/jpdeleon/quicklook/blob/main/docs/installation.md) · [Quicklook benchmark examples](https://github.com/jpdeleon/quicklook/blob/4ba01b97d3f901fd547fa968f6aa21254f90dc81/docs/ttv-search.md)
+
+```bash
+mkdir -p runs/TOI-216/blind runs/TOI-6109/b
+ql run --name TOI-216 --sectors 1,2,3,4,5,6 --exptime 120 \
+  --window-length 1 --ttv-search --save --outdir runs/TOI-216/blind
+ql run --name TOI-6109 --sectors 18,58,85 --exptime 120 --ttv-search \
+  --custom-ephem 2458791.0538 0.001 5.690476 0.00001 0.0729167 0.0083333 \
+  --save --outdir runs/TOI-6109/b
+```
+
+For a new member with a plausible transit train, use the first command with its TIC, actual sectors, available cadence and a detrending window suited to its transit duration. Inspect `*_tls.h5`, the summary PNG, `*_ttv.png` and `*_ttv_transits.png` when produced. Save the exact command, Quicklook revision, input product IDs and logs. Record a failed fit or unavailable light curve explicitly.
+
+## What the gallery already establishes
+
+The local gallery root is `/ut2/jerome/github/research/project/tql-gallery/gallery`. These paths are relative to that root.
+
+| Gallery input | How to use it |
+| --- | --- |
+| `benchmarks/05_ttv/{targets,expected,scores}.csv` and `results/*_tls.h5` | Reuse the control manifest and real photometry. The saved blind scores flag TOI-216 c. They miss TOI-1130, WASP-148, TOI-2202 and TOI-6109 in the listed sectors. The host flag is repeated on planet rows, so check the fitted period before crediting a planet. |
+| `young_planets/ttv/young_hosts_50d_results.csv` | Compare the biweight and notch runs by TIC and sector. For K2-264 both recover a roughly 0.71-day peak off the catalog period. The biweight run times ten events. Count these as a period mismatch. Check the actual TLS grid maximum, which can be much shorter than the configured 50 days. |
+| `Perren2023/*.batch`, cluster ID lists, cluster subdirectories and `Perren2023_vetted.csv` | Recover prior targets, sectors, files and transit-vetting notes. Some batch commands label identifiers Gaia DR2 and use per-sector TGLC. Resolve the DR2/DR3 mapping against UCC, then stitch compatible observations. Filter cache files and deduplicate by star, planet, sector and extraction. A gallery PC disposition is a lead for transit inspection. |
+
+### Recovery pilot on saved photometry
+
+On 2026-12-03 we reran the timing stage of Quicklook revision `4ba01b9` on the gallery's `benchmarks/05_ttv/results` HDF5 light curves. For the first three rows, take finite `time_flat, flux_flat` pairs and the saved TLS `period, T0, duration` from the JSON `_scalar_data` attribute. Apply `fit_transit_times`, inflate its errors with `red_noise_beta` and `inflate_errors`, then call `ttv_statistics`. Amplitude below is half the peak-to-peak O−C about the fitted linear ephemeris. These are timing-stage measurements using archived reductions. Fresh downloads, a new TLS search and a comparison of individual mid-times against the published tables are outside this pilot.
+
+| Object and TESS sectors | Timing result | Interpretation |
+| --- | --- | --- |
+| TOI-216 c, S1–6 | 5 transits, amplitude 10.25 min, p = 8.9 × 10⁻²⁴, drop-worst p = 1.5 × 10⁻⁹ | Recovers the known timing signal on the outer planet. |
+| TOI-2202 b, S94–96 | 5 transits, amplitude 3.18 min, p = 0.00031, drop-worst p = 0.13 | Correct orbital period. The robust test misses the known TTV in this window. |
+| WASP-14 b, S50 | 6 transits, amplitude 0.81 min, p = 0.079, drop-worst p = 0.90 | Gallery comparison star passes a linear ephemeris over this sector. |
+| TOI-6109 b, S18/58/85 | Visit offsets +6 ± 8, +170 ± 4 and +18 ± 1.5 min from the input ephemeris, respectively | Targeted raw-flux timing recovers the late S58 transits missed by blind TLS. |
+
+For the TOI-6109 row, call `run_local_ttv(time_raw, flux_raw, 5.690476, 1791.0538, 1.75/24)` on the saved TIC 384984325 product with default injections and seed. The arrays use BTJD (BJD TDB − 2457000). Multiply the usable visits' fitted offsets and calibrated errors by 1440 for minutes. These visit offsets use the supplied ephemeris. The first three rows use a refitted line, so their amplitudes have a different reference.
+
+## Ranked survey product
+
+Publish one candidate row per transiting object. Require a credible transit on the matched cluster member, a documented novelty check, and timing evidence that passes the frozen planet-level or visit-level criteria. For the visit-level route, require at least three usable visits to test departure from a fitted line and calibrate its threshold on the young controls. Use the following proposed ordering, fixed before opening the discovery sample.
+
+| Priority | Evidence |
+| --- | --- |
+| 1 — follow up first | The timing departure survives event-level vetting and an independent extraction or external timing data. Multiple visits support the interpretation, the host membership is secure, and the cycle assignment is resolved. |
+| 2 — obtain another visit | The timing departure survives vetting, but the evidence spans a single visit, an independent extraction is unavailable, or viable cycle counts predict different future transit windows. State which observation would distinguish them. |
+
+Within each tier, sort by the empirically estimated false-alarm rate for comparable controls (lowest first), then number of independent visits (highest first), then TIC and planet ID. Record the control counts and uncertainty, including an upper limit for zero observed false alarms. Apply the same trial accounting across planets, search windows, reductions and both timing tests.
+
+The candidate CSV should include rank, TIC/Gaia/planet IDs, cluster, age and membership probability with sources, sectors and cadence, timed/covered epoch counts, reference ephemeris and time standard, O−C amplitude and units, both p-values, local visit evidence, cycle alternatives, tier, novelty references, vetting notes and the next useful observing window with uncertainty. Link to the light curves, O−C diagram and individual transit panels. Deliver a companion epoch table with observed mid-time in BJD (TDB), error, O−C, depth, duration, sector, quality flags and rejection reason. Publish benchmark recoveries, misses, selection counts and sensitivity with the shortlist, including an empty shortlist if no new candidate qualifies.
