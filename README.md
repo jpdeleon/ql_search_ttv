@@ -1,6 +1,6 @@
 # Quicklook survey of transit timing variations in young clusters
 
-The science goal is a **ranked list of previously unreported transit timing variation (TTV) candidates among transiting planets and planet candidates in young Perren2023 clusters**. The unit of discovery is a timing signal on a specific transiting object. A known planet can qualify if its TTVs are new. For each entry, the survey should show which transits departed from a constant period, whether the departures survive an independent reduction, and why another observation would help. Quicklook supplies the single-target search. This repository currently documents the survey design and a recovery pilot. [Quicklook TTV search](https://github.com/jpdeleon/quicklook/blob/4ba01b97d3f901fd547fa968f6aa21254f90dc81/docs/ttv-search.md)
+The science goal is a **ranked list of previously unreported transit timing variation (TTV) candidates among transiting planets and planet candidates in young Perren2023 clusters**. The unit of discovery is a timing signal on a specific transiting object. A known planet can qualify if its TTVs are new. For each entry, the survey should show which transits departed from a constant period, whether the departures survive an independent reduction, and why another observation would help. Quicklook supplies the single-target search. This repository holds the survey design, the `ttvsurvey` pipeline and its first results. **The first pass found no new TTV candidate**; see [Results and limitations](#results-and-limitations-2026-12-03). [Quicklook TTV search](https://github.com/jpdeleon/quicklook/blob/4ba01b97d3f901fd547fa968f6aa21254f90dc81/docs/ttv-search.md)
 
 ## Survey workflow
 
@@ -51,6 +51,8 @@ uv pip install -p .venv -e ../quicklook pyarrow pytest pytest-cov
 .venv/bin/python -m ttvsurvey discovery   # steps 6-7: timing and automated vetting
 .venv/bin/python -m ttvsurvey inject      # step 6: injections and false alarms
 .venv/bin/python -m ttvsurvey rank        # steps 7-8: second reduction, figures, ranking
+.venv/bin/python -m ttvsurvey blind       # step 6: blind period search of the injections
+.venv/bin/python -m ttvsurvey blends      # step 7: blend checks and trial accounting
 .venv/bin/python -m ttvsurvey agol        # review benchmark targets
 .venv/bin/python -m pytest
 ```
@@ -58,6 +60,53 @@ uv pip install -p .venv -e ../quicklook pyarrow pytest pytest-cov
 Step 8 ranks a signal only when it appears in both review logs, `data/inspection_log.csv` (`planet_id,credible_transit,vetting_ok,notes`) and `data/novelty_log.csv` (`planet_id,checked_date,previously_reported,references,notes`). Outputs are written to `results/`.
 
 One departure from step 4: the release named there (10.5281/zenodo.10779488) carries no cluster ages, so the pipeline reads cluster and member tables from UCC release 260615 (10.5281/zenodo.20705026) and checks their MD5 sums. Input paths for UCC, TOI and gallery files are set in `ttvsurvey/config.py`.
+
+## Results and limitations (2026-12-03)
+
+**The shortlist (`results/candidates.csv`) is empty.** This does not show that these stars lack TTVs: the injection tests below recover few of them.
+
+### Sample and discovery
+
+- 498 NExScI positive controls and 480 matched controls.
+- 515,890 stars pass the age and membership cuts, 230,770 of them below 100 Myr.
+- 108 young transit signals on 102 hosts: 86 timed, 18 without a usable transit, 4 without a light curve.
+- 16 signals passed a timing route and 2 also passed automated vetting. Neither is ranked: CTOI-238611475.01 is not a credible planetary transit, and the host of TOI-6705.01 is unresolved. TOI-1227 b has published TTVs and is listed as a published recovery.
+
+### Recovery of established TTVs
+
+- TOI-216 c is recovered blind (5 transits, amplitude 10.25 min), with a median 0.5 min difference from published mid-times. A fresh `ql run` also finds its 34.54 d period and detects the TTVs. For TOI-216 b the blind period is an alias.
+- TOI-2202 b gives p = 3.1e-4, but the drop-worst test (p = 0.13) fails. WASP-148 b does not reject a linear ephemeris.
+- For TOI-6109 b the blind search settles on the wrong period, including in a fresh `ql run` (25.37 d). Targeted timing recovers the late sector 58 visit.
+- On AU Mic, flattened-light-curve mid-times differ from published ones by a median 70 min (b) and 148 min (c). Raw-flux local fits agree to 7-8 min, with reduced chi-square far above 1.
+- Of 146 planets from the Agol & Fabrycky review, 108 were timed. Of the 65 timed planets that NExScI flags for TTVs, 23 passed a timing route.
+
+### Injections and false alarms
+
+1440 injections into 40 young hosts. Blind recovery means TLS finds the injected period with SDE of at least 7. Timing means the vetted planet route or the visit route, seeded with the true ephemeris. The last column counts trials passing both.
+
+| TTV amplitude | Trials | Blind recovery | Timing | Both |
+| --- | --- | --- | --- | --- |
+| none | 720 | 283 (39%) | 25 (3.5%) | 12 (1.7%) |
+| 10 min | 360 | 147 (41%) | 41 (11%) | 32 (9%) |
+| 30 min | 360 | 140 (39%) | 52 (14%) | 45 (12.5%) |
+
+- Blind recovery rises with depth: 16% at 0.1%, 35% at 0.3% and 68% at 1%.
+- Rows with no injected TTV are false alarms. They are far more frequent than the p < 0.001 cut implies.
+- The discovery sample ran 94 timing tests (67 planet-level, 27 visit-level), so about 3 passes are expected by chance (`results/trial_accounting.json`).
+
+### Blend checks
+
+`results/blend_checks.csv` covers the 16 reviewed signals. CTOI-238235254.01, CTOI-238611475.01 and CTOI-298292983.01 have difference-image centroids more than one TESS pixel (21") from the target. The images cannot separate the 3.6" neighbor of TOI-6705.01. Odd/even errors assume white noise and overstate the significance on variable stars (the confirmed planet TOI-1227 b scores 7.6 sigma). These checks do not yet gate the ranking.
+
+### Not done
+
+- Blind transit search of the other cluster members.
+- The injection search is a plain TLS run with one fixed detrending window, not the full Quicklook retry chain, and timing was not repeated at the recovered ephemeris.
+- Controls are matched on depth, magnitude and period, not on sector coverage or variability.
+- An independent human check of the two verdicts in `data/inspection_log.csv`.
+- Published mid-time comparisons for TOI-2202 b and WASP-148 b: a brief search found no published times overlapping the 2025 and 2024 data.
+- TOI-6109, AU Mic, DS Tuc, HIP 67522 and V1298 Tau are absent from the UCC 260615 members, so they are not in the discovery sample.
+- Flares and spot crossings are not flagged automatically, and the novelty search covered titles and abstracts only.
 
 ## Run Quicklook on the benchmarks
 
