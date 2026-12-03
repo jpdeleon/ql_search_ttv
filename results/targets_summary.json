@@ -1,0 +1,33 @@
+{
+  "release_doi": "10.5281/zenodo.20705026",
+  "checksums_md5": {
+    "UCC_cat.csv": "b09c51f12865df0233df8fd90e4a8443",
+    "UCC_members.parquet": "39d5affdf141bd4f2dbad6ae00435e15"
+  },
+  "settings": {
+    "age_max_myr": 1000.0,
+    "young_age_myr": 100.0,
+    "probability_min": 0.7,
+    "age_conflict_ratio": 2.0,
+    "pvalue_max": 0.001,
+    "min_transits": 3,
+    "min_visits_visit_route": 3,
+    "visit_gap_days": 30.0,
+    "snr_median_min": 10.0,
+    "period_tolerance": 0.01,
+    "holdout_fraction": 0.3,
+    "seed": 0,
+    "flatten_window_durations": 3.0,
+    "flatten_window_min_days": 0.3
+  },
+  "membership_rows": 1094716,
+  "unique_stars": 928654,
+  "selected_rows": 615391,
+  "selected_stars": 515890,
+  "selected_stars_below_100myr": 230770,
+  "audit_reasons": {
+    "low_probability": 311977,
+    "too_old": 128650,
+    "no_age": 38698
+  }
+}
