@@ -1,4 +1,5 @@
-"""Shared-server limits: one library thread per process.
+"""Shared-server limits (AGENTS.md): one library thread per process, at most
+30 workers, niceness 18.
 
 The environment must be set before numpy or numba is imported, so the package
 ``__init__`` calls :func:`set_thread_env`. CPU pinning is in ``scripts/limits.sh``.
@@ -7,6 +8,10 @@ The environment must be set before numpy or numba is imported, so the package
 from __future__ import annotations
 
 import os
+
+# AGENTS.md: at most 30 logical CPUs and niceness 18.
+MAX_WORKERS = 30
+NICENESS = 18
 
 THREAD_VARIABLES = (
     "OMP_NUM_THREADS",
@@ -25,9 +30,22 @@ def set_thread_env() -> None:
         os.environ[name] = "1"
 
 
+def worker_count(requested: int) -> int:
+    """Workers to start: at most 30 and no more than the CPUs this job is pinned to."""
+    return max(1, min(requested, MAX_WORKERS, len(os.sched_getaffinity(0))))
+
+
+def lower_priority() -> None:
+    """Raise this process's niceness to exactly NICENESS (never lowers it)."""
+    current = os.nice(0)
+    if current < NICENESS:
+        os.nice(NICENESS - current)
+
+
 def init_worker() -> None:
     """Initializer for every process-pool worker."""
     set_thread_env()
+    lower_priority()
     try:
         import torch
     except ImportError:  # optional: not a dependency of this package

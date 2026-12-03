@@ -19,7 +19,7 @@ import pandas as pd
 from ttvsurvey import lightcurves as lcm
 from ttvsurvey.config import MINUTES_PER_DAY, RESULTS_DIR, SETTINGS
 from ttvsurvey.injection import InjectionSpec, inject
-from ttvsurvey.limits import init_worker
+from ttvsurvey.limits import init_worker, worker_count
 from ttvsurvey.ranking import false_alarm_rate
 from ttvsurvey.step_timing import ephemeris, first_light_curve, rotation_period, vet
 from ttvsurvey.timing import Ephem, local_visits, time_planet
@@ -42,13 +42,41 @@ def _without(lc: lcm.LightCurve, ephems) -> lcm.LightCurve:
     return replace(lc, time=lc.time[keep], flux=lc.flux[keep], sector=lc.sector[keep])
 
 
+def trial_specs(start: float, rng: np.random.Generator):
+    """Yield (row metadata, InjectionSpec) for every cell, in a fixed order."""
+    for period, depth, (draw, minutes) in itertools.product(
+        PERIODS, DEPTHS, enumerate(AMPLITUDES_MIN)
+    ):
+        spec = InjectionSpec(
+            period=period,
+            t0=float(start + rng.uniform(0, period)),
+            duration=0.12 * (period / 6.0) ** (1 / 3),
+            depth=depth,
+            amplitude=minutes / MINUTES_PER_DAY,
+            super_period=float(rng.uniform(80, 600)),
+            phase=float(rng.uniform(0, 2 * np.pi)),
+        )
+        meta = {
+            "period": period, "depth": depth, "amplitude_min": minutes,
+            "draw": draw, "super_period": spec.super_period,
+        }
+        yield meta, spec
+
+
+def prepare_host(tic: str, known: list[dict]) -> lcm.LightCurve | None:
+    """The host light curve with its known transits removed."""
+    found = first_light_curve(int(tic))
+    if found is None:
+        return None
+    return _without(_trim(found), [ephemeris(pd.Series(r)) for r in known])
+
+
 def host_trials(tic: str, known: list[dict], seed: int) -> list[dict]:
     """Every injection cell for one host; an empty list if it has no data."""
     try:
-        found = first_light_curve(int(tic))
-        if found is None:
+        lc = prepare_host(tic, known)
+        if lc is None:
             return []
-        lc = _without(_trim(found), [ephemeris(pd.Series(r)) for r in known])
         prot = rotation_period(lc.time, lc.flux, np.zeros(lc.time.size, bool))
         scatter = float(np.nanstd(lc.flux))
     except Exception:
@@ -56,22 +84,10 @@ def host_trials(tic: str, known: list[dict], seed: int) -> list[dict]:
         return []
     rng = np.random.default_rng([SETTINGS.seed, seed])
     rows = []
-    for period, depth, (draw, minutes) in itertools.product(
-        PERIODS, DEPTHS, enumerate(AMPLITUDES_MIN)
-    ):
-        duration = 0.12 * (period / 6.0) ** (1 / 3)
-        spec = InjectionSpec(
-            period=period,
-            t0=float(lc.time[0] + rng.uniform(0, period)),
-            duration=duration,
-            depth=depth,
-            amplitude=minutes / MINUTES_PER_DAY,
-            super_period=float(rng.uniform(80, 600)),
-            phase=float(rng.uniform(0, 2 * np.pi)),
-        )
+    for meta, spec in trial_specs(float(lc.time[0]), rng):
+        period, duration = spec.period, spec.duration
         row = {
-            "tic_id": tic, "period": period, "depth": depth, "amplitude_min": minutes,
-            "draw": draw, "super_period": spec.super_period, "prot": prot,
+            "tic_id": tic, **meta, "prot": prot,
             "flux_scatter": scatter, "baseline_d": float(np.ptp(lc.time)),
         }
         try:
@@ -118,7 +134,8 @@ def summarize(trials: pd.DataFrame, by: list[str]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def run(workers: int = 24) -> None:
+def select_hosts() -> tuple[list[str], dict[str, list[dict]]]:
+    """The seeded host sample and the known signals to remove from each."""
     inventory = pd.read_csv(RESULTS_DIR / "inventory_young.csv", dtype={"tic_id": str})
     unique = inventory.drop_duplicates("planet_id")
     timing = pd.read_csv(RESULTS_DIR / "discovery_timing.csv", dtype={"tic_id": str})
@@ -126,7 +143,12 @@ def run(workers: int = 24) -> None:
     rng = np.random.default_rng(SETTINGS.seed)
     hosts = sorted(rng.permutation(usable.to_numpy())[:MAX_HOSTS])
     known = {t: g.to_dict("records") for t, g in unique.groupby("tic_id")}
-    with ProcessPoolExecutor(max_workers=workers, initializer=init_worker) as pool:
+    return hosts, known
+
+
+def run(workers: int = 24) -> None:
+    hosts, known = select_hosts()
+    with ProcessPoolExecutor(max_workers=worker_count(workers), initializer=init_worker) as pool:
         batches = pool.map(
             host_trials, hosts, [known[t] for t in hosts], range(len(hosts))
         )
