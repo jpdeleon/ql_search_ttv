@@ -148,6 +148,10 @@ def test_report_ranks_only_after_both_manual_logs(fake_fetch, results):
     assert ranked.planet_id.tolist() == ["TOI-1.01"]
     assert ranked.tier.iloc[0] in (1, 2)
     assert ranked.next_window_utc.iloc[0]
+    pd.DataFrame(
+        [{"planet_id": "TOI-1.01", "centroid_offset_arcsec": 40.0, "secondary_sigma": 0.0}]
+    ).to_csv(results / "blend_checks.csv", index=False)
+    assert step_report.shortlist(review).empty
 
 
 @pytest.mark.parametrize("step", cli.STEPS)
@@ -155,7 +159,7 @@ def test_cli_dispatches_each_step(step, tmp_path, monkeypatch):
     called = []
     names = (
         "step_sample", "step_targets", "step_inventory", "step_recovery",
-        "step_recovery_young", "step_timing", "step_injection", "step_report", "step_blends", "step_blind", "agol",
+        "step_recovery_young", "step_timing", "step_injection", "step_report", "step_blends", "step_blind", "step_leads", "agol",
     )
     for name in names:
         fake = types.ModuleType(f"ttvsurvey.{name}")

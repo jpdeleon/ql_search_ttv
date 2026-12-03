@@ -21,6 +21,7 @@ from astropy.time import Time
 from quicklook.ttv import TransitTime, cycle_count_solutions, linear_ephemeris
 
 from ttvsurvey import lightcurves as lcm
+from ttvsurvey.blends import blend_failures
 from ttvsurvey.config import BTJD_OFFSET, RESULTS_DIR, ROOT, SETTINGS
 from ttvsurvey.ranking import false_alarm_rate, rank_candidates
 from ttvsurvey.step_timing import ephemeris, first_light_curve, slug
@@ -207,12 +208,16 @@ def shortlist(review: pd.DataFrame) -> pd.DataFrame:
     ).merge(novelty.rename(columns={"notes": "novelty_notes"}), on="planet_id", how="left")
     truthy = lambda s: s.astype(str).str.lower().eq("true")
     timing_pass = joined.planet_route_pass.eq(True) | joined.visit_route_pass.eq(True)
+    path = RESULTS_DIR / "blend_checks.csv"
+    blended = blend_failures(pd.read_csv(path)) if path.exists() else set()
     rows = joined.assign(
         credible_transit=truthy(joined.credible_transit),
         member_matched=joined.n_competing.eq(0),
         novelty_checked=joined.checked_date.notna(),
         timing_pass=timing_pass,
-        vetting_pass=joined.vetting_pass.eq(True) & truthy(joined.vetting_ok),
+        vetting_pass=joined.vetting_pass.eq(True)
+        & truthy(joined.vetting_ok)
+        & ~joined.planet_id.isin(blended),
         previously_reported=truthy(joined.previously_reported),
         independent_confirmation=joined.get("independent_confirmation", pd.Series(False, joined.index)).eq(True),
         membership_secure=(joined.probability >= SECURE_PROBABILITY)

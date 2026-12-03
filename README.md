@@ -47,6 +47,7 @@ uv pip install -p .venv -e ../quicklook pyarrow pytest pytest-cov
 .venv/bin/python -m ttvsurvey targets     # step 4: UCC members, age and probability cuts
 .venv/bin/python -m ttvsurvey inventory   # step 5: planets, TOIs and CTOIs on members
 .venv/bin/python -m ttvsurvey.published   # published mid-times for steps 2-3
+.venv/bin/python -m ttvsurvey leads       # step 5: time saved gallery TLS leads
 .venv/bin/python -m ttvsurvey recovery    # steps 2-3
 .venv/bin/python -m ttvsurvey discovery   # steps 6-7: timing and automated vetting
 .venv/bin/python -m ttvsurvey inject      # step 6: injections and false alarms
@@ -72,6 +73,10 @@ One departure from step 4: the release named there (10.5281/zenodo.10779488) car
 - 108 young transit signals on 102 hosts: 86 timed, 18 without a usable transit, 4 without a light curve.
 - 16 signals passed a timing route and 2 also passed automated vetting. Neither is ranked: CTOI-238611475.01 is not a credible planetary transit, and the host of TOI-6705.01 is unresolved. TOI-1227 b has published TTVs and is listed as a published recovery.
 
+### Gallery transit-search leads
+
+The gallery marks 866 saved TLS searches as planet candidates. Their Gaia DR2 identifier equals a selected DR3 member for 834; the other 32 are unresolved. Of the 834, 281 have at least three timed transits and 2 pass the planet route: TIC 32608083 (ocsn79, period 0.80 d, amplitude 43 min) and TIC 245819740 (Hyades, 1.03 d, 106 min). Neither has been inspected or checked for novelty, so neither is ranked. Such large amplitudes at sub-day periods point to variability or an eclipsing binary more than a planet, which is an inference to test (`results/leads_timing.csv`).
+
 ### Recovery of established TTVs
 
 - TOI-216 c is recovered blind (5 transits, amplitude 10.25 min), with a median 0.5 min difference from published mid-times. A fresh `ql run` also finds its 34.54 d period and detects the TTVs. For TOI-216 b the blind period is an alias.
@@ -96,11 +101,11 @@ One departure from step 4: the release named there (10.5281/zenodo.10779488) car
 
 ### Blend checks
 
-`results/blend_checks.csv` covers the 16 reviewed signals. CTOI-238235254.01, CTOI-238611475.01 and CTOI-298292983.01 have difference-image centroids more than one TESS pixel (21") from the target. The images cannot separate the 3.6" neighbor of TOI-6705.01. Odd/even errors assume white noise and overstate the significance on variable stars (the confirmed planet TOI-1227 b scores 7.6 sigma). These checks do not yet gate the ranking.
+`results/blend_checks.csv` covers the 16 reviewed signals. CTOI-238235254.01, CTOI-238611475.01 and CTOI-298292983.01 have difference-image centroids more than one TESS pixel (21") from the target. The images cannot separate the 3.6" neighbor of TOI-6705.01. Odd/even errors assume white noise and overstate the significance on variable stars (the confirmed planet TOI-1227 b scores 7.6 sigma). A centroid offset above 21" or a secondary eclipse above 3 sigma now blocks a signal from the ranking. These two thresholds were set after the first results were seen; they can only remove candidates.
 
 ### Not done
 
-- Blind transit search of the other cluster members.
+- Transit search of cluster members beyond the saved gallery leads, and inspection of those leads.
 - The injection search is a plain TLS run with one fixed detrending window, not the full Quicklook retry chain, and timing was not repeated at the recovered ephemeris.
 - Controls are matched on depth, magnitude and period, not on sector coverage or variability.
 - An independent human check of the two verdicts in `data/inspection_log.csv`.
