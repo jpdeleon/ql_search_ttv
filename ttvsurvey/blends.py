@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
+MAX_OFFSET_ARCSEC = 21.0  # one TESS pixel
+MAX_SECONDARY_SIGMA = 3.0
 CENTROID_RADIUS = 4.0  # pixels around the target searched for the dimming source
 
 
@@ -62,6 +64,17 @@ def centroid_offset(
     x = (weights * xx).sum() / weights.sum()
     y = (weights * yy).sum() / weights.sum()
     return float(np.hypot(x - target[0], y - target[1]))
+
+
+def blend_failures(checks) -> set[str]:
+    """Signals whose centroid is over one pixel away or with a secondary eclipse.
+
+    Odd/even is excluded: its white-noise errors flag confirmed planets.
+    """
+    bad = (checks.centroid_offset_arcsec > MAX_OFFSET_ARCSEC) | (
+        checks.secondary_sigma > MAX_SECONDARY_SIGMA
+    )
+    return set(checks[bad].planet_id)
 
 
 def trial_account(
