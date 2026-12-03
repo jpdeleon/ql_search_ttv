@@ -1,0 +1,11 @@
+{
+  "member_stars_selected": 515890,
+  "signal_rows_read": 17322,
+  "signal_rows_rejected_fp_fa": 1439,
+  "signal_rows_without_period": 891,
+  "unique_signals": 13346,
+  "signals_matched_to_any_member": 120,
+  "young_signals": 108,
+  "young_hosts": 102,
+  "audited_signals": 12
+}
