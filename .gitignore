@@ -1,0 +1,6 @@
+cache/
+catalog/*.csv
+catalog/*.meta.json
+runs/
+__pycache__/
+.coverage
