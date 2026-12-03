@@ -16,9 +16,10 @@ import pandas as pd
 from ttvsurvey import lightcurves as lcm
 from ttvsurvey.config import RESULTS_DIR, SETTINGS
 from ttvsurvey.injection import inject
-from ttvsurvey.limits import init_worker, worker_count
+from ttvsurvey.limits import worker_count
 from ttvsurvey.recovery import classify_period
 from ttvsurvey.step_injection import prepare_host, select_hosts, trial_specs
+from ttvsurvey.step_timing import cache_only_worker, prefetch
 
 LOG = logging.getLogger(__name__)
 WINDOW_DURATION = 0.12  # days; sets the same flattening window for every trial
@@ -91,7 +92,10 @@ def run(workers: int = 30) -> None:
         for index in range(len(list(trial_specs(0.0, np.random.default_rng(0)))))
     ]
     rows = []
-    with ProcessPoolExecutor(max_workers=worker_count(workers), initializer=init_worker) as pool:
+    prefetch(hosts)
+    with ProcessPoolExecutor(
+        max_workers=worker_count(workers), initializer=cache_only_worker
+    ) as pool:
         for i, row in enumerate(pool.map(host_trial, *zip(*tasks)), 1):
             rows.append(row)
             if i % 100 == 0:

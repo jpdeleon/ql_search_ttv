@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,7 @@ from astropy.timeseries import LombScargle
 
 from ttvsurvey import lightcurves as lcm
 from ttvsurvey.config import BTJD_OFFSET, RESULTS_DIR, RUNS_DIR, SETTINGS
+from ttvsurvey.downloads import MAX_REQUESTS
 from ttvsurvey.limits import init_worker, worker_count
 from ttvsurvey.timing import Ephem, Timing, local_visits, time_planet
 from ttvsurvey.vetting import correlation, drop_tests, duration_pinned, event_flags
@@ -171,12 +173,36 @@ def process(row: dict, siblings: list[dict], runs: Path = RUNS_DIR) -> tuple[dic
         return {**record, "status": f"failed: {type(error).__name__}: {error}"}, pd.DataFrame()
 
 
+def prefetch(tics) -> list[str]:
+    """Download light curves with a few threads; returns the TICs that failed."""
+
+    def one(tic: str) -> str | None:
+        try:
+            first_light_curve(int(tic))
+        except Exception as error:  # noqa: BLE001 - the worker records this target
+            LOG.warning("TIC %s prefetch failed: %s", tic, error)
+            return tic
+        return None
+
+    with ThreadPoolExecutor(max_workers=MAX_REQUESTS) as pool:
+        return [tic for tic in pool.map(one, sorted({str(t) for t in tics})) if tic]
+
+
+def cache_only_worker() -> None:
+    """Pool initializer: apply the server limits and forbid downloads."""
+    init_worker()
+    os.environ[lcm.CACHE_ONLY] = "1"
+
+
 def run(table: pd.DataFrame, name: str, workers: int = 24) -> pd.DataFrame:
     """Time every row of ``table``; writes <name>_timing.csv and <name>_epochs.csv."""
     unique = table.drop_duplicates("planet_id")
     hosts = {tic: g.to_dict("records") for tic, g in unique.groupby("tic_id")}
     records, epochs = [], []
-    with ProcessPoolExecutor(max_workers=worker_count(workers), initializer=init_worker) as pool:
+    prefetch(hosts)
+    with ProcessPoolExecutor(
+        max_workers=worker_count(workers), initializer=cache_only_worker
+    ) as pool:
         futures = [pool.submit(process, r, hosts[r["tic_id"]]) for r in unique.to_dict("records")]
         for i, future in enumerate(as_completed(futures), 1):
             record, table_ = future.result()

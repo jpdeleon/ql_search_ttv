@@ -19,9 +19,16 @@ import pandas as pd
 from ttvsurvey import lightcurves as lcm
 from ttvsurvey.config import MINUTES_PER_DAY, RESULTS_DIR, SETTINGS
 from ttvsurvey.injection import InjectionSpec, inject
-from ttvsurvey.limits import init_worker, worker_count
+from ttvsurvey.limits import worker_count
 from ttvsurvey.ranking import false_alarm_rate
-from ttvsurvey.step_timing import ephemeris, first_light_curve, rotation_period, vet
+from ttvsurvey.step_timing import (
+    cache_only_worker,
+    ephemeris,
+    first_light_curve,
+    prefetch,
+    rotation_period,
+    vet,
+)
 from ttvsurvey.timing import Ephem, local_visits, time_planet
 
 LOG = logging.getLogger(__name__)
@@ -148,7 +155,10 @@ def select_hosts() -> tuple[list[str], dict[str, list[dict]]]:
 
 def run(workers: int = 24) -> None:
     hosts, known = select_hosts()
-    with ProcessPoolExecutor(max_workers=worker_count(workers), initializer=init_worker) as pool:
+    prefetch(hosts)
+    with ProcessPoolExecutor(
+        max_workers=worker_count(workers), initializer=cache_only_worker
+    ) as pool:
         batches = pool.map(
             host_trials, hosts, [known[t] for t in hosts], range(len(hosts))
         )
