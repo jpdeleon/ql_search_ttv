@@ -1,0 +1,26 @@
+planet,run,period_class,found_period,usable_timings,rejects_linear,amplitude_min,pvalue,pvalue_robust,published_status,n_matched,system,role,product,median_abs_diff_min,reduced_chi2,shared_photometry
+TOI-216.02,blind,alias x2,34.5447910828932,5,True,10.248198537483404,8.89262134190633e-24,1.5055193345331782e-09,no shared cycle,0,TOI-216,signal,TIC55652896_s1-6_pdcsap_sc_tls.h5,,,
+TOI-216.02,targeted,P,17.16073,1,False,,,,compared (arXiv:2102.06754),1,TOI-216,signal,TIC55652896_s1-6_pdcsap_sc_tls.h5,3.52883018553257,0.22774916807856052,TESS
+TOI-216.01,blind,P,34.5447910828932,5,True,10.248198537483404,8.89262134190633e-24,1.5055193345331782e-09,compared (arXiv:2102.06754),5,TOI-216,signal,TIC55652896_s1-6_pdcsap_sc_tls.h5,0.49604304134845734,0.23805603108004297,TESS
+TOI-216.01,targeted,P,34.525528,5,True,10.509318131153123,4.0196686770510607e-17,6.248942427746263e-07,compared (arXiv:2102.06754),5,TOI-216,signal,TIC55652896_s1-6_pdcsap_sc_tls.h5,0.7926236093044281,0.3026167548030121,TESS
+TOI-1130 b,blind,mismatch,8.345575458792968,3,False,0.7757100687740603,0.008584630203222157,0.008584630203222157,no published table on disk,0,TOI-1130,signal,TIC254113311_s104_pdcsap_sc_tls.h5,,,
+TOI-1130 b,targeted,P,4.074554,0,False,,,,no published table on disk,0,TOI-1130,signal,TIC254113311_s104_pdcsap_sc_tls.h5,,,
+TOI-1130 c,blind,P,8.345575458792968,3,False,0.7757100687740603,0.008584630203222157,0.008584630203222157,no published table on disk,0,TOI-1130,signal,TIC254113311_s104_pdcsap_sc_tls.h5,,,
+TOI-1130 c,targeted,P,8.35019,0,False,,,,no published table on disk,0,TOI-1130,signal,TIC254113311_s104_pdcsap_sc_tls.h5,,,
+WASP-148 b,blind,P,8.80531661542983,5,False,3.2393740378392977,0.11047196375994005,0.22568815338143808,no published table on disk,0,WASP-148,signal,TIC115524421_s78-79_pdcsap_sc_tls.h5,,,
+WASP-148 b,targeted,P,8.803809,5,False,3.2193834571080515,0.09129207583233236,0.20785724266571692,no published table on disk,0,WASP-148,signal,TIC115524421_s78-79_pdcsap_sc_tls.h5,,,
+TOI-2202 b,blind,P,11.9196450702546,5,False,3.1802953062287997,0.00030879202731208804,0.13320170860721603,no published table on disk,0,TOI-2202,signal,TIC358107516_s94-96_pdcsap_sc_tls.h5,,,
+TOI-2202 b,targeted,P,11.912608,5,False,3.1291224590313504,0.016401280090395893,0.1783385119568339,no published table on disk,0,TOI-2202,signal,TIC358107516_s94-96_pdcsap_sc_tls.h5,,,
+TOI-6109 b,blind,mismatch,36.79176687249071,0,False,,,,no published table on disk,0,TOI-6109,signal,TIC384984325_s18+58+85_pdcsap_sc_tls.h5,,,
+TOI-6109 b,targeted,P,5.690476,3,True,8.700979274744896,0.0009193763489516143,0.0009193763489516143,no published table on disk,0,TOI-6109,signal,TIC384984325_s18+58+85_pdcsap_sc_tls.h5,,,
+TOI-6109 c,blind,mismatch,36.79176687249071,0,False,,,,no published table on disk,0,TOI-6109,signal,TIC384984325_s18+58+85_pdcsap_sc_tls.h5,,,
+TOI-6109 c,targeted,P,8.538878,5,False,11.286692691028293,0.507874700032404,0.6983250449198377,no published table on disk,0,TOI-6109,signal,TIC384984325_s18+58+85_pdcsap_sc_tls.h5,,,
+WASP-14 b,blind,P,2.2424986807053493,6,False,0.8120612777929637,0.07945766107099451,0.9012092800941212,no published table on disk,0,WASP-14,negative control,TIC347430350_s50_pdcsap_sc_tls.h5,,,
+WASP-14 b,targeted,P,2.24375,6,False,0.7466840403503738,0.14158191549682536,0.9092510965194117,no published table on disk,0,WASP-14,negative control,TIC347430350_s50_pdcsap_sc_tls.h5,,,
+WASP-178 b,blind,P,3.3449389772276823,5,False,1.497339786583325,0.37578730237167374,0.40357688761068955,no published table on disk,0,WASP-178,negative control,TIC160708862_s103_pdcsap_sc_tls.h5,,,
+WASP-178 b,targeted,P,3.344829,5,False,1.5399533534946386,0.4893341119151472,0.5886751137346264,no published table on disk,0,WASP-178,negative control,TIC160708862_s103_pdcsap_sc_tls.h5,,,
+TOI-4153 b,blind,P,4.618382736474009,5,False,4.590628474397818,0.007812118757316834,0.8602553118254032,no published table on disk,0,TOI-4153,negative control,TIC470171739_s85_pdcsap_sc_tls.h5,,,
+TOI-4153 b,targeted,P,4.617414,5,False,4.621653802496439,0.0015567955474486198,0.8022224674496248,no published table on disk,0,TOI-4153,negative control,TIC470171739_s85_pdcsap_sc_tls.h5,,,
+Kepler-616,blind,mismatch,1.936756743116531,0,False,,,,no published table on disk,0,Kepler-616,negative control,TIC271355361_s82_pdcsap_sc_tls.h5,,,
+HIP 67522,blind,mismatch,1.4341207715268243,11,False,130.0847014831379,3.555985271256771e-07,0.002037190775191916,no published table on disk,0,HIP 67522,negative control,TIC166527623_s102_pdcsap_sc_tls.h5,,,
+TIC 434398831,blind,mismatch,1.77420357819255,9,True,178.26896489676074,5.4990556537833234e-36,1.4841084629151022e-21,no published table on disk,0,TIC 434398831,negative control,TIC434398831_s06_tglc_lc_tls.h5,,,
