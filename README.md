@@ -36,6 +36,29 @@ Agol & Fabrycky review transit timing and duration variations ([arXiv:1706.09849
 
 On 2026-12-03, 58 of the 63 systems resolved to 146 transiting planets or candidates (145 in NExScI, one TOI candidate for TOI-5404). GJ 876, KOI-120, KOI-1822, PSR B1257+12 and PTFO 8-8695 have no transiting planet to time in those tables. `python -m ttvsurvey agol` writes the resolved list to `results/agol2025_planets.csv` and times each planet.
 
+## Run the survey pipeline
+
+The `ttvsurvey` package runs the workflow. Install it into a virtual environment that has Quicklook, then run the steps in order. Parallel steps default to 30 workers at niceness 18.
+
+```bash
+uv venv .venv
+uv pip install -p .venv -e ../quicklook pyarrow pytest pytest-cov
+.venv/bin/python -m ttvsurvey sample      # step 1: NExScI controls, held-out split
+.venv/bin/python -m ttvsurvey targets     # step 4: UCC members, age and probability cuts
+.venv/bin/python -m ttvsurvey inventory   # step 5: planets, TOIs and CTOIs on members
+.venv/bin/python -m ttvsurvey.published   # published mid-times for steps 2-3
+.venv/bin/python -m ttvsurvey recovery    # steps 2-3
+.venv/bin/python -m ttvsurvey discovery   # steps 6-7: timing and automated vetting
+.venv/bin/python -m ttvsurvey inject      # step 6: injections and false alarms
+.venv/bin/python -m ttvsurvey rank        # steps 7-8: second reduction, figures, ranking
+.venv/bin/python -m ttvsurvey agol        # review benchmark targets
+.venv/bin/python -m pytest
+```
+
+Step 8 ranks a signal only when it appears in both review logs, `data/inspection_log.csv` (`planet_id,credible_transit,vetting_ok,notes`) and `data/novelty_log.csv` (`planet_id,checked_date,previously_reported,references,notes`). Outputs are written to `results/`.
+
+One departure from step 4: the release named there (10.5281/zenodo.10779488) carries no cluster ages, so the pipeline reads cluster and member tables from UCC release 260615 (10.5281/zenodo.20705026) and checks their MD5 sums. Input paths for UCC, TOI and gallery files are set in `ttvsurvey/config.py`.
+
 ## Run Quicklook on the benchmarks
 
 Use the Quicklook environment with the `ql` executable. From the survey checkout, give each target, planet and reduction its own output directory. The first example searches for the transit period. The second supplies a linear ephemeris for a spotted host and withholds its individual transit times. The six ephemeris values are mid-time and uncertainty, period and uncertainty, and duration and uncertainty. Here the epoch is full BJD (TDB), period is in days, and the 1.75-hour duration and 0.2-hour uncertainty are supplied in days. The latter pair are starting estimates from the Quicklook example. [Quicklook installation](https://github.com/jpdeleon/quicklook/blob/main/docs/installation.md) · [Quicklook benchmark examples](https://github.com/jpdeleon/quicklook/blob/4ba01b97d3f901fd547fa968f6aa21254f90dc81/docs/ttv-search.md)

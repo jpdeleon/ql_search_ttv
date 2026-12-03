@@ -1,0 +1,17 @@
+planet_id,checked_date,previously_reported,references,notes
+TOI-1227 b,2026-12-03,True,"Almenara et al. 2024, A&A, Evidence for transit-timing variations of the 11 Myr exoplanet TOI-1227 b",Title/abstract search at ask.sciencemadereadable.com
+TOI-837 b,2026-12-03,False,"No TTV report seen in titles of TOI-837 papers returned by ask.sciencemadereadable.com",Titles only; full texts not read
+TOI-6705.01,2026-12-03,False,"No paper naming the target found (ask.sciencemadereadable.com); ExoFOP TOI table and follow-up notes checked",Timing literature search is title/abstract only
+CTOI-238611475.01,2026-12-03,False,"No paper naming TIC 238611475 found (ask.sciencemadereadable.com); ExoFOP CTOI table and follow-up notes checked",Title/abstract search only
+CTOI-238235254.01,2026-12-03,False,No paper naming the TIC found (ask.sciencemadereadable.com),Title/abstract search only
+CTOI-238616144.01,2026-12-03,False,No paper naming the TIC found (ask.sciencemadereadable.com),Title/abstract search only
+CTOI-270022396.01,2026-12-03,False,No paper naming the TIC found (ask.sciencemadereadable.com),Title/abstract search only
+CTOI-271443321.01,2026-12-03,False,No paper naming the TIC found (ask.sciencemadereadable.com),Title/abstract search only
+CTOI-298292983.01,2026-12-03,False,No paper naming the TIC found (ask.sciencemadereadable.com),Title/abstract search only
+CTOI-372913337.01,2026-12-03,False,No paper naming the TIC found (ask.sciencemadereadable.com),Title/abstract search only
+CTOI-67424670.01,2026-12-03,False,No paper naming the TIC found (ask.sciencemadereadable.com),Title/abstract search only
+TOI-1882.01,2026-12-03,False,"No paper naming the target found; ExoFOP comment: crowded field, v-shaped",Title/abstract search only
+TOI-496.01,2026-12-03,False,"ExoFOP comment: previously retired as eclipsing low-mass star (14 RVs)",Not a planet
+TOI-6047.01,2026-12-03,False,"No paper naming the target found; ExoFOP comment: v-shaped, multiple stars in pixel",Title/abstract search only
+TOI-6650.01,2026-12-03,False,No paper naming the target found,Title/abstract search only
+TOI-6715.01,2026-12-03,False,No paper naming the target found,Title/abstract search only
