@@ -159,7 +159,7 @@ def test_cli_dispatches_each_step(step, tmp_path, monkeypatch):
     called = []
     names = (
         "step_sample", "step_targets", "step_inventory", "step_recovery",
-        "step_recovery_young", "step_timing", "step_injection", "step_report", "step_blends", "step_blind", "step_leads", "agol",
+        "step_recovery_young", "step_timing", "step_injection", "step_report", "step_blends", "step_blind", "step_leads", "agol", "pilot",
     )
     for name in names:
         fake = types.ModuleType(f"ttvsurvey.{name}")

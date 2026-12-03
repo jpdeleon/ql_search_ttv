@@ -48,6 +48,7 @@ uv pip install -p .venv -e ../quicklook pyarrow pytest pytest-cov
 .venv/bin/python -m ttvsurvey inventory   # step 5: planets, TOIs and CTOIs on members
 .venv/bin/python -m ttvsurvey.published   # published mid-times for steps 2-3
 .venv/bin/python -m ttvsurvey leads       # step 5: time saved gallery TLS leads
+scripts/limits.sh 28 .venv/bin/python -m ttvsurvey pilot --stars 200   # step 5: search other young members
 .venv/bin/python -m ttvsurvey recovery    # steps 2-3
 .venv/bin/python -m ttvsurvey discovery   # steps 6-7: timing and automated vetting
 .venv/bin/python -m ttvsurvey inject      # step 6: injections and false alarms
@@ -77,6 +78,17 @@ One departure from step 4: the release named there (10.5281/zenodo.10779488) car
 
 The gallery marks 866 saved TLS searches as planet candidates. Their Gaia DR2 identifier equals a selected DR3 member for 834; the other 32 are unresolved. Of the 834, 281 have at least three timed transits and 2 pass the planet route: TIC 32608083 (ocsn79, period 0.80 d, amplitude 43 min) and TIC 245819740 (Hyades, 1.03 d, 106 min). Neither is a credible transit signal: both folded light curves (`results/figures/leads/`) show continuous periodic variability with no flat baseline, so the timed events are troughs of that variation. This reading of the figures has not been independently checked. Neither is ranked (`results/leads_timing.csv`).
 
+### Pilot search of other young members
+
+6,723 members below 100 Myr have 2-minute SPOC data, no gallery search and no known signal. A seeded random sample of 200 was searched blind with `ql run` (Quicklook `8001b12`, TLS 2.3, at most 6 of the latest sectors per star), 4 jobs of 7 cores.
+
+- 184 searches completed. 11 failed on Quicklook's non-positive raw flux limit, 4 with `FileExistsError` and 1 with no TIC entry.
+- 78 reach SDE of at least 9, 42 of them with periods below 1.5 d. They have not been vetted, and a high SDE alone does not indicate a planet.
+- Quicklook flags TTVs on 3: TIC 319935128, TIC 91949065 and TIC 12743469. From their summary figures none is a credible planetary transit (stellar variability dominates). This reading has not been independently checked. None is ranked.
+- Projected cost of all 6,723: about 2.4 days at 4 jobs, 420 GB of downloads and 60 GB of outputs, and at the same rate about 2,800 leads to vet.
+
+The pilot needs the latest Quicklook in a second environment: clone it, then `uv venv .venv-pilot` and `uv pip install -p .venv-pilot -e <clone>`. Tables are in `results/pilot_*`.
+
 ### Recovery of established TTVs
 
 - TOI-216 c is recovered blind (5 transits, amplitude 10.25 min), with a median 0.5 min difference from published mid-times. A fresh `ql run` also finds its 34.54 d period and detects the TTVs. For TOI-216 b the blind period is an alias.
@@ -105,7 +117,7 @@ The gallery marks 866 saved TLS searches as planet candidates. Their Gaia DR2 id
 
 ### Not done
 
-- Transit search of cluster members beyond the saved gallery leads.
+- Transit search of the remaining cluster members: 6,523 young stars with 2-minute data beyond the pilot, members with only full-frame-image data, and members of 100 Myr or older.
 - The injection search is a plain TLS run with one fixed detrending window, not the full Quicklook retry chain, and timing was not repeated at the recovered ephemeris.
 - Controls are matched on depth, magnitude and period, not on sector coverage or variability.
 - An independent human check of the two verdicts in `data/inspection_log.csv`.
