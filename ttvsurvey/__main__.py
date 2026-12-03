@@ -15,13 +15,14 @@ LOG = logging.getLogger("ttvsurvey")
 WORKERS = 30
 NICENESS = 18  # shared machine: stay out of the way
 
-STEPS = ("sample", "targets", "inventory", "leads", "recovery", "discovery", "inject", "rank", "blends", "blind", "agol")
+STEPS = ("sample", "targets", "inventory", "leads", "recovery", "discovery", "inject", "rank", "blends", "blind", "agol", "pilot")
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="ttvsurvey", description=__doc__)
     parser.add_argument("step", choices=STEPS)
     parser.add_argument("--workers", type=int, default=WORKERS)
+    parser.add_argument("--stars", type=int, default=200, help="pilot sample size")
     args = parser.parse_args(argv)
     os.nice(max(0, NICENESS - os.nice(0)))
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
@@ -57,6 +58,10 @@ def main(argv: list[str] | None = None) -> None:
         from ttvsurvey import step_blind
 
         step_blind.run(workers=args.workers)
+    elif args.step == "pilot":
+        from ttvsurvey import pilot
+
+        pilot.run(n=args.stars)
     elif args.step == "agol":
         from ttvsurvey import agol
 

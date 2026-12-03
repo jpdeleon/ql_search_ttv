@@ -1,0 +1,16 @@
+{
+  "attempted": 200,
+  "completed": 184,
+  "status_counts": {
+    "ok": 184,
+    "failed": 16
+  },
+  "eligible_stars": 6723,
+  "mean_seconds": 121.5,
+  "mean_download_mb": 62.44,
+  "mean_output_mb": 9.32,
+  "leads_sde_at_least_9": 78,
+  "ttv_detected": 3,
+  "eligible_days_at_4_jobs": 2.36,
+  "eligible_download_gb": 419.8
+}
