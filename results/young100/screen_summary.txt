@@ -1,0 +1,101 @@
+stars 24 rows 52 failed 9
+
+TIC 427334467 ocsn225 8Myr P=1.7913 depth=1.5ppt sectors 3/3 Prot=1.80
+  QLP       n=13 snr=40 p=2.6e-01/5.5e-01 amp=27.0 route=V vet=False oe=1.7 sec=1.8 one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 124508515 fof2439 8Myr P=2.8488 depth=113.6ppt sectors 3/3 Prot=2.83
+  QLP       n=7 snr=83 p=5.2e-06/8.9e-01 amp=2.3 route= vet=False oe=779.5 sec=0.5 one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+  TESS-SPOC n=8 snr=42 p=1.0e+00/1.0e+00 amp=1.1 route= vet=False oe=506.4 sec=1.2 one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 427393298 ngc1977 12Myr P=3.9056 depth=37.3ppt sectors 3/3 Prot=3.97
+  QLP       n=7 snr=190 p=9.9e-01/1.0e+00 amp=0.9 route= vet=False oe=3.3 sec=34.4 one_epoch_drives_signal;fails_without_flagged_events
+  TESS-SPOC n=7 snr=83 p=1.0e+00/1.0e+00 amp=1.5 route= vet=False oe=1.5 sec=35.7 one_epoch_drives_signal;fails_without_flagged_events
+
+TIC 138115594 cwwdl14545 1Myr P=1.1454 depth=50.2ppt sectors 6/6 Prot=0.57
+  QLP       n=34 snr=40 p=6.5e-39/1.5e-21 amp=36.9 route=PV vet=False oe=0.2 sec=319.4 oc_correlates_rotation_cos;oc_correlates_duration;rotation_alias
+  TESS-SPOC n=37 snr=41 p=1.3e-06/2.8e-03 amp=34.9 route= vet=False oe=4.2 sec=240.3 oc_correlates_duration;one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 90552343 ngc1333 11Myr P=1.1120 depth=4.5ppt sectors 3/6 Prot=2.23
+  QLP       n=26 snr=17 p=9.4e-308/1.1e-268 amp=106.5 route=PV vet=False oe=23.0 sec=0.4 oc_correlates_rotation_cos;oc_correlates_local_slope;rotation_alias
+  TESS-SPOC n=29 snr=16 p=3.0e-130/2.2e-113 amp=92.2 route=P vet=False oe=11.2 sec=2.7 oc_correlates_rotation_cos;oc_correlates_local_slope;rotation_alias
+
+TIC 264483228 ascc16 11Myr P=1.9499 depth=192.9ppt sectors 3/3 Prot=1.95
+  QLP       n=14 snr=78 p=9.9e-01/1.0e+00 amp=2.3 route= vet=False oe=5.0 sec=237.2 oc_correlates_rotation_sin;oc_correlates_rotation_cos;one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+  TESS-SPOC n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 264483228 TESS-SPOC is not cached; prefetch it first
+  SPOC      n=11 snr=103 p=1.0e+00/1.0e+00 amp=0.4 route= vet=False oe=3.7 sec=183.0 oc_correlates_rotation_sin;oc_correlates_rotation_cos;one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 56551765 hsc1318 6Myr P=1.1570 depth=6.8ppt sectors 3/3 Prot=6.50
+  QLP       n=18 snr=29 p=2.3e-03/3.3e-02 amp=7.3 route= vet=False oe=8.0 sec=-1.8 oc_correlates_local_slope;one_epoch_drives_signal;fails_without_flagged_events
+  TESS-SPOC n=20 snr=32 p=1.4e-03/3.1e-02 amp=8.3 route=V vet=False oe=10.0 sec=-2.5 one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+  SPOC      n=37 snr=32 p=6.6e-53/1.8e-34 amp=42.2 route=P vet=False oe=3.4 sec=-4.2 oc_correlates_rotation_sin;oc_correlates_local_slope
+
+TIC 454290481 chamaleoni 6Myr P=1.6962 depth=7.6ppt sectors 4/5 Prot=1.70
+  QLP       n=25 snr=50 p=6.3e-01/1.0e+00 amp=70.5 route= vet=False oe=2.6 sec=0.5 oc_correlates_rotation_sin;oc_correlates_rotation_cos;one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 454851844 feigelson1 4Myr P=1.0604 depth=5.1ppt sectors 5/6 Prot=1.06
+  QLP       n=41 snr=35 p=6.5e-30/4.3e-18 amp=69.1 route=P vet=False oe=0.0 sec=-53.3 oc_correlates_rotation_sin;oc_correlates_rotation_cos;fails_without_flagged_events;rotation_alias
+  TESS-SPOC n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 454851844 TESS-SPOC is not cached; prefetch it first
+
+TIC 74495159 ocsn270 10Myr P=1.0708 depth=3.3ppt sectors 3/5 Prot=1.07
+  QLP       n=33 snr=33 p=7.4e-09/6.7e-07 amp=21.6 route=P vet=False oe=0.3 sec=-9.1 oc_correlates_rotation_sin;oc_correlates_rotation_cos;fails_without_flagged_events;rotation_alias
+  TESS-SPOC n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 74495159 TESS-SPOC is not cached; prefetch it first
+  SPOC      n=59 snr=9 p=5.8e-50/1.8e-29 amp=117.0 route= vet=False oe=1.2 sec=11.0 oc_correlates_rotation_sin;oc_correlates_rotation_cos;low_transit_snr;rotation_alias
+
+TIC 435923266 cwnu1242 7Myr P=1.0261 depth=4.7ppt sectors 3/6 Prot=0.51
+  QLP       n=36 snr=27 p=4.7e-300/4.1e-255 amp=102.3 route=PV vet=False oe=9.2 sec=28.8 oc_correlates_rotation_cos;oc_correlates_duration;rotation_alias
+  TESS-SPOC n=61 snr=19 p=1.7e-256/1.1e-228 amp=143.2 route=PV vet=False oe=7.7 sec=29.7 oc_correlates_duration
+
+TIC 966913053 hsc2505 7Myr P=1.0332 depth=83.2ppt sectors 7/7 Prot=0.52
+  QLP       n=89 snr=22 p=4.0e-01/7.0e-01 amp=59.7 route=V vet=False oe=0.2 sec=139.5 one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 335253354 hsc2733 10Myr P=1.0013 depth=17.8ppt sectors 5/5 Prot=0.50
+  QLP       n=57 snr=26 p=5.6e-01/1.0e+00 amp=40.3 route=V vet=False oe=1.0 sec=90.9 one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+  SPOC      n=18 snr=30 p=7.1e-01/9.8e-01 amp=23.4 route= vet=False oe=1.2 sec=67.3 oc_correlates_rotation_sin;oc_correlates_rotation_cos;one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 143420854 hsc2733 10Myr P=1.0874 depth=4.8ppt sectors 3/5 Prot=11.75
+  QLP       n=47 snr=4 p=3.2e-34/6.2e-25 amp=9.8 route=V vet=False oe=0.7 sec=16.6 oc_correlates_local_slope;one_visit_drives_signal;low_transit_snr
+  TESS-SPOC n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 143420854 TESS-SPOC is not cached; prefetch it first
+  SPOC      n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 143420854 SPOC is not cached; prefetch it first
+
+TIC 182837798 cwnu1083 8Myr P=1.0356 depth=2.0ppt sectors 5/7 Prot=1.04
+  QLP       n=78 snr=38 p=2.8e-112/4.7e-99 amp=121.0 route=PV vet=False oe=1.1 sec=-32.0 oc_correlates_duration;rotation_alias
+  TESS-SPOC n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 182837798 TESS-SPOC is not cached; prefetch it first
+  SPOC      n=34 snr=52 p=5.1e-250/2.7e-212 amp=189.9 route=P vet=False oe=3.8 sec=-13.2 oc_correlates_rotation_cos;oc_correlates_local_slope;fails_without_flagged_events;rotation_alias
+
+TIC 904295332 chamaleoni 6Myr P=1.7358 depth=419.0ppt sectors 4/4 Prot=8.47
+  QLP       n=40 snr=78 p=1.0e+00/1.0e+00 amp=2.0 route= vet=False oe=19.3 sec=167.6 one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+  SPOC      n=12 snr=98 p=1.0e+00/1.0e+00 amp=2.4 route= vet=False oe=5.5 sec=89.6 oc_correlates_duration;one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 451194251 hsc2505 7Myr P=1.0332 depth=48.5ppt sectors 6/7 Prot=0.52
+  QLP       n=89 snr=22 p=9.4e-01/9.9e-01 amp=51.8 route=V vet=False oe=2.0 sec=113.6 one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+  SPOC      n=23 snr=26 p=8.7e-01/9.7e-01 amp=25.3 route= vet=False oe=0.7 sec=88.6 oc_correlates_rotation_sin;oc_correlates_rotation_cos;oc_correlates_duration;one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 242149073 hsc2636 10Myr P=1.0482 depth=27.8ppt sectors 3/4 Prot=1.05
+  QLP       n=29 snr=25 p=6.7e-09/1.1e-06 amp=76.1 route=PV vet=False oe=3.0 sec=5.2 oc_correlates_depth;oc_correlates_local_slope;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+
+TIC 383346621 hsc2505 7Myr P=1.4009 depth=1.6ppt sectors 4/8 Prot=1.41
+  QLP       n=41 snr=50 p=5.3e-74/4.1e-52 amp=223.4 route=PV vet=False oe=6.3 sec=-16.3 oc_correlates_rotation_cos;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+  TESS-SPOC n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 383346621 TESS-SPOC is not cached; prefetch it first
+  SPOC      n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 383346621 SPOC is not cached; prefetch it first
+
+TIC 387813279 ngc7023 63Myr P=1.4523 depth=45.4ppt sectors 10/15 Prot=1.44
+  QLP       n=115 snr=46 p=0.0e+00/0.0e+00 amp=81.2 route=PV vet=False oe=1.8 sec=12.0 oc_correlates_rotation_sin;oc_correlates_rotation_cos;oc_correlates_depth;oc_correlates_duration;one_visit_drives_signal;rotation_alias
+  TESS-SPOC n=nan snr=nan p=nan/nan amp=nan route= vet=nan oe=nan sec=nan failed: TIC 387813279 TESS-SPOC is not cached; prefetch it first
+
+TIC 243330649 hsc2636 10Myr P=1.0016 depth=30.4ppt sectors 3/5 Prot=0.50
+  QLP       n=50 snr=27 p=1.0e-10/8.2e-08 amp=89.0 route=PV vet=False oe=17.7 sec=84.3 oc_correlates_rotation_sin;oc_correlates_rotation_cos;oc_correlates_depth;oc_correlates_duration;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+  TESS-SPOC n=25 snr=9 p=1.2e-12/2.0e-03 amp=72.3 route= vet=False oe=0.2 sec=28.0 oc_correlates_rotation_sin;oc_correlates_rotation_cos;oc_correlates_duration;one_epoch_drives_signal;fails_without_flagged_events;low_transit_snr;rotation_alias
+
+TIC 166302995 hsc2636 10Myr P=2.8733 depth=23.2ppt sectors 5/5 Prot=2.94
+  QLP       n=21 snr=34 p=4.1e-08/3.4e-06 amp=10.9 route=P vet=False oe=8.3 sec=-1.9 one_visit_drives_signal;rotation_alias
+  TESS-SPOC n=8 snr=16 p=1.2e-04/5.0e-03 amp=10.6 route= vet=False oe=0.1 sec=0.1 one_epoch_drives_signal;fails_without_flagged_events
+  SPOC      n=9 snr=19 p=6.1e-12/1.6e-02 amp=37.2 route= vet=False oe=2.4 sec=1.4 oc_correlates_depth;one_epoch_drives_signal;fails_without_flagged_events
+
+TIC 348636125 alessiteutsch10 3Myr P=1.4366 depth=1.6ppt sectors 4/7 Prot=1.44
+  QLP       n=33 snr=36 p=1.1e-34/3.8e-29 amp=210.8 route=P vet=False oe=3.6 sec=19.8 fails_without_flagged_events;rotation_alias
+  TESS-SPOC n=35 snr=38 p=9.6e-54/2.9e-40 amp=153.5 route=PV vet=False oe=0.3 sec=16.3 fails_without_flagged_events;rotation_alias
+
+TIC 243496587 hsc2636 10Myr P=1.0906 depth=1.7ppt sectors 3/5 Prot=1.11
+  QLP       n=34 snr=41 p=6.5e-71/1.7e-58 amp=131.7 route=PV vet=False oe=4.8 sec=-20.6 oc_correlates_rotation_sin;one_visit_drives_signal;fails_without_flagged_events
+  TESS-SPOC n=19 snr=42 p=1.0e-13/2.7e-09 amp=47.9 route=P vet=False oe=3.1 sec=-22.3 fails_without_flagged_events;rotation_alias
+  SPOC      n=65 snr=55 p=4.8e-134/2.9e-111 amp=158.1 route=PV vet=False oe=5.2 sec=-23.9 oc_correlates_rotation_sin;oc_correlates_rotation_cos;fails_without_flagged_events

@@ -1,0 +1,1018 @@
+limits.sh: 8 CPUs (0,1,2,5,7,8,9,10), niceness 18
+source      drop          
+near_miss   TIME               2
+pilot       TIME              30
+            rotation alias    34
+            too deep          14
+short       TIME              63
+            rotation alias    38
+            too deep           7
+two_sector  TIME               3
+            rotation alias     2
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/ql_search_ttv/.venv/lib/python3.10/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 22% (4079/18307) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+fetched 1/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 2/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 3/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 4/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 5/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 23% (824/3605) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 23% (815/3605) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 25% (4582/18035) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+fetched 6/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 32% (408/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 7/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 8/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 9/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 10/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 11/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 12/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 13/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 14/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 15/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 16/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 22% (4079/18307) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+fetched 17/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 18/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 19/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 20/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 21/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 32% (408/1288) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 30% (5871/19412) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 22/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 23/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 24/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 25/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+Warning: 22% (4080/18307) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+fetched 26/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 27/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 28/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 29/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 30/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 31/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 32/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 33/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 34/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 35/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 36/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 37/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 38/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 39/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 40/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 41/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 42/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 43/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 44/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 45/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 46/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 47/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 48/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 49/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 50/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 51/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 52/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 53/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 54/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 55/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 56/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 57/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 58/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 59/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 60/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 61/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 62/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 63/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 64/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 65/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 66/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 67/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 68/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 69/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 70/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 71/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 72/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 73/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 74/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 75/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 76/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 77/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 78/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 79/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 80/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 81/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 82/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 83/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 84/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 85/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 86/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 87/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 88/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 89/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 90/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 91/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 92/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 93/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 94/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 95/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 96/98
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+fetched 97/98
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+fetched 98/98
+timed 1/98
+timed 2/98
+timed 3/98
+timed 4/98
+timed 5/98
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+timed 6/98
+timed 7/98
+timed 8/98
+timed 9/98
+timed 10/98
+timed 11/98
+timed 12/98
+timed 13/98
+timed 14/98
+timed 15/98
+timed 16/98
+timed 17/98
+timed 18/98
+timed 19/98
+timed 20/98
+timed 21/98
+timed 22/98
+timed 23/98
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+timed 24/98
+timed 25/98
+timed 26/98
+timed 27/98
+timed 28/98
+timed 29/98
+timed 30/98
+timed 31/98
+timed 32/98
+timed 33/98
+timed 34/98
+timed 35/98
+timed 36/98
+timed 37/98
+timed 38/98
+timed 39/98
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+timed 40/98
+timed 41/98
+timed 42/98
+timed 43/98
+timed 44/98
+timed 45/98
+timed 46/98
+timed 47/98
+timed 48/98
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+timed 49/98
+timed 50/98
+timed 51/98
+timed 52/98
+timed 53/98
+timed 54/98
+timed 55/98
+timed 56/98
+timed 57/98
+timed 58/98
+timed 59/98
+timed 60/98
+timed 61/98
+timed 62/98
+timed 63/98
+timed 64/98
+timed 65/98
+timed 66/98
+timed 67/98
+timed 68/98
+timed 69/98
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+timed 70/98
+timed 71/98
+timed 72/98
+timed 73/98
+timed 74/98
+timed 75/98
+timed 76/98
+timed 77/98
+timed 78/98
+timed 79/98
+timed 80/98
+timed 81/98
+timed 82/98
+timed 83/98
+timed 84/98
+timed 85/98
+timed 86/98
+timed 87/98
+timed 88/98
+timed 89/98
+timed 90/98
+timed 91/98
+timed 92/98
+timed 93/98
+timed 94/98
+timed 95/98
+timed 96/98
+timed 97/98
+timed 98/98

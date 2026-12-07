@@ -1,0 +1,157 @@
+limits.sh: 4 CPUs (0,2,3,4), niceness 18
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/ql_search_ttv/.venv/lib/python3.10/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING:astroquery:AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING:astroquery:AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING:astroquery:AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING:astroquery:AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING:astroquery:AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+WARNING:astroquery:CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+WARNING:astroquery:AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+known TIC 81419525 P=1.5498 Prot=5.92 alias=False depth=2.6
+   QLP       n=60 p=1.1e-16/9.7e-08 amp=21.0 vet=False oe=1.5 sec=-1.0 one_visit_drives_signal
+   TESS-SPOC n=29 p=1.7e-14/4.7e-11 amp=10.3 vet=False oe=1.8 sec=0.1 rotation_alias
+   SPOC      n=91 p=7.3e-38/1.2e-30 amp=27.3 vet=True oe=1.8 sec=-0.8 
+unresolved_position TIC 58467533 P=1.5376 Prot=1.54 alias=True depth=1.4
+   QLP       n=26 p=2.6e-01/5.2e-01 amp=24.1 vet=False oe=7.3 sec=-18.1 one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+   TESS-SPOC n=26 p=1.2e-16/6.3e-13 amp=52.1 vet=False oe=4.4 sec=-20.3 oc_correlates_rotation_sin;oc_correlates_rotation_cos;oc_correlates_depth;one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+   SPOC      n=67 p=4.3e-28/2.4e-25 amp=94.3 vet=False oe=14.6 sec=-23.1 oc_correlates_rotation_sin;oc_correlates_rotation_cos;oc_correlates_local_slope;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+unresolved_position TIC 81350813 P=1.7200 Prot=1.71 alias=True depth=3.8
+   QLP       n=50 p=3.9e-01/5.9e-01 amp=27.5 vet=False oe=0.2 sec=8.7 oc_correlates_local_slope;one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+unresolved_position TIC 94724077 P=1.0372 Prot=1.05 alias=True depth=2.6
+   QLP       n=49 p=5.2e-16/2.9e-13 amp=71.6 vet=False oe=1.6 sec=-12.9 oc_correlates_local_slope;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+   TESS-SPOC n=12 p=1.1e-12/2.4e-08 amp=83.2 vet=False oe=3.0 sec=3.1 oc_correlates_rotation_sin;fails_without_flagged_events
+unresolved_position TIC 123752633 P=1.3620 Prot=1.39 alias=True depth=1.0
+   QLP       n=43 p=4.8e-17/5.3e-14 amp=146.5 vet=False oe=5.2 sec=-5.8 oc_correlates_rotation_sin;oc_correlates_depth;oc_correlates_duration;oc_correlates_local_slope;one_visit_drives_signal;fails_without_flagged_events
+   TESS-SPOC n=16 p=2.3e-01/4.4e-01 amp=66.5 vet=False oe=1.7 sec=-21.4 one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+unresolved_position TIC 238612881 P=1.0277 Prot=0.11 alias=False depth=4.7
+   QLP       n=58 p=4.0e-05/3.6e-04 amp=15.9 vet=False oe=0.2 sec=-20.3 one_visit_drives_signal;low_transit_snr;rotation_alias
+   TESS-SPOC n=31 p=5.8e-12/4.9e-09 amp=17.9 vet=False oe=0.2 sec=-15.6 low_transit_snr;rotation_alias
+   SPOC      n=153 p=1.5e-18/1.5e-16 amp=25.2 vet=False oe=1.8 sec=-35.3 oc_correlates_local_slope;low_transit_snr;rotation_alias
+unresolved_position TIC 408195428 P=5.1238 Prot=4.82 alias=False depth=35.6
+   QLP       n=6 p=3.7e-14/4.7e-06 amp=8.9 vet=False oe=0.3 sec=0.6 one_visit_drives_signal
+   TESS-SPOC n=12 p=1.0e-06/1.4e-01 amp=8.1 vet=False oe=0.3 sec=0.8 one_epoch_drives_signal;fails_without_flagged_events
+   SPOC      n=12 p=4.0e-04/1.6e-02 amp=5.3 vet=False oe=0.3 sec=2.5 one_epoch_drives_signal;fails_without_flagged_events
+unresolved_position TIC 427393206 P=1.0413 Prot=1.04 alias=True depth=5.5
+   QLP       n=23 p=1.9e-05/1.4e-03 amp=31.9 vet=False oe=0.4 sec=-26.5 one_epoch_drives_signal;fails_without_flagged_events
+unresolved_position TIC 450690604 P=1.1340 Prot=4.09 alias=False depth=2.4
+   QLP       n=74 p=1.1e-138/3.9e-112 amp=116.5 vet=False oe=2.7 sec=-1.4 oc_correlates_rotation_cos;oc_correlates_local_slope;fails_without_flagged_events
+   TESS-SPOC n=23 p=1.6e-265/2.1e-208 amp=115.3 vet=False oe=3.6 sec=-0.3 oc_correlates_rotation_sin;oc_correlates_local_slope;fails_without_flagged_events
+   SPOC      n=59 p=1.1e-118/5.0e-90 amp=123.1 vet=False oe=2.9 sec=-2.8 oc_correlates_rotation_cos;oc_correlates_local_slope;fails_without_flagged_events
+unresolved_position TIC 452481404 P=4.5417 Prot=14.89 alias=False depth=2.5
+   QLP       n=23 p=5.2e-41/8.0e-26 amp=55.1 vet=False oe=34.6 sec=-1.2 one_visit_drives_signal
+   TESS-SPOC n=13 p=4.9e-34/1.7e-16 amp=32.6 vet=True oe=29.6 sec=0.6 
+   SPOC      n=13 p=5.6e-14/4.1e-05 amp=29.7 vet=True oe=22.4 sec=-0.5 

@@ -1,0 +1,16 @@
+limits.sh: 4 CPUs (1,3,4,5), niceness 18
+QLP window x0.7: chi2=3.36 oc_std=6.8 p=1.1e-16/9.7e-08 amp=21.0 route=True
+QLP window x1.0: chi2=3.36 oc_std=6.8 p=1.1e-16/9.7e-08 amp=21.0 route=True
+QLP window x1.7: chi2=2.38 oc_std=6.8 p=1.7e-08/6.8e-05 amp=19.7 route=True
+QLP window x2.5: chi2=1.63 oc_std=7.2 p=1.7e-03/4.1e-02 amp=24.9 route=False
+QLP CONTROLS n=39: real chi2 3.36, controls median 0.16 max 2.02, 0 as high; real oc_std 6.8, controls median 3.1, 6 as high
+TESS-SPOC window x0.7: chi2=4.61 oc_std=4.8 p=1.7e-14/4.7e-11 amp=10.3 route=True
+TESS-SPOC window x1.0: chi2=4.61 oc_std=4.8 p=1.7e-14/4.7e-11 amp=10.3 route=True
+TESS-SPOC window x1.7: chi2=3.73 oc_std=4.9 p=1.9e-10/9.3e-08 amp=10.8 route=True
+TESS-SPOC window x2.5: chi2=2.88 oc_std=4.8 p=8.4e-07/1.0e-04 amp=11.1 route=True
+TESS-SPOC CONTROLS n=39: real chi2 4.61, controls median 0.21 max 3.54, 0 as high; real oc_std 4.8, controls median 2.0, 3 as high
+SPOC window x0.7: chi2=4.29 oc_std=7.7 p=7.3e-38/1.2e-30 amp=27.3 route=True
+SPOC window x1.0: chi2=4.29 oc_std=7.7 p=7.3e-38/1.2e-30 amp=27.3 route=True
+SPOC window x1.7: chi2=3.36 oc_std=8.0 p=1.9e-24/1.0e-19 amp=26.2 route=True
+SPOC window x2.5: chi2=2.42 oc_std=8.4 p=1.8e-12/1.1e-09 amp=24.9 route=True
+SPOC CONTROLS n=39: real chi2 4.29, controls median 0.20 max 1.38, 0 as high; real oc_std 7.7, controls median 3.1, 4 as high
