@@ -4,3 +4,5 @@ catalog/*.meta.json
 runs/
 __pycache__/
 .coverage
+for_manual_vetting/
+results/young100/screen_timing/

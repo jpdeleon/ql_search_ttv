@@ -1,0 +1,247 @@
+limits.sh: 4 CPUs (2,3,8,9), niceness 18
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/ql_search_ttv/.venv/lib/python3.10/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:13:24,593 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2026-12-04 23:13:33,451 young100 TIC 396380145 has no SPOC light curve
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:13:54,114 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:13:55,710 lightkurve.utils 0% (0/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2% (28/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:13:55,720 lightkurve.utils 2% (28/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:13:55,791 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:13:57,309 lightkurve.utils 0% (0/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2% (24/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:13:57,319 lightkurve.utils 2% (24/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:13:57,373 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:13:58,912 lightkurve.utils 0% (0/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (17/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:13:58,923 lightkurve.utils 1% (17/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:01,399 young100 TIC 396380145 TESS-SPOC P=5.230604 n=0
+0% (0/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:14,658 lightkurve.utils 0% (0/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (4/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:14,663 lightkurve.utils 0% (4/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:14,760 lightkurve.utils 0% (0/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:14,766 lightkurve.utils 0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:14,846 lightkurve.utils 0% (0/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (2/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:14,850 lightkurve.utils 0% (2/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/10802) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:14,980 lightkurve.utils 0% (0/10802) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (11/10802) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:15,003 lightkurve.utils 0% (11/10802) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:15,105 lightkurve.utils 0% (0/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:15,127 lightkurve.utils 0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/7703) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:15,223 lightkurve.utils 0% (0/7703) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (21/7703) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:15,240 lightkurve.utils 0% (21/7703) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/6451) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:15,341 lightkurve.utils 0% (0/6451) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (18/6451) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:15,358 lightkurve.utils 0% (18/6451) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/10841) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:15,466 lightkurve.utils 0% (0/10841) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (10/10841) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:15,488 lightkurve.utils 0% (10/10841) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/10741) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:14:15,580 lightkurve.utils 0% (0/10741) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (12/10741) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:14:15,595 lightkurve.utils 0% (12/10741) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+2026-12-04 23:14:43,951 young100 TIC 396380145 QLP P=5.199800 n=23
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:14:45,786 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:14:47,002 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (4/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:15:07,868 lightkurve.utils 0% (4/1130) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:15:16,029 lightkurve.utils 0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (2/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:15:23,474 lightkurve.utils 0% (2/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:15:23,773 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2026-12-04 23:15:37,028 young100 TIC 264739473 has no SPOC light curve
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:15:37,275 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2026-12-04 23:15:47,673 young100 TIC 264739473 has no TESS-SPOC light curve
+0% (0/993) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:16:09,672 lightkurve.utils 0% (0/993) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (6/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:16:09,679 lightkurve.utils 1% (6/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:16:09,770 lightkurve.utils 0% (0/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:16:09,780 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:16:09,913 lightkurve.utils 0% (0/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (24/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:16:09,955 lightkurve.utils 0% (24/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:16:21,867 young100 TIC 264739473 QLP P=3.992929 n=5
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:16:23,605 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:16:24,796 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:16:52,651 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:17:02,200 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:17:22,490 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:17:23,087 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2026-12-04 23:17:38,435 young100 TIC 138829413 has no SPOC light curve
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:17:55,772 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/993) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:17:57,336 lightkurve.utils 0% (0/993) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (13/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:17:57,346 lightkurve.utils 1% (13/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:17:57,412 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:17:59,216 lightkurve.utils 0% (0/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (13/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:17:59,228 lightkurve.utils 0% (13/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:18:07,605 young100 TIC 138829413 TESS-SPOC P=2.901645 n=8
+0% (0/993) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:18:27,384 lightkurve.utils 0% (0/993) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (6/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:18:27,390 lightkurve.utils 1% (6/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:18:27,474 lightkurve.utils 0% (0/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:18:27,482 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:18:27,648 lightkurve.utils 0% (0/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (24/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:18:27,690 lightkurve.utils 0% (24/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+2026-12-04 23:18:43,950 young100 TIC 138829413 QLP P=2.901621 n=7
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:18:44,789 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:18:45,986 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:19:20,449 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:19:28,600 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:19:44,132 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:19:55,852 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/18749) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:19:58,643 lightkurve.utils 0% (0/18749) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+3% (563/18749) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:19:58,671 lightkurve.utils 3% (563/18749) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:19:58,734 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/17391) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:20:01,108 lightkurve.utils 0% (0/17391) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (57/17391) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:20:01,136 lightkurve.utils 0% (57/17391) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:20:01,187 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/18535) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:20:03,579 lightkurve.utils 0% (0/18535) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (42/18535) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:20:03,608 lightkurve.utils 0% (42/18535) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:20:03,674 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/18627) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:20:07,326 lightkurve.utils 0% (0/18627) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2% (313/18627) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:20:07,355 lightkurve.utils 2% (313/18627) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/quicklook/quicklook/ttv_local.py:278: RuntimeWarning: All-NaN slice encountered
+  second_snr=float(np.nanmax(curve[far])) if far.any() else np.nan,
+2026-12-04 23:20:49,005 young100 TIC 450690604 SPOC P=1.134042 n=58
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:21:00,173 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:01,701 lightkurve.utils 0% (0/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+6% (70/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:01,711 lightkurve.utils 6% (70/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:21:01,778 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:03,487 lightkurve.utils 0% (0/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (20/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:03,500 lightkurve.utils 1% (20/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:21:03,554 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:05,282 lightkurve.utils 0% (0/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (17/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:05,295 lightkurve.utils 0% (17/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:21:05,353 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:07,415 lightkurve.utils 0% (0/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (82/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:07,436 lightkurve.utils 1% (82/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:21:07,497 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+0% (0/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:09,577 lightkurve.utils 0% (0/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (104/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:09,599 lightkurve.utils 1% (104/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:33,899 young100 TIC 450690604 TESS-SPOC P=1.134029 n=22
+0% (0/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:43,596 lightkurve.utils 0% (0/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (7/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:43,602 lightkurve.utils 1% (7/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:43,704 lightkurve.utils 0% (0/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (16/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:43,714 lightkurve.utils 0% (16/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:43,796 lightkurve.utils 0% (0/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:43,803 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:43,896 lightkurve.utils 0% (0/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:43,911 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:43,985 lightkurve.utils 0% (0/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:44,000 lightkurve.utils 1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:44,294 lightkurve.utils 0% (0/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (10/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:44,342 lightkurve.utils 0% (10/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:44,456 lightkurve.utils 0% (0/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (10/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:44,473 lightkurve.utils 0% (10/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+0% (0/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+2026-12-04 23:21:44,569 lightkurve.utils 0% (0/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=0).
+0% (16/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:21:44,582 lightkurve.utils 0% (16/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:22:28,957 young100 TIC 450690604 QLP P=1.134040 n=74
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:22:30,318 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+7% (1341/19527) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:22:40,920 lightkurve.utils 7% (1341/19527) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:22:40,986 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+5% (915/18249) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:22:48,032 lightkurve.utils 5% (915/18249) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access. [astroquery.mast.observations]
+2026-12-04 23:22:48,095 astroquery CloudAccessWarning: Please install the `boto3` and `botocore` packages to enable cloud dataset access.
+4% (733/19226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:22:54,964 lightkurve.utils 4% (733/19226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).

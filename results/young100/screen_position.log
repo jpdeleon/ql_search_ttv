@@ -1,0 +1,602 @@
+limits.sh: 4 CPUs (3,4,5,7), niceness 18
+2026-12-04 23:59:28,518 __main__ 46 stars to locate, 0 already done
+/mnt_ut2/raid_ut2/home/jerome/github/research/project/ql_search_ttv/.venv/lib/python3.10/site-packages/lightkurve/prf/__init__.py:7: UserWarning: Warning: the tpfmodel submodule is not available without oktopus installed, which requires a current version of autograd. See #1452 for details.
+  warnings.warn(
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:59:31,863 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-04 23:59:58,381 lightkurve.utils 0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-04 23:59:58,449 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:00:15,290 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:00:15,317 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:00:31,036 lightkurve.utils 1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:00:31,069 __main__ 1/46 TIC 90552343 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:00:31,079 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:00:50,260 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:00:50,292 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:10:16,280 lightkurve.utils 3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:10:16,311 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:10:52,645 lightkurve.utils 0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:10:52,709 __main__ 2/46 TIC 138115594 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:10:52,721 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:11:08,961 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:11:08,988 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:11:32,933 lightkurve.utils 0% (12/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:11:32,964 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (35/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:12:37,849 lightkurve.utils 0% (35/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:12:37,905 __main__ 3/46 TIC 56551765 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:12:37,912 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:12:55,281 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:12:55,316 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (35/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:13:12,829 lightkurve.utils 0% (35/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:13:12,886 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:13:28,299 lightkurve.utils 0% (12/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:13:28,333 __main__ 4/46 TIC 58467533 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:13:28,343 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (35/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:13:49,698 lightkurve.utils 0% (35/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:13:49,757 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+4% (456/10932) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:14:08,018 lightkurve.utils 4% (456/10932) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:14:08,073 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:14:24,266 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:14:24,291 __main__ 5/46 TIC 94724077 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:14:24,298 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:20:38,620 lightkurve.utils 3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:20:38,643 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:20:53,316 lightkurve.utils 1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:20:53,338 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:21:08,286 lightkurve.utils 0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:21:08,305 __main__ 6/46 TIC 101256016 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:21:08,314 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:21:20,962 lightkurve.utils 0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:21:20,978 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:27:34,689 lightkurve.utils 3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:27:34,717 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:27:48,781 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:27:48,801 __main__ 7/46 TIC 101256011 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:27:48,808 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:28:04,465 lightkurve.utils 0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:28:04,523 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:32:24,242 lightkurve.utils 3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:32:24,276 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+13% (1449/11207) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:32:41,121 lightkurve.utils 13% (1449/11207) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:32:41,169 __main__ 8/46 TIC 101255997 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:32:41,176 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:32:53,960 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:32:53,983 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:33:12,067 lightkurve.utils 1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:33:12,093 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:33:27,474 lightkurve.utils 0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:33:27,529 __main__ 9/46 TIC 408195428 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:33:27,536 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:38:42,029 lightkurve.utils 3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:38:42,056 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:38:55,573 lightkurve.utils 0% (4/1107) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:38:55,595 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:39:11,230 lightkurve.utils 1% (17/3278) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:39:11,257 __main__ 10/46 TIC 101255969 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:39:11,267 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:40:14,519 lightkurve.utils 0% (12/11704) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:40:14,579 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (9/11775) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:40:39,734 lightkurve.utils 0% (9/11775) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:40:39,791 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (2/1169) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:01,266 lightkurve.utils 0% (2/1169) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:01,282 __main__ 11/46 TIC 387813279 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:41:01,289 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (10/3495) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:11,304 lightkurve.utils 0% (10/3495) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:41:11,327 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (184/11350) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:25,312 lightkurve.utils 2% (184/11350) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:41:25,365 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (7/1093) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:35,128 lightkurve.utils 1% (7/1093) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:35,148 __main__ 12/46 TIC 124508515 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:41:35,157 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (10/3495) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:46,801 lightkurve.utils 0% (10/3495) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:41:46,831 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:41:55,742 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:41:55,763 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (184/11350) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:42:10,447 lightkurve.utils 2% (184/11350) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:42:10,495 __main__ 13/46 TIC 282204089 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:42:10,502 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:42:40,487 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:42:40,575 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:42:59,549 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:42:59,585 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:43:29,693 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:43:29,713 __main__ 14/46 TIC 427393298 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:43:29,722 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:44:04,897 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:44:04,988 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:44:25,461 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:44:25,479 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:44:52,033 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:44:52,067 __main__ 15/46 TIC 427393206 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:44:52,077 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:45:27,195 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:45:27,284 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:45:58,587 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:45:58,603 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:46:17,320 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:46:17,345 __main__ 16/46 TIC 427334467 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:46:17,352 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:46:49,102 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:46:49,192 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:47:12,025 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:47:12,061 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:47:38,032 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:47:38,048 __main__ 17/46 TIC 459991270 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:47:38,055 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:48:41,548 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:48:41,632 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:49:17,529 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:49:17,562 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:49:55,086 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:49:55,106 __main__ 18/46 TIC 264483228 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:49:55,115 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:50:18,360 lightkurve.utils 0% (11/3600) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:50:18,386 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:50:35,697 lightkurve.utils 1% (12/993) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:50:35,720 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:51:20,707 lightkurve.utils 0% (94/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:51:20,787 __main__ 19/46 TIC 138829413 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:51:20,795 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (482/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:51:51,107 lightkurve.utils 2% (482/24162) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:51:51,190 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (142/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:52:10,030 lightkurve.utils 1% (142/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:52:10,085 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (25/1196) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:52:30,315 lightkurve.utils 2% (25/1196) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:52:30,344 __main__ 20/46 TIC 435923266 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:52:30,354 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+6% (704/10932) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:52:49,118 lightkurve.utils 6% (704/10932) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:52:49,168 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+7% (701/10702) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:53:05,992 lightkurve.utils 7% (701/10702) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:53:06,039 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (57/3450) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:53:18,507 lightkurve.utils 2% (57/3450) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:53:18,535 __main__ 21/46 TIC 74495159 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:53:18,544 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (2/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:53:28,907 lightkurve.utils 0% (2/1226) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:53:28,924 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (11/10802) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:53:43,507 lightkurve.utils 0% (11/10802) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:53:43,548 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (155/10741) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:53:58,517 lightkurve.utils 1% (155/10741) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:53:58,554 __main__ 22/46 TIC 396380145 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:53:58,561 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:54:12,247 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:54:12,277 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (14/3879) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:54:28,073 lightkurve.utils 0% (14/3879) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:54:28,103 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:54:49,707 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:54:49,758 __main__ 23/46 TIC 904295332 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:54:49,765 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (16/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:55:03,947 lightkurve.utils 0% (16/3477) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:55:03,979 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (14/3879) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:55:26,746 lightkurve.utils 0% (14/3879) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:55:26,778 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:55:46,391 lightkurve.utils 1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:55:46,434 __main__ 24/46 TIC 454290481 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:55:46,441 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+5% (61/1211) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:56:04,307 lightkurve.utils 5% (61/1211) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:56:04,331 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (130/11047) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:56:27,752 lightkurve.utils 1% (130/11047) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:56:27,794 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+8% (1013/12154) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:56:47,306 lightkurve.utils 8% (1013/12154) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:56:47,349 __main__ 25/46 TIC 452481404 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:56:47,357 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+4% (55/1289) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:57:09,134 lightkurve.utils 4% (55/1289) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:57:09,157 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:57:30,753 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:57:30,785 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:57:48,573 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:57:48,623 __main__ 26/46 TIC 454851844 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:57:48,630 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (105/11730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:58:07,511 lightkurve.utils 1% (105/11730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:58:07,553 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:58:25,104 lightkurve.utils 0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:58:25,148 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (15/3489) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:58:42,324 lightkurve.utils 0% (15/3489) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:58:42,341 __main__ 27/46 TIC 238235259 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:58:42,349 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (105/11730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:58:58,744 lightkurve.utils 1% (105/11730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:58:58,788 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:59:18,719 lightkurve.utils 0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:59:18,760 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (15/3489) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:59:34,505 lightkurve.utils 0% (15/3489) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:59:34,531 __main__ 28/46 TIC 238612881 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:59:34,540 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (26/10837) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 00:59:52,796 lightkurve.utils 0% (26/10837) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 00:59:52,838 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+16% (538/3353) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:00:07,287 lightkurve.utils 16% (538/3353) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:00:07,305 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (11/968) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:00:21,463 lightkurve.utils 1% (11/968) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:00:21,483 __main__ 29/46 TIC 81609211 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:00:21,493 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:00:40,516 lightkurve.utils 0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:00:40,564 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (105/11730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:01:00,389 lightkurve.utils 1% (105/11730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:01:00,435 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (19/1154) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:01:24,823 lightkurve.utils 2% (19/1154) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:01:24,845 __main__ 30/46 TIC 81350813 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:01:24,852 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (26/10837) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:01:42,195 lightkurve.utils 0% (26/10837) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:01:42,245 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (59/10713) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:01:59,510 lightkurve.utils 1% (59/10713) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:01:59,560 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:02:25,871 lightkurve.utils 0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:02:25,923 __main__ 31/46 TIC 182837798 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:02:25,930 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (59/10713) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:02:58,632 lightkurve.utils 1% (59/10713) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:02:58,683 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:03:15,524 lightkurve.utils 0% (32/12176) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:03:15,577 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (26/10837) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:03:34,358 lightkurve.utils 0% (26/10837) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:03:34,416 __main__ 32/46 TIC 123752633 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:03:34,423 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:03:50,985 lightkurve.utils 3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:03:51,028 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:04:07,225 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:04:07,275 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (246/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:04:21,438 lightkurve.utils 2% (246/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:04:21,486 __main__ 33/46 TIC 966913053 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:04:21,493 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:04:37,433 lightkurve.utils 3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:04:37,475 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (246/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:04:53,887 lightkurve.utils 2% (246/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:04:53,935 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (162/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:05:09,998 lightkurve.utils 1% (162/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:05:10,047 __main__ 34/46 TIC 451194251 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:05:10,054 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+17% (208/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:05:19,790 lightkurve.utils 17% (208/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:05:19,806 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:05:32,684 lightkurve.utils 1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:05:32,734 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:05:43,038 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:05:43,068 __main__ 35/46 TIC 335253354 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:05:43,077 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:05:59,411 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:05:59,436 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:06:13,610 lightkurve.utils 1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:06:13,655 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:06:27,229 lightkurve.utils 1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:06:27,270 __main__ 36/46 TIC 143420854 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:06:27,285 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:06:43,584 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:06:43,612 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:06:59,533 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:06:59,580 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:07:17,806 lightkurve.utils 1% (96/11759) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:07:17,854 __main__ 37/46 TIC 311592558 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:07:17,861 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:07:33,324 lightkurve.utils 3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:07:33,366 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:07:51,046 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:07:51,101 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:08:05,007 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:08:05,037 __main__ 38/46 TIC 383346621 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:08:05,047 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:08:19,996 lightkurve.utils 3% (221/8629) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:08:20,037 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+2% (246/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:08:36,505 lightkurve.utils 2% (246/11174) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:08:36,558 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (162/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:08:56,078 lightkurve.utils 1% (162/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:08:56,131 __main__ 39/46 TIC 450690604 unresolved
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:08:56,139 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:09:11,249 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:09:11,281 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:09:25,792 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:09:25,846 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+5% (68/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:09:37,958 lightkurve.utils 5% (68/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:09:37,981 __main__ 40/46 TIC 243496587 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:09:37,990 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:09:52,378 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:09:52,434 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:10:04,223 lightkurve.utils 1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:10:04,277 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+17% (211/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:10:13,870 lightkurve.utils 17% (211/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:10:13,890 __main__ 41/46 TIC 242149073 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:10:13,900 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (162/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:10:29,860 lightkurve.utils 1% (162/11015) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:10:29,919 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:10:45,812 lightkurve.utils 1% (85/10436) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:10:45,863 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+5% (68/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:10:55,897 lightkurve.utils 5% (68/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:10:55,921 __main__ 42/46 TIC 243330649 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:10:55,930 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+17% (211/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:11:07,061 lightkurve.utils 17% (211/1248) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:11:07,082 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:11:17,677 lightkurve.utils 0% (12/3705) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:11:17,705 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:11:48,060 lightkurve.utils 1% (80/11356) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:11:48,107 __main__ 43/46 TIC 166302995 on_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:11:48,114 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+9% (113/1320) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:12:01,856 lightkurve.utils 9% (113/1320) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:12:01,879 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+15% (1740/11719) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:12:20,929 lightkurve.utils 15% (1740/11719) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:12:20,976 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+8% (825/10902) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:12:36,272 lightkurve.utils 8% (825/10902) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:12:36,316 __main__ 44/46 TIC 253979882 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:12:36,324 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+15% (1740/11719) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:12:53,224 lightkurve.utils 15% (1740/11719) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:12:53,270 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+8% (825/10902) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:13:14,947 lightkurve.utils 8% (825/10902) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:13:14,993 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+9% (113/1320) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:13:25,440 lightkurve.utils 9% (113/1320) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:13:25,586 __main__ 45/46 TIC 254045302 off_target
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:13:25,593 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:13:40,125 lightkurve.utils 1% (21/3408) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:13:40,158 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:21:44,331 lightkurve.utils 3% (89/3534) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+WARNING: AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead. [astroquery.utils.class_or_instance]
+2026-12-05 01:21:44,365 astroquery AstropyDeprecationWarning: "objectname" was deprecated in version 0.4.12 and will be removed in a future version. Use argument "object_name" instead.
+1% (55/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:22:07,429 lightkurve.utils 1% (55/10730) of the cadences will be ignored due to the quality mask (quality_bitmask=17087).
+2026-12-05 01:22:07,483 __main__ 46/46 TIC 348636125 on_target
