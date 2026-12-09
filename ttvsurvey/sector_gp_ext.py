@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import argparse
 import logging
-import shutil
 from pathlib import Path
 
 import pandas as pd
@@ -72,24 +71,24 @@ def collect() -> None:
     LOG.info("%d searches collected", len(table))
 
 
-def export(runs: pd.DataFrame, dest: Path = sgv.MANUAL) -> int:
+def export(runs: pd.DataFrame, dest: Path = sgv.MANUAL,
+           index_path: Path = sgv.MANUAL_INDEX) -> int:
     """Add flagged star-sectors to the manual vetting folder, leaving existing rows alone."""
-    index_path = dest / "index.csv"
     old = (pd.read_csv(index_path, dtype={"tic_id": str}) if index_path.exists()
            else pd.DataFrame(columns=["folder"]))
     known = set(old.folder)
     rows = []
     for row in sgv.flagged(runs).to_dict("records"):
         folder = f"TIC{row['tic_id']}_s{int(row['sector']):03d}"
+        sgv.copy_figures(Path(row["path"]).parent, dest / folder)
         if folder in known:
             continue
-        shutil.copytree(Path(row["path"]).parent, dest / folder, dirs_exist_ok=True)
         entry = {c: row[c] for c in sgv.INDEX_COLUMNS if c in row}
         rows.append({**entry, **sgv.method_agreement(row["path"]),
                      "null_verdict": sgn.null_verdict(row), "folder": folder})
     if rows:
         new = pd.DataFrame(rows).sort_values(["null_verdict", "ttv_pvalue"])
-        dest.mkdir(parents=True, exist_ok=True)
+        index_path.parent.mkdir(parents=True, exist_ok=True)
         pd.concat([old, new], ignore_index=True).to_csv(index_path, index=False)
     return len(rows)
 
@@ -105,6 +104,7 @@ def main(argv: list[str] | None = None) -> None:
         queue = make_queue(args.max_tmag)
         LOG.info("%d star-sectors of %d stars", len(queue), queue.tic_id.nunique())
     elif args.action == "run":
+        sgn.check_null_revision()
         run(("failed",) if args.retry_failed else ())
     elif args.action == "collect":
         collect()

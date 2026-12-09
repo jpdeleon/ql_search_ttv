@@ -1,0 +1,19 @@
+variable,property,bin,hosts,trials,recovered
+False,depth_over_noise,"(1.614, 2.886]",21,42,0
+False,depth_over_noise,"(2.886, 5.055]",21,42,0
+False,depth_over_noise,"(5.055, 8.689]",21,42,0
+True,depth_over_noise,"(1.614, 2.886]",21,126,22
+True,depth_over_noise,"(2.886, 5.055]",21,126,22
+True,depth_over_noise,"(5.055, 8.689]",21,126,21
+False,variability_ppt,"(0.161, 1.827]",7,42,0
+False,variability_ppt,"(1.827, 13.125]",7,42,0
+False,variability_ppt,"(13.125, 58.894]",7,42,0
+True,variability_ppt,"(0.161, 1.827]",7,126,13
+True,variability_ppt,"(1.827, 13.125]",7,126,37
+True,variability_ppt,"(13.125, 58.894]",7,126,15
+False,Prot_ls,"(0.161, 0.805]",7,42,0
+False,Prot_ls,"(0.805, 3.409]",7,42,0
+False,Prot_ls,"(3.409, 9.325]",7,42,0
+True,Prot_ls,"(0.161, 0.805]",7,126,5
+True,Prot_ls,"(0.805, 3.409]",7,126,27
+True,Prot_ls,"(3.409, 9.325]",7,126,33

@@ -157,6 +157,82 @@ detection.
   with the older `no_data` records that show the timeout. Workers back off 60 s doubling
   to 15 min while timeouts come in a row. Driver restarted at 16:35.
 - 2 controls failed on an ExoFOP non-JSON reply ("No TIC data found"), not reproducible.
-- All flags vetted 2026-12-07; verdicts in `vetted.csv` and `for_manual_vetting/index.csv`.
-- `for_manual_vetting/` holds a copy of every flagged star-sector with `index.csv`
-  (verdicts included). It is refreshed hourly while the batch runs and once at the end.
+- All flags vetted 2026-12-07; historical verdicts in `vetted.csv`.
+- The local `for_manual_vetting/` contains figures grouped by TIC and sector. Both export commands keep the inspection index in `runs/manual_vetting_index.csv`. The original HDF5 products and logs live under `runs/`.
+
+## Empirical survey screen, 2026-12-09
+
+Run `python -m ttvsurvey.sector_gp_vet` to generate `empirical_vetted.csv` from
+the existing null reruns, archived timing agreement and cached extension products.
+The table covers the 321 original flags and 66 extension flags. Historical
+off-phase rerun verdicts remain in `vetted.csv`.
+
+At an individual empirical FAP of at most 0.05, 10 original flags and zero
+extension flags passed the control, nuisance and timing-agreement checks.
+The empirical FAP uses (1 + exceedances) / (1 + usable injections).
+A Bonferroni correction across all 8,333 distinct measured blind star-sectors
+gives zero survey candidates. The separate targeted TOI-580.01 rerun is outside
+this blind family. Even a perfect 20-injection null gives FAP 1/21, far above
+0.05/8,333. These runs cannot resolve survey-wide significance. A more sensitive
+test needs deeper null sampling or calibration of the entire search maximum.
+
+The local MuSCAT database was checked on 2026-12-09 for the ten individual-screen
+survivors. A 30 arcsec match between their cached TESS target-list coordinates
+and 3,415 parseable MuSCAT target positions returned zero matches. Another 131
+MuSCAT entries lacked usable coordinates. This check covers target pointings
+only. Incidental field stars and those 131 entries remain unassessed.
+
+For reproducibility the calibrated CLI uses the editable Quicklook checkout at
+`runs/null/quicklook` in `.venv-null`. The run commands check its Git revision
+against `QUICKLOOK_NULL_REVISION` in `ttvsurvey/provenance.py`. The extension
+and injection trials used the plotting-only change saved in
+`../sector_gp_ext/quicklook_river_fix.patch`.
+
+## Detrending robustness of the ten individual-screen survivors, 2026-12-10
+
+Run `scripts/limits.sh 1 .venv-null/bin/python -m ttvsurvey.sector_robustness`.
+The analysis uses cached, pre-flattening SPOC flux and uncertainties from the
+selected sector. It holds the seed period, epoch, duration and Quicklook timing
+fitter fixed. Each reduction excludes points within 1.5 durations of the
+predicted transit center when estimating its baseline and splits at gaps over
+0.5 days. The base window is the larger of 0.3 days and three transit durations.
+
+The nine reductions pair window factors 1, 1.7 and 2.5 with biweight smoothing,
+a local quadratic, or an exponential-kernel Gaussian process. For the GP the
+window is the correlation time. Its prior amplitude is the larger of the robust
+out-of-transit scatter and median flux error. The other two methods interpolate
+the out-of-transit baseline across the mask. All nine reductions use the same
+trapezoid timing fitter, with Quicklook's red-noise error inflation.
+
+For each epoch timed in all nine reductions and the original GP-joint run, the
+consensus mid-time is the median. Its error combines the median timing error
+and the sample standard deviation of the nine mid-times in quadrature. The
+reductions share the same exposures, so the error is not divided by the square
+root of nine. Persistence requires all nine reductions and the consensus to
+reject a linear ephemeris at p < 0.001, including after dropping the largest
+timing residual in units of its error. At least four shared epochs and
+correlation r >= 0.7 with the original GP-joint O-C pattern are also required.
+
+| TIC | Sector | Positive fits | Shared epochs | Median systematic (min) | Persists |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 154304816 | 84 | 0/9 | 4 | 0.53 | No |
+| 166540320 | 56 | 9/9 | 11 | 0.47 | Yes |
+| 184892124 | 46 | 9/9 | 11 | 0.06 | Yes |
+| 21223786 | 45 | 5/9 | 14 | 1.70 | No |
+| 270618239 | 82 | 9/9 | 9 | 0.33 | Yes |
+| 853388144 | 90 | 9/9 | 13 | 1.09 | Yes |
+| 175604551 | 88 | 6/9 | 8 | 21.04 | No |
+| 234882234 | 87 | 0/9 | 5 | 0.56 | No |
+| 2778144 | 45 | 9/9 | 17 | 1.30 | Yes |
+| 321947833 | 11 | 1/9 | 1 | 6.94 | No |
+
+Three persistent cases have eclipse-like depths of 132.5, 38.8 and 70.7 ppt
+(TIC 184892124, 270618239 and 853388144). TIC 2778144 already shows primary and
+secondary eclipse alternation. TIC 166540320 has a 1.7 arcsec neighbour and
+fired in only one of five sectors in the previous survey. All five retain the
+single-sector empirical FAP of 1/21 and the survey-wide calibration limit above.
+
+The [summary](robustness_summary.csv) includes the consensus p-values and
+O-C correlations. The [fit table](robustness_fits.csv) contains each reduction;
+the [epoch table](robustness_epochs.csv) contains the 1,003 individual timing
+measurements (BTJD, errors in days).

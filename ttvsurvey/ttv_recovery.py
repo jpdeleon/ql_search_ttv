@@ -219,7 +219,7 @@ def score(trial: dict, data: dict, time: np.ndarray) -> dict:
 def _collect_one(trial: dict, runs: Path) -> dict | None:
     from quicklook import h5io
 
-    from ttvsurvey.sector_gp_vet import method_agreement
+    from ttvsurvey.sector_gp_vet import empirical_verdict, method_agreement
 
     saved = sorted((runs / trial["trial_id"]).glob("*_tls.h5"))
     if not saved or not _same_injection(trial, runs):
@@ -236,11 +236,33 @@ def _collect_one(trial: dict, runs: Path) -> dict | None:
     agree = method_agreement(str(path))
     return {**trial, **score(trial, data, np.asarray(data["time_raw"], float)), **kept,
             "period_found": row["period"], "null_verdict": null,
-            "agree_r": agree["agree_r"], "diff_chi2": agree["diff_chi2"]}
+            "agree_r": agree["agree_r"], "diff_chi2": agree["diff_chi2"],
+            "empirical_screen": empirical_verdict({**row, **agree})}
 
 
 def collect(grid: pd.DataFrame, runs: Path = RUNS) -> pd.DataFrame:
     rows = [r for r in (_collect_one(t, runs) for t in grid.to_dict("records")) if r]
+    return pd.DataFrame(rows)
+
+
+def sensitivity(trials: pd.DataFrame, hosts: pd.DataFrame) -> pd.DataFrame:
+    """Report individual-screen recovery by measured host and injected signal properties."""
+    table = trials.merge(hosts[["tic_id", "sector", "Prot_ls"]], on=["tic_id", "sector"],
+                         how="left", validate="many_to_one")
+    table["depth_over_noise"] = table.depth / table.noise
+    table["variable"] = table.amplitude_min > 0
+    table["recovered"] = (table.found & (table.SDE >= 7)
+                          & (table.empirical_screen == "passes_screen"))
+    rows = []
+    for column in ("depth_over_noise", "variability_ppt", "Prot_ls"):
+        # Include unknown rotation periods as their own bin.
+        values = table[column].where(table[column] > 0)
+        bins = pd.qcut(values, q=3, duplicates="drop")
+        for (variable, interval), group in table.groupby(
+                ["variable", bins.astype(str)], sort=True):
+            rows.append({"variable": variable, "property": column, "bin": interval,
+                         "hosts": group.tic_id.nunique(), "trials": len(group),
+                         "recovered": int(group.recovered.sum())})
     return pd.DataFrame(rows)
 
 
@@ -275,11 +297,15 @@ def main(argv: list[str] | None = None) -> None:
     if args.pilot:
         grid = pilot_subset(grid)
     if args.action == "run":
+        sgn.check_null_revision()
         run(grid, retry=("failed", "timeout", "mast_timeout") if args.retry_failed else ())
         return
     name = "pilot.csv" if args.pilot else "trials.csv"
     table = collect(grid)
     table.to_csv(OUT / name, index=False)
+    if not args.pilot:
+        hosts = pd.read_csv(sg.OUT / "runs.csv", dtype={"tic_id": str})
+        sensitivity(table, hosts).to_csv(OUT / "sensitivity.csv", index=False)
     LOG.info("%d of %d trials written to %s", len(table), len(grid), OUT / name)
 
 

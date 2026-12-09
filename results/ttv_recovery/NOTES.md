@@ -73,3 +73,14 @@ show that such TTVs are rare in this sample.
 - 21 stars, so rates by variability rest on 7 stars each.
 - Sinusoidal TTVs of one planet in one sector; no spot crossings, no depth changes.
 - Hosts are brighter than Tmag 10.
+
+## Empirical survey screen
+
+The individual screen used for the combined surveys recovered 65/378 variable
+signals (17.2%) and accepted 0/126 constant-period injections at the injected
+period. Recovery was 22/126, 22/126 and 21/126 across increasing thirds of
+injected depth / point-to-point noise. Across increasing thirds of host
+variability it was 13/126, 37/126 and 15/126. Across increasing thirds of the
+original light curve's measured rotation period it was 5/126, 27/126 and
+33/126. Each rotation bin contains seven hosts. Period estimates on quiet stars
+can be unreliable. The bounds and denominators are in `sensitivity.csv`.
