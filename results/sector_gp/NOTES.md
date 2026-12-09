@@ -86,6 +86,57 @@ Conclusion: the per-sector gp-joint `--ttv-search` finds no young TTV candidate 
 Perren2023 members with 2-minute data. The one useful by-product is the transit signal on
 TIC 175604551.
 
+## Rerun with the empirical null, 2026-12-08
+
+`python -m ttvsurvey.sector_gp_null run|collect`. The 321 flagged star-sectors, plus
+TOI-580.01, rerun with `--ttv-null 20` on Quicklook `d497f26` (`.venv-null`; commits in
+`quicklook_versions.json`). Tables: `null_rerun.csv`, `null_toi580.csv`. The 7 runs that
+failed on ExoFOP "No TIC data found" passed on retry. Raw p-values match the original
+runs on all 321, so differences below come from the checks, not from the Quicklook upgrade.
+
+`null_verdict` is the first null check failed, ignoring Quicklook's other vetoes:
+
+| old verdict | control_fires | injection_reaches | follows_rotation | passes_null | untested |
+|---|---|---|---|---|---|
+| control_also_fires (148) | 88 | 10 | 0 | 9 | 41 |
+| methods_disagree (54) | 9 | 11 | 2 | 20 | 12 |
+| survives (17) | 2 | 1 | 1 | 11 | 2 |
+| too_few_common_epochs (102) | 13 | 33 | 0 | 40 | 16 |
+
+- **Vetted detections drop from 7 to 3, none added.** Removed: TIC 238611475 s62 (control),
+  270022396 s57 (rotation), 427312571 s57 and 461683405 s11 (injection). Left: TIC 21223786
+  s44 and s72 (methods disagree) and TIC 270618239 s82 (38.8 ppt, eclipsing-binary depth).
+  The tiers 1-3 conclusion stands.
+- 4 of the 17 survivors now fail: TIC 238611475 s62, 270022396 s57, 307733361 s45,
+  326182163 s102.
+- 314 of the 321 have median per-transit S/N below 10, which Quicklook rejects anyway.
+- **`untested` (71) is not a pass**: no control and no injection could be timed. Quicklook
+  itself does not reject on this.
+- Even in `passes_null`, the controls rarely test anything: windows without a dip are not
+  timed. With 20 injections the smallest possible FAP is 0.048.
+- **The two control tests do not agree, so `sector_gp_vet.py` keeps its own.** A control
+  fires in 148 flags with the old test and 112 with the null. Requiring the robust p-value
+  too, as the null does, only lowers the old count to 142. Of the 55 flags that still fire
+  only in the old test, 51 have no timed control in the null. The cause is not isolated;
+  one candidate is that the old test leaves the real transits in the light curve.
+
+### TOI-580.01 (TIC 81419525): not established
+
+Timed at the catalogue ephemeris. The raw test fires in s34, s35, s61, s62 and s89 (not
+s88, 5 transits). No control could be timed in any sector; one of the injections reaches
+the real signal in s62 only.
+
+| sector | median S/N | Quicklook vetted | method agreement (r, chi2) |
+|---|---|---|---|
+| 34 | 9.9 | rejected: S/N | no (0.45, 2.4) |
+| 35 | 10.2 | rejected: rotation alias | yes (0.88, 1.7) |
+| 61 | 10.4 | **detected** | yes (0.85, 2.4) |
+| 62 | 7.0 | rejected: S/N, injection | no (0.30, 299) |
+| 89 | 5.6 | rejected: S/N | no (0.47, 4.9) |
+
+Only s61 passes everything. s35 and s61 are worth a closer look, but this is not a TTV
+detection.
+
 ## Operational notes
 
 - The first batch driver died silently at 13:05 (started without `setsid`). Restarted

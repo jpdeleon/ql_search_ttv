@@ -55,6 +55,12 @@ H5_FIELDS = (
     "ttv_rms", "ttv_beta", "n_ttv_transits", "ttv_snr_median", "ttv_period_match",
     "ttv_rotation_alias", "ttv_low_snr", "ttv_n_cycle_solutions", "ttv_local_visit_pvalue",
 )
+# Written by Quicklook from jpdeleon/quicklook#106 on; NaN for older products.
+NULL_FIELDS = (
+    "ttv_spot_crossing", "ttv_oc_slope_rho", "ttv_oc_slope_p", "ttv_oc_rotation_p",
+    "ttv_null_ran", "ttv_null_statistic", "ttv_null_fap", "ttv_null_n_injections",
+    "ttv_null_injection_reaches", "ttv_null_control_fires", "ttv_null_control_statistics",
+)
 
 
 def _expand(stars: pd.DataFrame, tier: int) -> pd.DataFrame:
@@ -127,7 +133,8 @@ def classify(returncode: int, log: str, saved: list) -> str:
     return "failed" if returncode else "no_product"
 
 
-def run_one(row: dict, runs: Path = RUNS, runner=subprocess.run) -> dict:
+def run_one(row: dict, runs: Path = RUNS, runner=subprocess.run, build=command,
+            timeout: int = TIMEOUT_S) -> dict:
     """One `ql run` on one star-sector; never raises."""
     tic, sector = str(row["tic_id"]), int(row["sector"])
     folder = folder_for(tic, sector, runs)
@@ -136,7 +143,7 @@ def run_one(row: dict, runs: Path = RUNS, runner=subprocess.run) -> dict:
     result = {"tic_id": tic, "sector": sector, "tier": int(row["tier"])}
     try:
         done = runner(
-            command(tic, sector, folder), capture_output=True, text=True, timeout=TIMEOUT_S,
+            build(tic, sector, folder), capture_output=True, text=True, timeout=timeout,
             env={**os.environ, "MPLBACKEND": "Agg"},
         )
         log = done.stdout + done.stderr
@@ -176,7 +183,8 @@ def _hidden_timeout(state: str, key: tuple, runs: Path) -> bool:
 
 
 def run_queue(queue: pd.DataFrame, runs: Path = RUNS, runner=subprocess.run,
-              jobs: int = MAX_REQUESTS, retry: tuple = ()) -> int:
+              jobs: int = MAX_REQUESTS, retry: tuple = (), build=command,
+              timeout: int = TIMEOUT_S) -> int:
     status = runs / "status.jsonl"
     runs.mkdir(parents=True, exist_ok=True)
     finished = done_keys(status, retry)
@@ -193,7 +201,7 @@ def run_queue(queue: pd.DataFrame, runs: Path = RUNS, runner=subprocess.run,
         if pause:
             LOG.info("MAST slow (%d timeouts in a row): waiting %d s", streak[0], pause)
             time.sleep(pause)
-        result = run_one(row, runs, runner)
+        result = run_one(row, runs, runner, build, timeout)
         if result["status"] == "rate_limited":
             limited.set()
         with lock, status.open("a") as handle:
@@ -213,10 +221,16 @@ def read_h5(path: Path) -> dict:
     data = h5io.load(str(path))
     out = {"tic_id": str(data.get("ticid", "")), "sector": int(data.get("sector", -1)),
            "path": str(path)}
-    for key in H5_FIELDS:
-        value = data.get(key, np.nan)
-        out[key] = value.item() if hasattr(value, "item") else value
+    for key in (*H5_FIELDS, *NULL_FIELDS):
+        out[key] = _cell(data.get(key, np.nan))
     return out
+
+
+def _cell(value):
+    """One CSV cell: numpy scalars unwrapped, arrays joined with ``;``."""
+    if isinstance(value, (list, tuple, np.ndarray)) and np.ndim(value) == 1:
+        return ";".join(f"{v:.6g}" for v in value)
+    return value.item() if hasattr(value, "item") else value
 
 
 def collect(runs: Path = RUNS, queue_path: Path = OUT / "queue.csv") -> pd.DataFrame:
