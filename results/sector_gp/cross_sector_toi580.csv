@@ -1,0 +1,2 @@
+tic_id,seed,n_cached_sectors,period,t0_btjd,duration,status,n_visits,n_timed,n_timed_sectors,baseline_days,refined_period,refined_t0_btjd,phase_offset,score,model,super_period_days,injection_depth,n_null,usable_nulls,empirical_fap,n_injected_each,recovered_sine,recovered_drift
+81419525,TOI-580.01,6,1.5498373,3012.4275420000777,0.11370833333333334,tested,25,25,6,1510.4069229705465,1.5498373,3012.393603957012,-0.021897810218978103,4.874600773307955,sinusoid,71.07797284567278,0.001695661716238025,63,63,0.015625,8,8,3
