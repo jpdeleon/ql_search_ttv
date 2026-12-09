@@ -128,3 +128,10 @@ significance across 8,333 blind searches. In 378 variable-signal trials the same
 individual screen recovered 65 signals at the correct orbital period. It accepted
 zero of 126 constant-period trials. See the [sector results](../sector_gp/NOTES.md)
 and [recovery map](../ttv_recovery/sensitivity.csv).
+
+The cross-sector follow-up combined cached GP-detrended sectors for 1,491
+catalog and blind seeds on 1,194 stars. Of 875 signals with calibrated timing
+tests, 267 passed the individual 5% threshold. The 63-injection resolution
+precludes a survey-wide claim. Among 20-minute injected signals the correct
+model class passed the individual test for 24.5% of sinusoids and 6.4% of
+quadratic drifts. See the [full-baseline search results](../sector_gp/NOTES.md#cross-sector-timing-search-2026-12-10).

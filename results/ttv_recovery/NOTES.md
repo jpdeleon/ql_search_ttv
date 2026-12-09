@@ -84,3 +84,11 @@ variability it was 13/126, 37/126 and 15/126. Across increasing thirds of the
 original light curve's measured rotation period it was 5/126, 27/126 and
 33/126. Each rotation bin contains seven hosts. Period estimates on quiet stars
 can be unreliable. The bounds and denominators are in `sensitivity.csv`.
+
+A threshold audit retaining the same nuisance, rotation, SDE and method-agreement
+cuts recovered 61/378 variable trials at empirical FAP ≤ 1/21, 65/378 at 0.05,
+and 67/378 at 0.10. All three gave zero accepted constant-period trials at the
+injected period out of 126. We retain 0.05 for individual screening: it recovers
+four more injections than the strictest cut, and doubling it gains only two.
+The same trial grid informed this choice. The 126 controls cannot measure
+false-alarm rates at the survey-wide threshold.

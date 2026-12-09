@@ -180,7 +180,9 @@ The local MuSCAT database was checked on 2026-12-09 for the ten individual-scree
 survivors. A 30 arcsec match between their cached TESS target-list coordinates
 and 3,415 parseable MuSCAT target positions returned zero matches. Another 131
 MuSCAT entries lacked usable coordinates. This check covers target pointings
-only. Incidental field stars and those 131 entries remain unassessed.
+only. A second check for exact normalized TIC, CTOI and catalog aliases among
+all 3,546 target names also found no matches. Incidental field stars and
+unrecognized aliases remain unassessed.
 
 For reproducibility the calibrated CLI uses the editable Quicklook checkout at
 `runs/null/quicklook` in `.venv-null`. The run commands check its Git revision
@@ -236,3 +238,82 @@ The [summary](robustness_summary.csv) includes the consensus p-values and
 O-C correlations. The [fit table](robustness_fits.csv) contains each reduction;
 the [epoch table](robustness_epochs.csv) contains the 1,003 individual timing
 measurements (BTJD, errors in days).
+
+## Cross-sector timing search, 2026-12-10
+
+The full-baseline search tested a linear ephemeris against a sinusoidal timing
+variation and a quadratic drift. It used the cached GP-detrended SPOC flux from
+the original survey and its extension. Reproduce it with
+`scripts/limits.sh 12 .venv-null/bin/python -m ttvsurvey.cross_sector --workers 12`.
+The [seed table](cross_sector.csv) includes every attempted seed and its status.
+The [visit table](cross_sector_visits.csv) gives the time of each measured visit
+in BTJD, its timing offset from the refined seed and its formal error in minutes.
+
+### Search sample and timing model
+
+- Require at least two cached sectors. Include young-catalog signals with complete
+  orbital ephemerides, the strongest blind seed with SDE ≥ 7 on each star, and
+  distinct raw or vetted timing flags with SDE ≥ 7. Blind seeds can enter on the
+  strength of a single sector. Merge seeds on the same star only when both their
+  period (within 0.6%) and predicted conjunction (within one duration) agree. Repeated catalog memberships share one ephemeris and one test.
+  The sample contains 61 catalog and 1,430 blind seeds on 1,194 stars.
+- Group neighbouring cycles within each sector into short visits (typically at
+  most eight days, at least one orbit). Fold the native exposures onto 48–512
+  phase bins, retaining cadence counts and weighting each sector by its robust
+  point-to-point scatter. Fit a local constant plus a trapezoid with fixed seed
+  duration in a symmetric fitting window, using the observed phase coverage.
+  Catalog periods are held fixed when locating the dip. Blind seeds search a
+  ±0.6% period range over all visits. Both allow a phase adjustment around the
+  seed. Each usable visit needs a positive peak with timing S/N ≥ 3 inside the
+  timing window. Curvature and phase-bin width set the formal arrival-time error.
+- Require six timed visits spanning at least 60 days and at least two sectors.
+  Compare weighted fits after refitting a linear ephemeris in each alternative.
+  Search sinusoid periods from approximately 60 days to the observed baseline
+  with four frequency samples per independent Fourier spacing. Take the larger
+  improvement in chi-square across the full sinusoid scan and quadratic drift.
+- For each testable seed inject 63 constant-period trains of its fitted depth at
+  random off-transit phases into the observed folded flux. Repeat the same
+  orbital refinement, timing cuts, and full model scan on each. Count unusable
+  nulls as exceedances and use the add-one empirical FAP. This calibrates
+  the timing search conditional on the selected seed, GP reduction, and
+  off-phase noise being representative. The injections reuse the same
+  photometry and do not resample the blind planet discovery stage.
+- Inject eight sinusoidal and eight quadratic signals per testable seed on the
+  same calendar. The sinusoid has a 20-minute semi-amplitude and random phase
+  at 180 days, capped by the baseline. The quadratic reaches 20 minutes at
+  half a baseline from the mean visit time, with a random sign. Recovery
+  requires individual FAP ≤ 0.05 and selection of the injected model class.
+  The sinusoid criterion does not require an exact super-period match.
+
+### Outcome
+
+| Search outcome | Seeds |
+| --- | ---: |
+| Calibrated | 875 |
+| Too few usable timings or insufficient timed baseline | 439 |
+| Too few visits or insufficient photometric baseline | 176 |
+| No positive injection depth | 1 |
+| Total attempted | 1,491 |
+
+The calibrated sample covers 624 stars and includes 32 catalog and 843 blind
+seeds. Their visit baselines span 70–2,936 days (median 1,516). Of 55,125
+constant-period injections, 49,205 yielded a timing-model comparison. Before
+multiplicity correction, 267 seeds reached individual FAP ≤ 0.05; 199 reached
+the simulation floor. Bonferroni correction across all 1,491 attempted seeds
+gives adjusted FAP 1 for every calibrated signal. The attainable minimum
+individual FAP of 1/64 exceeds the family threshold of 0.05/1,491. These data
+provide follow-up measurements but cannot establish a survey-wide detection.
+
+The sinusoid injections yielded 1,716/7,000 recoveries (24.5%); the quadratic
+injections yielded 450/7,000 (6.4%). This measures sensitivity at the tested
+amplitude and observing windows. In particular, a nondetection provides weak
+evidence against long-term drift. The separate
+[TOI-580.01 comparison](cross_sector_toi580.csv) uses its six targeted cached
+sectors and catalog ephemeris and is excluded from the blind-family correction.
+
+TOI-580.01 yielded 25 usable visits across six sectors (1,510-day baseline).
+The best sinusoid had a 71-day period and improved chi-square by 4.87 relative
+to a linear ephemeris. None of its 63 constant-period controls reached that
+score (empirical FAP 1/64). This is a conditional timing result. The earlier
+detrending-window dependence and the low resolution of the off-phase calibration
+limit its interpretation as a planetary signal.
