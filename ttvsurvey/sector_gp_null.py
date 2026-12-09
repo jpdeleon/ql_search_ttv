@@ -21,6 +21,7 @@ import pandas as pd
 
 from ttvsurvey import sector_gp as sg
 from ttvsurvey.config import BTJD_OFFSET, ROOT
+from ttvsurvey.provenance import QUICKLOOK_NULL_REVISION
 
 LOG = logging.getLogger(__name__)
 QL_NULL = ROOT / ".venv-null" / "bin" / "ql"
@@ -107,7 +108,15 @@ def _load_vetted() -> pd.DataFrame:
     return pd.read_csv(OUT / "vetted.csv", dtype={"tic_id": str})
 
 
+def check_null_revision() -> None:
+    revision = quicklook_versions({"null": CLONES["null"]})["null"]
+    if revision != QUICKLOOK_NULL_REVISION:
+        raise ValueError(f"Survey calibration requires Quicklook {QUICKLOOK_NULL_REVISION}, "
+                         f"but {CLONES['null']} is at {revision}")
+
+
 def run(retry: tuple = ()) -> None:
+    check_null_revision()
     queue = queue_from(_load_vetted())
     sg.run_queue(queue, RUNS, retry=retry, build=command, timeout=TIMEOUT_S)
     toi = pd.DataFrame({"tic_id": TOI580_TIC, "sector": _toi580_sectors(), "tier": 1})

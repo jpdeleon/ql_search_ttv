@@ -1,51 +1,31 @@
-"""Vet per-sector gp-joint TTV flags with off-phase controls.
+"""Vet flagged sector searches from saved empirical-null and timing measurements.
 
-On active stars a timing test can reject a linear ephemeris for any set of
-windows, transit or not (``results/young100/NOTES.md``). For every flagged
-star-sector this reruns the same `ql run` with ``--custom-ephem`` at the found
-period but shifted by 0.25, 0.5 and 0.75 in phase, so the windows hold no
-transit. A flag survives only if no control passes the same p-value cut and the
-real p-value is far below every control.
-
-    scripts/limits.sh 28 .venv/bin/python -m ttvsurvey.sector_gp_vet
+Run with python -m ttvsurvey.sector_gp_vet. The original vetted.csv is the
+historical comparison sample. Updated verdicts go to empirical_vetted.csv.
 """
-
 from __future__ import annotations
 
-import json
+import argparse
 import logging
-import os
-import subprocess
-import threading
-from concurrent.futures import ThreadPoolExecutor
+import shutil
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from ttvsurvey import sector_gp as sg
-from ttvsurvey.downloads import MAX_REQUESTS
+from ttvsurvey import sector_gp_null as sgn
 
 LOG = logging.getLogger(__name__)
-PHASES = (0.25, 0.5, 0.75)
-P_CUT = 1e-3
-CONTROL_MARGIN = 100.0  # real p must be this many times smaller than every control
+FAP_CUT = 0.05
 MIN_SDE = 7.0
 
 
 def flagged(runs: pd.DataFrame) -> pd.DataFrame:
     """Star-sectors where Quicklook's raw or vetted TTV test fired on a real signal."""
-    fired = runs.ttv_detected.astype(bool) | runs.ttv_detected_raw.astype(bool)
-    keep = fired & (runs.SDE >= MIN_SDE) & ~runs.ttv_rotation_alias.astype(bool)
+    fired = runs.ttv_detected.eq(True) | runs.ttv_detected_raw.eq(True)
+    keep = fired & (runs.SDE >= MIN_SDE) & runs.ttv_rotation_alias.eq(False)
     return runs[keep].reset_index(drop=True)
-
-
-def control_command(row: dict, phase: float, folder: Path, ql: Path = sg.QL) -> list[str]:
-    period, duration = float(row["period"]), float(row["duration"])
-    t0 = float(row["T0"]) + phase * period
-    ephem = [t0, 0.001, period, 1e-5, duration, duration / 10]
-    base = sg.command(str(row["tic_id"]), int(row["sector"]), folder, ql)
-    return [*base, "--custom-ephem", *(f"{v:.7f}" for v in ephem)]
 
 
 AGREE_R = 0.7       # a real TTV: the two timing methods move together
@@ -90,77 +70,65 @@ def method_agreement(path: str) -> dict:
     return out
 
 
-def final_verdict(control: str, agree: dict) -> str:
-    if control in ("control_also_fires", "not_separated"):
-        return control
-    if agree["n_common"] < 4:
+def empirical_verdict(row: dict) -> str:
+    """Screen an individual flag before correcting for the full search family."""
+    if row.get("ttv_rotation_alias", False):
+        return "rotation_alias"
+    if pd.isna(row.get("ttv_null_ran")) or not row["ttv_null_ran"]:
+        return "untested"
+    if pd.isna(row.get("ttv_null_control_fires")):
+        return "untested"
+    if row["ttv_null_control_fires"]:
+        return "control_fires"
+    if row.get("ttv_oc_slope_p", np.nan) < sgn.P_CUT:
+        return "follows_slope"
+    if row.get("ttv_oc_rotation_p", np.nan) < sgn.P_CUT:
+        return "follows_rotation"
+    fap = row.get("ttv_null_fap", np.nan)
+    if pd.isna(fap) or not 0 < fap <= 1:
+        return "untested"
+    if fap > FAP_CUT:
+        return "empirical_fap"
+    if not row.get("n_common", 0) >= 4:
         return "too_few_common_epochs"
-    if agree["agree_r"] < AGREE_R or agree["diff_chi2"] > AGREE_CHI2:
+    if not (row.get("agree_r", np.nan) >= AGREE_R
+            and row.get("diff_chi2", np.nan) <= AGREE_CHI2):
         return "methods_disagree"
-    return "survives"
+    return "passes_screen"
 
 
-def verdict(real_p: float, control_p: list[float]) -> str:
-    finite = [p for p in control_p if np.isfinite(p)]
-    if not finite:
-        return "control_quiet"  # off-phase windows hold no dip above the seed S/N
-    if min(finite) < P_CUT:
-        return "control_also_fires"
-    if real_p * CONTROL_MARGIN > min(finite):
-        return "not_separated"
-    return "survives"
+def empirical_table() -> pd.DataFrame:
+    """Use both disjoint blind surveys as one Bonferroni family."""
+    from ttvsurvey import sector_gp_ext as ext
 
-
-def _run_control(row: dict, phase: float, out: Path, runner) -> float:
-    folder = out / f"TIC{row['tic_id']}" / f"s{int(row['sector']):03d}" / f"off{phase:.2f}"
-    folder.mkdir(parents=True, exist_ok=True)
-    saved = sorted(folder.glob("*_tls.h5"))
-    if not saved:
-        try:
-            done = runner(control_command(row, phase, folder), capture_output=True, text=True,
-                          timeout=sg.TIMEOUT_S, env={**os.environ, "MPLBACKEND": "Agg"})
-            (folder / "ql.log").write_text(done.stdout + done.stderr)
-        except (OSError, subprocess.SubprocessError) as error:
-            LOG.warning("control TIC %s: %s", row["tic_id"], error)
-        saved = sorted(folder.glob("*_tls.h5"))
-    if not saved:
-        return np.nan
-    p = sg.read_h5(saved[-1]).get("ttv_pvalue", np.nan)
-    return float(p) if p is not None else np.nan
-
-
-def vet(cands: pd.DataFrame, out: Path = sg.RUNS / "controls", runner=subprocess.run) -> pd.DataFrame:
-    lock, rows = threading.Lock(), []
-
-    def one(job):
-        row, phase = job
-        p = _run_control(row, phase, out, runner)
-        with lock:
-            rows.append({"tic_id": row["tic_id"], "sector": row["sector"], "phase": phase,
-                         "control_p": p})
-
-    jobs = [(r, ph) for r in cands.to_dict("records") for ph in PHASES]
-    with ThreadPoolExecutor(max_workers=MAX_REQUESTS) as pool:
-        list(pool.map(one, jobs))
-    controls = pd.DataFrame(rows, columns=["tic_id", "sector", "phase", "control_p"])
-    grouped = controls.groupby(["tic_id", "sector"]).control_p.apply(list).rename("control_ps")
-    table = cands.merge(grouped.reset_index(), on=["tic_id", "sector"], how="left")
-    table["verdict"] = [verdict(float(r.ttv_pvalue), r.control_ps if isinstance(r.control_ps, list) else [])
-                        for r in table.itertuples()]
-    table["control_ps"] = table.control_ps.map(json.dumps)
-    return add_agreement(table)
-
-
-def add_agreement(table: pd.DataFrame) -> pd.DataFrame:
-    agree = pd.DataFrame([method_agreement(p) for p in table.path])
-    table = pd.concat([table.drop(columns=agree.columns, errors="ignore").reset_index(drop=True),
-                       agree], axis=1)
-    table["verdict"] = [final_verdict(c, a) for c, a in
-                        zip(table.verdict, agree.to_dict("records"))]
-    return table
+    keys = ["tic_id", "sector"]
+    agreement = ["n_common", "agree_r", "diff_chi2"]
+    original = pd.read_csv(sg.OUT / "runs.csv", dtype={"tic_id": str})
+    extra = pd.read_csv(ext.OUT / "runs.csv", dtype={"tic_id": str})
+    family_size = len(pd.concat([original[keys], extra[keys]]).drop_duplicates())
+    reruns = pd.read_csv(sg.OUT / "null_rerun.csv", dtype={"tic_id": str})
+    old = pd.read_csv(sg.OUT / "vetted.csv", dtype={"tic_id": str})
+    first = reruns.merge(old[keys + agreement], on=keys, validate="one_to_one", how="left")
+    new = flagged(extra)
+    metrics = []
+    for row in new.itertuples():
+        folder = ext.RUNS / f"TIC{row.tic_id}" / f"s{row.sector:03d}"
+        paths = list(folder.glob("*_tls.h5"))
+        if len(paths) != 1:
+            raise ValueError(f"Expected one cached timing product in {folder}, found {len(paths)}")
+        metrics.append(method_agreement(str(paths[0])))
+    new = pd.concat([new, pd.DataFrame(metrics)], axis=1)
+    table = pd.concat([first, new], ignore_index=True)
+    table["screen"] = [empirical_verdict(row) for row in table.to_dict("records")]
+    table["n_searches"] = family_size
+    table["fap_bonferroni"] = (family_size * table.ttv_null_fap).clip(upper=1)
+    table["survey_candidate"] = (table.screen == "passes_screen") & (table.fap_bonferroni <= FAP_CUT)
+    return table[keys + ["tier", "old_verdict", "ttv_null_fap", *agreement, "screen",
+                         "n_searches", "fap_bonferroni", "survey_candidate"]]
 
 
 MANUAL = sg.ROOT / "for_manual_vetting"
+MANUAL_INDEX = sg.ROOT / "runs" / "manual_vetting_index.csv"
 INDEX_COLUMNS = (
     "tier", "tic_id", "sector", "cluster", "age_myr", "probability", "tmag", "period", "SDE",
     "depth_ppt", "n_ttv_transits", "ttv_pvalue", "ttv_pvalue_robust", "ttv_amplitude",
@@ -168,44 +136,59 @@ INDEX_COLUMNS = (
 )
 
 
-def export(cands: pd.DataFrame, dest: Path = MANUAL, vetted: pd.DataFrame | None = None) -> Path:
-    """Copy each flagged star-sector's figures, h5 and log to ``dest`` with an index."""
-    import shutil
+def copy_figures(source: Path, target: Path) -> None:
+    target.mkdir(parents=True, exist_ok=True)
+    for figure in source.iterdir():
+        if figure.is_file() and figure.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg", ".pdf"}:
+            shutil.copy2(figure, target / figure.name)
 
+
+def export(cands: pd.DataFrame, dest: Path = MANUAL, vetted: pd.DataFrame | None = None,
+           index_path: Path = MANUAL_INDEX) -> Path:
+    """Export figures for inspection and write the machine-readable index separately."""
     dest.mkdir(parents=True, exist_ok=True)
     index = cands[[c for c in INDEX_COLUMNS if c in cands]].copy()
     if vetted is not None and not vetted.empty:
-        index = index.merge(vetted[[c for c in ("tic_id", "sector", "verdict", "control_ps", "agree_r", "diff_chi2", "n_common", "local_visit_p") if c in vetted]],
-                            on=["tic_id", "sector"], how="left")
+        keys = ["tic_id", "sector"]
+        index = index.merge(vetted.drop(columns="tier", errors="ignore"), on=keys,
+                            how="left", validate="one_to_one")
     index["folder"] = [f"TIC{t}_s{int(s):03d}" for t, s in zip(index.tic_id, index.sector)]
     for row in cands.itertuples():
         src = Path(row.path).parent
         target = dest / f"TIC{row.tic_id}_s{int(row.sector):03d}"
-        target.mkdir(exist_ok=True)
-        for f in src.iterdir():
-            if f.is_file():
-                shutil.copy2(f, target / f.name)
-    index = index.sort_values(["ttv_detected", "tier", "ttv_pvalue"], ascending=[False, True, True])
-    index.to_csv(dest / "index.csv", index=False)
+        copy_figures(src, target)
+    index = index.sort_values(["tier", "tic_id", "sector"])
+    if index_path.exists():
+        # Keep historical verdicts and any inspection notes when refreshing the export.
+        previous = pd.read_csv(index_path, dtype={"tic_id": str})
+        keep = [c for c in previous if c not in index]
+        index = index.merge(previous[["folder", *keep]], on="folder", how="left",
+                            validate="one_to_one")
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    index.to_csv(index_path, index=False)
     return dest
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    if len(os.sys.argv) > 1 and os.sys.argv[1] == "export":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", nargs="?", default="vet", choices=("vet", "export"))
+    if parser.parse_args().action == "export":
+        from ttvsurvey import sector_gp_ext as ext
+
         runs = pd.read_csv(sg.OUT / "runs.csv", dtype={"tic_id": str})
-        vetted_path = sg.OUT / "vetted.csv"
-        vetted = pd.read_csv(vetted_path, dtype={"tic_id": str}) if vetted_path.exists() else None
-        cands = flagged(runs)
+        extra = pd.read_csv(ext.OUT / "runs.csv", dtype={"tic_id": str})
+        new = flagged(extra)
+        new["path"] = [next((ext.RUNS / f"TIC{t}" / f"s{s:03d}").glob("*_tls.h5"))
+                       for t, s in zip(new.tic_id, new.sector)]
+        cands = pd.concat([flagged(runs), new], ignore_index=True)
+        vetted = empirical_table()
         export(cands, vetted=vetted)
         LOG.info("exported %d flagged star-sectors to %s", len(cands), MANUAL)
         return
-    runs = pd.read_csv(sg.OUT / "runs.csv", dtype={"tic_id": str})
-    cands = flagged(runs)
-    LOG.info("%d flagged star-sectors of %d", len(cands), len(runs))
-    table = vet(cands)
-    table.to_csv(sg.OUT / "vetted.csv", index=False)
-    LOG.info("%s", table.verdict.value_counts().to_dict())
+    table = empirical_table()
+    table.to_csv(sg.OUT / "empirical_vetted.csv", index=False)
+    LOG.info("%s", table.screen.value_counts().to_dict())
 
 
 if __name__ == "__main__":

@@ -119,3 +119,12 @@ Against:
 
 Ephemeris (SPOC fit): P = 1.5498352 d, T0 = 2459229.76262 BJD (TDB).
 Controls: `toi580_controls.csv` (one-off script, not kept; log `rob580.log`).
+
+## Survey follow-up, 2026-12-09
+
+In the broader young-star sample, ten of 387 flagged sectors passed the individual
+empirical screen. The available 20-injection null cannot establish survey-wide
+significance across 8,333 blind searches. In 378 variable-signal trials the same
+individual screen recovered 65 signals at the correct orbital period. It accepted
+zero of 126 constant-period trials. See the [sector results](../sector_gp/NOTES.md)
+and [recovery map](../ttv_recovery/sensitivity.csv).

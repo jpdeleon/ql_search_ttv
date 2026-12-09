@@ -157,6 +157,33 @@ detection.
   with the older `no_data` records that show the timeout. Workers back off 60 s doubling
   to 15 min while timeouts come in a row. Driver restarted at 16:35.
 - 2 controls failed on an ExoFOP non-JSON reply ("No TIC data found"), not reproducible.
-- All flags vetted 2026-12-07; verdicts in `vetted.csv` and `for_manual_vetting/index.csv`.
-- `for_manual_vetting/` holds a copy of every flagged star-sector with `index.csv`
-  (verdicts included). It is refreshed hourly while the batch runs and once at the end.
+- All flags vetted 2026-12-07; historical verdicts in `vetted.csv`.
+- The local `for_manual_vetting/` contains figures grouped by TIC and sector. Both export commands keep the inspection index in `runs/manual_vetting_index.csv`. The original HDF5 products and logs live under `runs/`.
+
+## Empirical survey screen, 2026-12-09
+
+Run `python -m ttvsurvey.sector_gp_vet` to generate `empirical_vetted.csv` from
+the existing null reruns, archived timing agreement and cached extension products.
+The table covers the 321 original flags and 66 extension flags. Historical
+off-phase rerun verdicts remain in `vetted.csv`.
+
+At an individual empirical FAP of at most 0.05, 10 original flags and zero
+extension flags passed the control, nuisance and timing-agreement checks.
+The empirical FAP uses (1 + exceedances) / (1 + usable injections).
+A Bonferroni correction across all 8,333 distinct measured blind star-sectors
+gives zero survey candidates. The separate targeted TOI-580.01 rerun is outside
+this blind family. Even a perfect 20-injection null gives FAP 1/21, far above
+0.05/8,333. These runs cannot resolve survey-wide significance. A more sensitive
+test needs deeper null sampling or calibration of the entire search maximum.
+
+The local MuSCAT database was checked on 2026-12-09 for the ten individual-screen
+survivors. A 30 arcsec match between their cached TESS target-list coordinates
+and 3,415 parseable MuSCAT target positions returned zero matches. Another 131
+MuSCAT entries lacked usable coordinates. This check covers target pointings
+only. Incidental field stars and those 131 entries remain unassessed.
+
+For reproducibility the calibrated CLI uses the editable Quicklook checkout at
+`runs/null/quicklook` in `.venv-null`. The run commands check its Git revision
+against `QUICKLOOK_NULL_REVISION` in `ttvsurvey/provenance.py`. The extension
+and injection trials used the plotting-only change saved in
+`../sector_gp_ext/quicklook_river_fix.patch`.

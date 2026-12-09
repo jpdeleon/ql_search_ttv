@@ -59,32 +59,24 @@ def test_run_queue_logs_and_skips_finished(tmp_path):
     assert len(calls) == 2
 
 
-def test_off_phase_verdicts():
-    from ttvsurvey.sector_gp_vet import verdict
+def test_empirical_screen_requires_calibration_and_finite_agreement():
+    from ttvsurvey.sector_gp_vet import empirical_verdict
 
-    assert verdict(1e-8, [0.2, 0.5, 0.03]) == "survives"
-    assert verdict(1e-8, [1e-5, 0.5, 0.3]) == "control_also_fires"
-    assert verdict(1e-4, [0.005, 0.5, 0.3]) == "not_separated"
-    assert verdict(1e-8, [float("nan")]) == "control_quiet"
-
-
-def test_control_command_shifts_epoch_by_phase(tmp_path):
-    from ttvsurvey.sector_gp_vet import control_command
-
-    row = {"tic_id": "9", "sector": 3, "period": 2.0, "T0": 1000.0, "duration": 0.1}
-    cmd = control_command(row, 0.5, tmp_path, ql="ql")
-    ephem = cmd[cmd.index("--custom-ephem") + 1:]
-    assert float(ephem[0]) == 1001.0 and float(ephem[2]) == 2.0
-
-
-def test_final_verdict_needs_agreeing_methods():
-    from ttvsurvey.sector_gp_vet import final_verdict
-
-    good = {"n_common": 8, "agree_r": 0.9, "diff_chi2": 1.2}
-    assert final_verdict("control_quiet", good) == "survives"
-    assert final_verdict("control_quiet", {**good, "agree_r": 0.2}) == "methods_disagree"
-    assert final_verdict("control_quiet", {**good, "n_common": 3}) == "too_few_common_epochs"
-    assert final_verdict("control_also_fires", good) == "control_also_fires"
+    good = {"ttv_null_ran": True, "ttv_null_control_fires": False, "ttv_null_fap": 1 / 21, "n_common": 5,
+            "agree_r": 0.9, "diff_chi2": 1.0}
+    assert empirical_verdict(good) == "passes_screen"
+    for override, verdict in [
+        ({"ttv_null_ran": False}, "untested"),
+        ({"ttv_null_fap": float("nan")}, "untested"),
+        ({"ttv_null_fap": 1 / 18}, "empirical_fap"),
+        ({"ttv_rotation_alias": True}, "rotation_alias"),
+        ({"ttv_null_control_fires": True}, "control_fires"),
+        ({"ttv_oc_rotation_p": 0.005}, "follows_rotation"),
+        ({"ttv_oc_slope_p": 0.005}, "follows_slope"),
+        ({"n_common": 3}, "too_few_common_epochs"),
+        ({"agree_r": float("nan")}, "methods_disagree"),
+    ]:
+        assert empirical_verdict({**good, **override}) == verdict
 
 
 def test_saturated_tier3_stars_run_last():

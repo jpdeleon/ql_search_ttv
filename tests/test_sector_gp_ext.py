@@ -51,6 +51,8 @@ def test_run_uses_the_null_command(tmp_path, monkeypatch):
 def _run(tmp_path, tic, sector, **flags):
     folder = tmp_path / "runs" / f"TIC{tic}" / f"s{sector:03d}"
     folder.mkdir(parents=True)
+    (folder / "run_tls.h5").write_bytes(b"data")
+    (folder / "ql.log").write_text("log")
     (folder / "plot.png").write_text("png")
     return {
         "tic_id": tic, "sector": sector, "tier": 4, "SDE": 10.0, "ttv_pvalue": 1e-5,
@@ -63,8 +65,10 @@ def _run(tmp_path, tic, sector, **flags):
 def test_export_appends_new_flags_and_keeps_existing_rows(tmp_path, monkeypatch):
     dest = tmp_path / "vet"
     dest.mkdir()
+    index_path = tmp_path / "runs" / "manual_vetting_index.csv"
+    index_path.parent.mkdir()
     pd.DataFrame({"tic_id": ["9"], "sector": [1], "verdict": ["survives"],
-                  "folder": ["TIC9_s001"]}).to_csv(dest / "index.csv", index=False)
+                  "folder": ["TIC9_s001"]}).to_csv(index_path, index=False)
     runs = pd.DataFrame([
         _run(tmp_path, "1", 6),
         _run(tmp_path, "2", 7, ttv_detected_raw=False),
@@ -72,13 +76,13 @@ def test_export_appends_new_flags_and_keeps_existing_rows(tmp_path, monkeypatch)
     monkeypatch.setattr(sector_gp_ext.sgv, "method_agreement",
                         lambda path: {"n_common": 5, "agree_r": 0.9, "diff_chi2": 1.0})
 
-    first = sector_gp_ext.export(runs, dest)
-    second = sector_gp_ext.export(runs, dest)
+    first = sector_gp_ext.export(runs, dest, index_path)
+    second = sector_gp_ext.export(runs, dest, index_path)
 
-    index = pd.read_csv(dest / "index.csv", dtype={"tic_id": str})
+    index = pd.read_csv(index_path, dtype={"tic_id": str})
     assert (first, second) == (1, 0)
     assert list(index.folder) == ["TIC9_s001", "TIC1_s006"]
     assert index.verdict.iloc[0] == "survives"
     assert index.null_verdict.iloc[1] == "control_fires"
     assert index.agree_r.iloc[1] == 0.9
-    assert (dest / "TIC1_s006" / "plot.png").exists()
+    assert [p.name for p in dest.rglob("*") if p.is_file()] == ["plot.png"]

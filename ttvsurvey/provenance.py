@@ -8,6 +8,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 
+# Calibrated gp-joint revision used by the saved empirical-null searches.
+QUICKLOOK_NULL_REVISION = "d497f2635ce1f1e8c2f5675489149338acd64f06"
+
+
 def md5_file(path: Path) -> str:
     return _hash_file(path, hashlib.md5())
 
