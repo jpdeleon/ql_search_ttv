@@ -97,6 +97,56 @@ The pilot needs the latest Quicklook in a second environment: clone it, then `uv
 - On AU Mic, flattened-light-curve mid-times differ from published ones by a median 70 min (b) and 148 min (c). Raw-flux local fits agree to 7-8 min, with reduced chi-square far above 1.
 - Of 146 planets from the Agol & Fabrycky review, 108 were timed. Of the 65 timed planets that NExScI flags for TTVs, 23 passed a timing route.
 
+**Quicklook TTV recovery on the Agol target list (2026-12-10).** The 63 listed
+systems resolve to 146 planets and candidates around 58 hosts. We ran three
+Quicklook configurations for all 145 planets with cached photometry. Kepler-1625 b
+had no cached light curve. All 94 archive-flagged TTV planets remain in the
+recovery denominator.
+
+| Outcome among archive-flagged planets | Biweight | Wōtan GP | GP-joint |
+| --- | ---: | ---: | ---: |
+| At least one transit timed | 55/94 (58.5%) | 43/94 (45.7%) | 49/94 (52.1%) |
+| Passed the original recovery rule | 11/94 (11.7%) | 5/94 (5.3%) | 6/94 (6.4%) |
+| Quicklook raw detection | 16/94 (17.0%) | 10/94 (10.6%) | 18/94 (19.1%) |
+| Passed Quicklook vetting | 4/94 (4.3%) | 2/94 (2.1%) | 5/94 (5.3%) |
+
+The original recovery rule requires at least one timing and either a planet-level
+TTV detection meeting the period and S/N cuts, or a significant raw-flux visit
+timing result (at least three usable visits, p < 0.001). All recoveries in this
+run came from the planet-level test. Quicklook requires ten samples within
+±0.04 d of mid-transit for the visit test. At 30-minute cadence all three methods
+returned zero usable visits. Biweight recovered every flagged planet
+recovered by GP, plus TOI-1136 d, TOI-1136 e, TOI-1266 b, TOI-199 b,
+TOI-2525 c and TOI-270 c.
+
+All three runs used the same cached sectors, catalog ephemerides and 30-minute binned
+fluxes. Binning made the dense Wōtan GP fit feasible. The historical 23/94
+(24.5%) used the original cadence and a different reduction. The matched
+biweight run provides a control at the same cadence.
+The recovery counts exclude the separate cross-sector screen from issue #15.
+
+The driver invokes the pinned `ql run` command with `--ttv-search`,
+`--custom-ephem`, `--ttv-window 2` and `--ttv-null 20`. The GP uses
+`--flatten-method gp --gp-kernel squared_exp --gp-kernel-size 1`, Wōtan's
+squared-exponential kernel. The control uses `--flatten-method biweight`.
+Both Wōtan methods use `--window-length 1`. With `--flatten-method gp-joint`,
+Quicklook fits a shared transit shape and individual transit times on the raw
+flux with a rotation GP. All three configurations use `--edge-cutoff 0`. The driver leaves
+`--mask-ephem` off because Quicklook removes those cadences before timing.
+The two Wōtan fits use unmasked data for detrending. The preliminary TLS grid spans
+±2% around the shorter of the catalog period and one quarter of the baseline.
+For TOI-561 b the TLS grid is centered at 0.65 d to clear its solar-density
+period floor. For WASP-47 e the short-period TLS template has no in-transit
+samples, so the preliminary search uses the period of WASP-47 b (4.159151 d).
+Quicklook times each target at its own catalog ephemeris in all three configurations.
+
+Reproduce from the cached light curves and pinned checkout with
+`MPLBACKEND=Agg MEMORY_PER_CPU_GB=6 scripts/limits.sh 4 .venv-null/bin/python -m ttvsurvey.agol_rebenchmark --workers 4`.
+The [per-planet results](benchmarks/agol_quicklook/agol2025_quicklook.csv) include transit counts,
+both recovery routes, raw and vetted Quicklook verdicts, and empirical null FAPs.
+Add `--planet "TOI-1130 c" --figures` to the benchmark command to write a river
+diagram and O−C panel for each method under `benchmarks/agol_quicklook/TOI-1130_c/`.
+
 ### Injections and false alarms
 
 1440 injections into 40 young hosts. Blind recovery means TLS finds the injected period with SDE of at least 7. Timing means the vetted planet route or the visit route, seeded with the true ephemeris. The last column counts trials passing both.

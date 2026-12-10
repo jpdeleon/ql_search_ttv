@@ -54,6 +54,7 @@ def sample() -> dict:
     bench = shaped[shaped.ttv_flag == 1]
     pool = shaped[(shaped.ttv_flag == 0) & ~shaped.hostname.isin(positives.hostname)]
     controls = match_controls(bench, pool, keys=["depth_ppm", "sy_tmag", "pl_orbper"])
+    controls["tic_id"] = controls.control.map(everything.set_index("pl_name").tic_id)
     controls.to_csv(RESULTS_DIR / "controls.csv", index=False)
     return {"positives": len(positives), "controls_matched": int(controls.control.notna().sum())}
 

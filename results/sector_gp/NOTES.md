@@ -158,7 +158,7 @@ detection.
   to 15 min while timeouts come in a row. Driver restarted at 16:35.
 - 2 controls failed on an ExoFOP non-JSON reply ("No TIC data found"), not reproducible.
 - All flags vetted 2026-12-07; historical verdicts in `vetted.csv`.
-- The local `for_manual_vetting/` contains figures grouped by TIC and sector. Both export commands keep the inspection index in `runs/manual_vetting_index.csv`. The original HDF5 products and logs live under `runs/`.
+- The local `for_manual_vetting/` contains figures for discovery flags awaiting inspection, grouped by TIC and sector. Both exporters exclude every sector of resolved Agol, NExScI benchmark, matched-control, recovery-gallery and TOI-580 comparison hosts by TIC. Both export commands keep the inspection index in `runs/manual_vetting_index.csv`. The original HDF5 products and logs live under `runs/`.
 
 ## Empirical survey screen, 2026-12-09
 

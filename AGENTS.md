@@ -10,6 +10,12 @@
   Prefer one bulk or TAP query over a loop of per-object requests, and never
   re-download what is already cached.
 
+# Run outputs
+
+- After each run, summarize the inputs processed, results, failures or missing data,
+  and where to find the outputs. Remove obsolete generated products within that
+  run's scope. Preserve source data, current figures, and inspection notes.
+
 # Running parallel jobs on the shared server
 
 The server (`muscat-ut3`) has 2 sockets x 32 cores x 2 hyperthreads: 64 physical
