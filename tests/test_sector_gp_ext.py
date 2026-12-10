@@ -86,3 +86,43 @@ def test_export_appends_new_flags_and_keeps_existing_rows(tmp_path, monkeypatch)
     assert index.null_verdict.iloc[1] == "control_fires"
     assert index.agree_r.iloc[1] == 0.9
     assert [p.name for p in dest.rglob("*") if p.is_file()] == ["plot.png"]
+
+
+def test_both_exports_exclude_benchmark_hosts_across_sectors(tmp_path, monkeypatch):
+    vet = sector_gp_ext.sgv
+    monkeypatch.setattr(vet, "benchmark_hosts", lambda: {"1"})
+    runs = pd.DataFrame([_run(tmp_path, "1", 6), _run(tmp_path, "1", 7)])
+    dest = tmp_path / "manual"
+    old = dest / "TIC1_s003"
+    old.mkdir(parents=True)
+    (old / "plot.png").write_text("old benchmark figure")
+    index = tmp_path / "runs" / "index.csv"
+    pd.DataFrame([{"tic_id": "1", "sector": 3, "folder": old.name}]).to_csv(index, index=False)
+    assert sector_gp_ext.export(runs, dest, index) == 0
+    assert pd.read_csv(index).empty and not list(dest.iterdir())
+    runs = pd.concat([runs, pd.DataFrame([_run(tmp_path, "2", 9)])])
+    vet.export(runs, dest, index_path=index)
+    assert list(pd.read_csv(index).folder) == ["TIC2_s009"]
+    assert {p.name for p in dest.iterdir()} == {"TIC2_s009"}
+
+
+def test_export_removes_stale_figures_and_keeps_notes(tmp_path, monkeypatch):
+    import json
+
+    vet = sector_gp_ext.sgv
+    monkeypatch.setattr(vet, "benchmark_hosts", set)
+    dest = tmp_path / "manual"
+    index = tmp_path / "runs" / "index.csv"
+    runs = pd.DataFrame([_run(tmp_path, "1", 6), _run(tmp_path, "2", 7)])
+    vet.export(runs, dest, index_path=index)
+    current, retired = dest / "TIC1_s006", dest / "TIC2_s007"
+    (current / "old.png").write_bytes(b"stale")
+    checkpoints = current / ".ipynb_checkpoints"
+    checkpoints.mkdir()
+    (checkpoints / "plot-checkpoint.png").write_bytes(b"old")
+    (retired / "notes.txt").write_text("inspection")
+    vet.export(runs.iloc[:1], dest, index_path=index)
+    assert {p.name for p in current.iterdir()} == {"plot.png"}
+    assert {p.name for p in retired.iterdir()} == {"notes.txt"}
+    summary = json.loads(index.with_suffix(".summary.json").read_text())
+    assert summary["star_sectors"] == summary["figures"] == summary["figure_checkpoints_removed"] == 1

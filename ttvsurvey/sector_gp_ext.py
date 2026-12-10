@@ -76,9 +76,18 @@ def export(runs: pd.DataFrame, dest: Path = sgv.MANUAL,
     """Add flagged star-sectors to the manual vetting folder, leaving existing rows alone."""
     old = (pd.read_csv(index_path, dtype={"tic_id": str}) if index_path.exists()
            else pd.DataFrame(columns=["folder"]))
+    excluded = sgv.benchmark_hosts()
+    searched = {f"TIC{t}_s{int(s):03d}" for t, s in zip(runs.tic_id, runs.sector)}
+    candidates = sgv.flagged(runs)
+    candidates = candidates.loc[~candidates.tic_id.map(sgv.clean_tic).isin(excluded)]
+    current = {f"TIC{t}_s{int(s):03d}" for t, s in zip(candidates.tic_id, candidates.sector)}
+    retired = searched - current
+    retired.update(p.name for p in dest.glob("TIC*_s*") if p.name.split("_")[0][3:] in excluded)
+    if not old.empty:
+        old = old.loc[~old.tic_id.map(sgv.clean_tic).isin(excluded) & ~old.folder.isin(retired)]
     known = set(old.folder)
     rows = []
-    for row in sgv.flagged(runs).to_dict("records"):
+    for row in candidates.to_dict("records"):
         folder = f"TIC{row['tic_id']}_s{int(row['sector']):03d}"
         sgv.copy_figures(Path(row["path"]).parent, dest / folder)
         if folder in known:
@@ -88,8 +97,8 @@ def export(runs: pd.DataFrame, dest: Path = sgv.MANUAL,
                      "null_verdict": sgn.null_verdict(row), "folder": folder})
     if rows:
         new = pd.DataFrame(rows).sort_values(["null_verdict", "ttv_pvalue"])
-        index_path.parent.mkdir(parents=True, exist_ok=True)
-        pd.concat([old, new], ignore_index=True).to_csv(index_path, index=False)
+        old = pd.concat([old, new], ignore_index=True)
+    sgv.finish_export(old, dest, index_path, retired)
     return len(rows)
 
 

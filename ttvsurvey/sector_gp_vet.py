@@ -6,7 +6,9 @@ historical comparison sample. Updated verdicts go to empirical_vetted.csv.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
+import re
 import shutil
 from pathlib import Path
 
@@ -15,6 +17,9 @@ import pandas as pd
 
 from ttvsurvey import sector_gp as sg
 from ttvsurvey import sector_gp_null as sgn
+
+from ttvsurvey.config import RESULTS_DIR
+from ttvsurvey.signals import clean_tic
 
 LOG = logging.getLogger(__name__)
 FAP_CUT = 0.05
@@ -136,17 +141,84 @@ INDEX_COLUMNS = (
 )
 
 
+def benchmark_hosts() -> set[str]:
+    """All resolved recovery and control hosts, including held-out systems."""
+    # Four Agol systems have no transiting-planet row but do have host IDs.
+    # NASA Archive alias lookup: GJ 876, KOI-120, KOI-1822. SIMBAD: CVSO 30
+    # (PTFO 8-8695). PSR B1257+12 has no TIC in the archive alias record.
+    hosts = {sgn.TOI580_TIC, "188580272", "27187870", "170236331", "264461976"}
+    for name in ("benchmarks", "controls", "agol2025_planets"):
+        ids = pd.read_csv(RESULTS_DIR / f"{name}.csv", usecols=["tic_id"], dtype=str)
+        hosts.update(ids.tic_id.dropna().map(clean_tic))
+    gallery = pd.read_csv(RESULTS_DIR / "recovery_gallery.csv", usecols=["product"])
+    hosts.update(gallery["product"].str.extract(r"^TIC(\d+)_", expand=False).dropna())
+    return hosts - {""}
+
+
+FIGURE_TYPES = {".png", ".jpg", ".jpeg", ".svg", ".pdf"}
+
+
 def copy_figures(source: Path, target: Path) -> None:
+    figures = {p.name: p for p in source.iterdir() if p.is_file() and p.suffix.lower() in FIGURE_TYPES}
     target.mkdir(parents=True, exist_ok=True)
-    for figure in source.iterdir():
-        if figure.is_file() and figure.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg", ".pdf"}:
-            shutil.copy2(figure, target / figure.name)
+    for name, figure in figures.items():
+        existing = target / name
+        if not existing.exists() or existing.stat().st_mtime_ns != figure.stat().st_mtime_ns or existing.stat().st_size != figure.stat().st_size:
+            shutil.copy2(figure, existing)
+    for old in target.iterdir():
+        if old.is_file() and old.suffix.lower() in FIGURE_TYPES and old.name not in figures:
+            old.unlink()
+
+
+def finish_export(index, dest, index_path, retired):
+    """Publish the current index, remove obsolete exported figures, and tally the queue."""
+    removed = 0
+    checkpoints_removed = 0
+    for name in set(index.folder) | set(retired):
+        if not re.fullmatch(r"TIC\d+_s\d+", name):
+            continue
+        folder = dest / name
+        checkpoints = folder / ".ipynb_checkpoints"
+        if folder.is_symlink() or checkpoints.is_symlink() or not checkpoints.is_dir():
+            continue
+        for figure in checkpoints.glob("*-checkpoint.*"):
+            if figure.is_file() and figure.suffix.lower() in FIGURE_TYPES:
+                figure.unlink()
+                checkpoints_removed += 1
+        if not any(checkpoints.iterdir()):
+            checkpoints.rmdir()
+    for name in set(retired) - set(index.folder):
+        if not re.fullmatch(r"TIC\d+_s\d+", name):
+            continue
+        folder = dest / name
+        if folder.is_symlink() or not folder.is_dir():
+            continue
+        for figure in folder.iterdir():
+            if figure.is_file() and figure.suffix.lower() in FIGURE_TYPES:
+                figure.unlink()
+                removed += 1
+        if not any(folder.iterdir()):
+            folder.rmdir()
+    index_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = index_path.with_suffix(".csv.tmp")
+    index.to_csv(tmp, index=False)
+    tmp.replace(index_path)
+    summary = {"star_sectors": len(index), "hosts": int(index.tic_id.nunique()) if len(index) else 0,
+               "figures": sum(1 for name in index.folder for p in (dest / name).glob("*")
+                              if p.is_file() and p.suffix.lower() in FIGURE_TYPES),
+               "screen": index["screen"].fillna("unassessed").value_counts().to_dict() if "screen" in index else {},
+               "retired_folder_figures_removed": removed, "figure_checkpoints_removed": checkpoints_removed,
+               "survey_candidates": int(index["survey_candidate"].eq(True).sum()) if "survey_candidate" in index else None}
+    index_path.with_suffix(".summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    LOG.info("Manual vetting export: %s", summary)
 
 
 def export(cands: pd.DataFrame, dest: Path = MANUAL, vetted: pd.DataFrame | None = None,
            index_path: Path = MANUAL_INDEX) -> Path:
     """Export figures for inspection and write the machine-readable index separately."""
     dest.mkdir(parents=True, exist_ok=True)
+    excluded = benchmark_hosts()
+    cands = cands.loc[~cands.tic_id.map(clean_tic).isin(excluded)]
     index = cands[[c for c in INDEX_COLUMNS if c in cands]].copy()
     if vetted is not None and not vetted.empty:
         keys = ["tic_id", "sector"]
@@ -164,8 +236,7 @@ def export(cands: pd.DataFrame, dest: Path = MANUAL, vetted: pd.DataFrame | None
         keep = [c for c in previous if c not in index]
         index = index.merge(previous[["folder", *keep]], on="folder", how="left",
                             validate="one_to_one")
-    index_path.parent.mkdir(parents=True, exist_ok=True)
-    index.to_csv(index_path, index=False)
+    finish_export(index, dest, index_path, [p.name for p in dest.glob("TIC*_s*")])
     return dest
 
 

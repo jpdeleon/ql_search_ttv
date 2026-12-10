@@ -1,0 +1,25 @@
+{
+  "targets": 146,
+  "flagged_targets": 94,
+  "methods": {
+    "biweight": {
+      "completed": 145,
+      "no_light_curve": 1,
+      "flagged_recovered": 11,
+      "flagged_vetted": 4
+    },
+    "gp": {
+      "completed": 145,
+      "no_light_curve": 1,
+      "flagged_recovered": 5,
+      "flagged_vetted": 2
+    },
+    "gp-joint": {
+      "completed": 145,
+      "no_light_curve": 1,
+      "flagged_recovered": 6,
+      "flagged_vetted": 5
+    }
+  },
+  "failures": []
+}
