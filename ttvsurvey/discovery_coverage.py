@@ -77,6 +77,8 @@ def stitched_coverage():
                 if path.parent.name != f"TIC{tic}_s{sector:03d}":
                     raise ValueError(f"Unexpected single-sector result identity in {path}")
                 supplemental.setdefault(tic, set()).add(sector)
+    from ttvsurvey.stitched_search import SEARCH_REVISION
+    by_sector = products.dropna(subset=["product"]).set_index(["tic_id", "sector"])["product"].to_dict()
     rows = []
     for host in hosts.itertuples():
         sectors = set(map(int, str(host.sectors).split(",")))
@@ -86,7 +88,11 @@ def stitched_coverage():
         path = RESULTS_DIR / "stitched_search" / f"TIC{host.tic_id}" / "blind.json"
         result = json.loads(path.read_text()) if path.exists() else {}
         searched = set(result.get("sectors", []))
-        success = result.get("status") == "ok"
+        saved_success = result.get("status") == "ok"
+        current_fit = (result.get("quicklook_revision") == SEARCH_REVISION
+                       and result.get("raw_detected") is not None
+                       and result.get("products") == [by_sector.get((host.tic_id, sec)) for sec in result.get("sectors", [])])
+        success = saved_success and current_fit
         if result and result.get("tic_id") != host.tic_id:
             raise ValueError(f"Mismatched result identity in {path}")
         full = success and searched == sectors
@@ -100,12 +106,16 @@ def stitched_coverage():
                          no_published_product=not obtainable,
                          all_available_products_cached=bool(obtainable) and cached == obtainable,
                          all_available_sectors_searched=success and searched == obtainable,
-                         stitched_status=result.get("status", "no_published_product" if not obtainable else "pending"),
+                         stitched_status=("pending" if saved_success and not current_fit else
+                                          result.get("status", "no_published_product" if not obtainable else "pending")),
+                         prior_fit_requires_replay=saved_success and not current_fit,
                          all_sectors_searched=full,
                          partial_success=success and not full, failed=result.get("status")=="failed",
                          failure_type=result.get("error_type"), failure_reason=result.get("error"),
                          result_path=f"../stitched_search/TIC{host.tic_id}/blind.json" if result else "",
-                         measured_epochs=result.get("n_timed"), vetted=result.get("vetted"),
+                         found_period_days=result.get("found_period"), sde=result.get("sde"),
+                         measured_epochs=result.get("n_timed"), raw_detected=result.get("raw_detected"),
+                         vetted=result.get("vetted"),
                          verified_parent_tic=",".join(sorted({tic for tic, _, _, kind in parents if kind == "archive_parent"})),
                          n_parent_sectors_searched=len(parent_sectors),
                          same_gaia_alias_tic=",".join(sorted({tic for tic, _, _, kind in parents if kind == "same_gaia_dr3"})),
@@ -114,7 +124,7 @@ def stitched_coverage():
                          all_sectors_including_parents=(parent_sectors | (searched if success else set())) == sectors,
                          supplemental_sectors=",".join(map(str, sorted(supplemental.get(host.tic_id, set()) & sectors))),
                          verified_existing_pilot_fit=bool(existing_sectors.get(host.tic_id, set()) & sectors),
-                         any_search_success=(not host.never_searched_successfully or success
+                         any_search_success=(not host.never_searched_successfully or saved_success
                                              or bool(parent_sectors | alias_sectors)
                                              or bool(supplemental.get(host.tic_id, set()) & sectors)
                                              or bool(existing_sectors.get(host.tic_id, set()) & sectors))))
@@ -251,7 +261,53 @@ def stitched_coverage():
                         "(TIC319935128_pipeline_comparison/matched_cadence_epochs.csv) · [Coverage by sector]"
                         "(TIC319935128_pipeline_comparison/coverage.csv)", ""])
     (folder / "README.md").write_text("\n".join(summary))
+    direct_search_report(table, folder, stamp, SEARCH_REVISION)
     print(counts.to_string())
+
+
+def direct_search_report(table, catalog_dir, stamp, revision):
+    run_dir = RESULTS_DIR / "stitched_search"
+    run_dir.mkdir(exist_ok=True)
+    counts = table.stitched_status.value_counts().to_dict()
+    completed = counts.get("ok", 0)
+    vetted = int((table.stitched_status.eq("ok") & table.vetted.eq(True)).sum())
+    summary = dict(planned_hosts=len(table), successful=completed, failed=counts.get("failed", 0),
+                   pending=counts.get("pending", 0), no_published_product=counts.get("no_published_product", 0),
+                   prior_fits_requiring_replay=int(table.prior_fit_requires_replay.sum()), vetted_hosts=vetted)
+    if sum(summary[k] for k in ("successful", "failed", "pending", "no_published_product")) != len(table):
+        raise ValueError("Direct search statuses do not partition the discovery catalog")
+    (run_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    lines = ["# Blind discovery search on two-minute SPOC light curves", "",
+             f"As of {stamp}, {completed:,}/{len(table):,} catalog hosts have successful direct fits "
+             f"from native Quicklook revision `{revision}`. {summary['failed']:,} failed, "
+             f"{summary['pending']:,} are pending and {summary['no_published_product']:,} have no "
+             "published product under the catalog TIC.", "",
+             f"Quicklook returned a vetted TTV flag for {vetted}/{completed} completed hosts. "
+             "These automated flags require inspection of the light curves.", "",
+             "The search runs `ql run --ttv-search` on the cached SPOC sectors for each TIC. "
+             "[Input catalog](../discovery_coverage/hosts_under_1gyr.csv) · "
+             "[Sector products](../discovery_coverage/spoc_products.csv) · "
+             "[Host outcomes and errors](../discovery_coverage/stitched_hosts.csv) · [Counts](summary.json)", ""]
+    sample_path = catalog_dir / "older_single_sector_sample.csv"
+    if sample_path.exists():
+        sample = pd.read_csv(sample_path, dtype={"tic_id": str, "gaia_dr3_id": str})
+        columns = ["tic_id", "gaia_dr3_id", "stitched_status", "found_period_days", "sde", "measured_epochs",
+                   "raw_detected", "vetted", "failure_reason", "result_path"]
+        sample = sample.merge(table[columns], on=["tic_id", "gaia_dr3_id"], how="left", validate="one_to_one")
+        n_done = int(sample.stitched_status.eq("ok").sum())
+        n_flags = int((sample.stitched_status.eq("ok") & sample.vetted.eq(True)).sum())
+        sample.to_csv(run_dir / "older_single_sector_results.csv", index=False)
+        lines.extend(["### Single-sector sample aged 100 to under 1,000 Myr", "",
+                      f"A seeded sample (NumPy PCG64, seed {int(sample.seed.iloc[0])}) drew {len(sample)} TICs "
+                      f"without replacement from {int(sample.selection_pool.iloc[0]):,} previously unsearched "
+                      "nonbenchmark hosts with one listed sector and a cached product, sorted by TIC as text. "
+                      f"{n_done}/{len(sample)} completed, {sample.stitched_status.eq('failed').sum()} failed "
+                      f"and {sample.stitched_status.eq('pending').sum()} are pending. "
+                      f"{n_flags} completed hosts received a vetted flag. "
+                      "[Eligible pool](../discovery_coverage/older_single_sector_pool.csv) · "
+                      "[Selection](../discovery_coverage/older_single_sector_sample.csv) · "
+                      "[Per-host results](older_single_sector_results.csv)", ""])
+    (run_dir / "README.md").write_text("\n".join(lines))
 
 
 def main():

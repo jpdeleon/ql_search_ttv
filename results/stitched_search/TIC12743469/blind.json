@@ -1,0 +1,79 @@
+{
+  "tic_id": "12743469",
+  "sectors": [
+    52,
+    58,
+    85,
+    86
+  ],
+  "products": [
+    "tess2022138205153-s0052-0000000012743469-0224-s_lc.fits",
+    "tess2022302161335-s0058-0000000012743469-0247-s_lc.fits",
+    "tess2024300212641-s0085-0000000012743469-0282-s_lc.fits",
+    "tess2024326142117-s0086-0000000012743469-0283-s_lc.fits"
+  ],
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC12743469",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": false,
+  "figures": [
+    "blind_river.png",
+    "blind_ttv.png",
+    "blind_ttv_transits.png"
+  ],
+  "grid_period_min": 0.6016197260827998,
+  "grid_period_max": 925.2098715026351,
+  "grid_period_count": 121565,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 1.4357313600605628,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": false,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 2733.384841111238,
+      "tc_err_days": 0.017799488415073356,
+      "snr": 32.910711778544155
+    },
+    {
+      "epoch": 10,
+      "tc_btjd": 2892.5419910063565,
+      "tc_err_days": 0.011630129617116548,
+      "snr": 50.8732993297483
+    },
+    {
+      "epoch": 11,
+      "tc_btjd": 2908.371806969288,
+      "tc_err_days": 0.01789888440401312,
+      "snr": 35.925046800175956
+    }
+  ],
+  "found_period": 15.91136584662827,
+  "sde": 11.811994625757027,
+  "tls_t0": 2733.387468681466,
+  "tls_duration_days": 0.16151746908489048,
+  "timing_source": "tls",
+  "timing_period": 15.91136584662827,
+  "timing_t0": 2733.387468681466,
+  "n_timed": 3,
+  "raw_detected": true,
+  "vetted": true,
+  "robust_p": 9.956631239453034e-05,
+  "status": "ok"
+}

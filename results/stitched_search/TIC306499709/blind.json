@@ -1,0 +1,49 @@
+{
+  "tic_id": "306499709",
+  "sectors": [
+    100
+  ],
+  "products": [
+    "tess2026033082000-s0100-0000000306499709-0302-s_lc.fits"
+  ],
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC306499709",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "100",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": false,
+  "grid_period_min": 0.6014425716895994,
+  "grid_period_max": 25.346671034237207,
+  "grid_period_count": 2585,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 6.140426019623778,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 6.596901836683426,
+  "sde": 6.0926991423581605,
+  "tls_t0": 4074.2294533074105,
+  "tls_duration_days": 0.09650050718782097,
+  "timing_source": "",
+  "timing_period": null,
+  "timing_t0": null,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok"
+}

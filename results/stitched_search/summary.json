@@ -1,0 +1,9 @@
+{
+  "planned_hosts": 10200,
+  "successful": 15,
+  "failed": 12,
+  "pending": 10170,
+  "no_published_product": 3,
+  "prior_fits_requiring_replay": 0,
+  "vetted_hosts": 3
+}

@@ -1,0 +1,12 @@
+{
+  "tic_id": "286072425",
+  "sectors": [
+    91
+  ],
+  "products": [
+    "tess2025099153000-s0091-0000000286072425-0288-s_lc.fits"
+  ],
+  "status": "failed",
+  "error_type": "ValueError",
+  "error": "5.9% of raw flux values are non-positive (limit 1%); detrending needs positive flux."
+}

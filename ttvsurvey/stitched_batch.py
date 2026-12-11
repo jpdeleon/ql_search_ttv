@@ -518,7 +518,7 @@ def run(kind, workers, timeout, manifest):
                    planned_trials=len(intended)*n_trials, results_available=0,
                    successful=0, failed=0, vetted=0)
     def save():
-        path = folder / ("batch_progress.json" if kind == "controls" else "summary.json")
+        path = folder / ("batch_progress.json" if kind in ("controls", "discovery") else "summary.json")
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(summary, indent=2) + "\n")
         tmp.replace(path)
