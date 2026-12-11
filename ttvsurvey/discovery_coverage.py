@@ -307,6 +307,19 @@ def direct_search_report(table, catalog_dir, stamp, revision):
                       "[Eligible pool](../discovery_coverage/older_single_sector_pool.csv) · "
                       "[Selection](../discovery_coverage/older_single_sector_sample.csv) · "
                       "[Per-host results](older_single_sector_results.csv)", ""])
+    diagnostics = sorted(run_dir.glob("TIC*/sap_diagnostic/result.json"))
+    if diagnostics:
+        lines.extend(["### Aperture-flux follow-up", "",
+                      "The primary counts above use PDCSAP. These separate searches use SAP from "
+                      "the same SPOC product after the corrected flux failed the positivity check.", ""])
+        for path in diagnostics:
+            record = json.loads(path.read_text())
+            host = path.parent.parent.name
+            lines.append(f"- {host} · [Primary outcome]({host}/blind.json) · "
+                         f"[SAP diagnostic]({path.relative_to(run_dir)}) · " +
+                         (f"{record['n_timed']} timed epochs, vetted flag " +
+                          ("yes" if record["vetted"] else "no") if "vetted" in record else "fit unavailable"))
+        lines.append("")
     (run_dir / "README.md").write_text("\n".join(lines))
 
 

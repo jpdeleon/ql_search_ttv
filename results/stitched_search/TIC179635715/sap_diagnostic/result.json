@@ -1,0 +1,61 @@
+{
+  "CROWDSAP": 0.04749514,
+  "FLFRCSAP": 0.50114763,
+  "product": "tess2025258001959-s0097-0000000179635715-0294-s_lc.fits",
+  "tic_id": "179635715",
+  "sector": 97,
+  "flux_column": "SAP_FLUX",
+  "quality_bitmask": "default",
+  "pdcsap_flux": {
+    "finite": 30617,
+    "nonpositive": 1192
+  },
+  "sap_flux": {
+    "finite": 37889,
+    "nonpositive": 0
+  },
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC179635715",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "97",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "sap_river.png"
+  ],
+  "grid_period_min": 0.60151096806351,
+  "grid_period_max": 53.476415568071,
+  "grid_period_count": 5955,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 53.530820172624516,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 13.250646033546818,
+  "sde": 8.340672525248227,
+  "tls_t0": 3941.0632491518772,
+  "tls_duration_days": 0.16524229546311187,
+  "timing_source": "tls",
+  "timing_period": 13.250646033546818,
+  "timing_t0": 3941.0632491518772,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok",
+  "eligible_for_primary_results": false
+}
