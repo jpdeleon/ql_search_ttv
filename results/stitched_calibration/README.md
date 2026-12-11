@@ -1,12 +1,12 @@
 # Stitched injection calibration
 
-Partial as of 2026-12-11 08:38 UTC. Of 1,440 planned trials on 40 hosts, 177 succeeded, 0 failed and 1,263 are pending.
+Partial as of 2026-12-11 08:50 UTC. Of 1,440 planned trials on 40 hosts, 187 succeeded, 0 failed and 1,253 are pending.
 
 Each trial injects a transit train into the masked, cached two-minute SPOC flux before the blind Quicklook search. A recovery requires a blind peak at the injected orbital period with SDE ≥ 7 and a vetted timing signal at that period.
 
 | Injected TTV semi-amplitude | Planned | Successful | Failed | Pending | Any vetted flag / successful | Recovered at injected period / successful |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 min | 720 | 94 | 0 | 626 | 6/94 | 0/94 |
+| 0 min | 720 | 104 | 0 | 616 | 6/104 | 0/104 |
 | 10 min | 360 | 41 | 0 | 319 | 2/41 | 0/41 |
 | 30 min | 360 | 42 | 0 | 318 | 4/42 | 2/42 |
 
@@ -34,7 +34,7 @@ Counts are trials. At zero timing amplitude, a vetted timing signal at the injec
 
 [Where the 3-day, 1,000 ppm TTV injections were lost](shallow_injection_losses.md) compares both timing amplitudes on the same 40 hosts.
 
-Uninjected fits completed for 8/31 hosts that missed both variable-timing injections. 0 failed and 23 are pending. On 6/8 completed hosts the pre-injection peak and all four injected peaks span at most 1% in period. [Per-host periods](shallow_competing_periods.csv)
+Uninjected fits completed for 19/31 hosts that missed both variable-timing injections. 0 failed and 12 are pending. On 17/19 completed hosts the pre-injection peak and all four injected peaks span at most 1% in period. [Per-host periods](shallow_competing_periods.csv)
 
 For the two raw detections rejected by the rotation veto in the first 39 completed 3-day, 1,000 ppm, 10-minute draws, the [paired rotation measurements](rotation_replay_3d_1000ppm_10min.csv) compare the same masked cadences before and after injection.
 
