@@ -1,6 +1,6 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `8b1e257-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `c9a2459-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
@@ -36,6 +36,8 @@ The [planet table](planets.csv) lists timing counts by source and paths to the [
 The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list published and survey times, their differences, and the observing instruments. The within_half_duration flag compares the absolute timing difference with half the catalog transit duration. A blank flag means the comparison could not be evaluated. The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) reports detection rates and links to the fits and figures.
 
 For TOI-125 b and c, the quarter-period matching window pairs 13 and 8 survey timings with the same orbital cycle in [Naponiello et al. Table A.1](https://arxiv.org/pdf/2612.02068#page=12). Only 11 and 6, respectively, fall within half the catalog transit duration of the designated planet. Two sector 68 survey times labeled b fall 5.2 and 7.6 minutes before published transits of c and d. The sector 69 survey time labeled c falls 1.0 minute after a published transit of d. The remaining discrepant sector 95 timing falls 1.41 days from the nearest tabulated event of any of the four planets. The [per-epoch differences](local_published_agol_comparison.csv) retain the survey labels so these discrepancies remain visible.
+
+For TOI-1749 c, the sector 23 survey midpoint at BJD 2458932.98649 is 227.2 minutes later than the published c transit at epoch 55. It falls only 1.1 minutes after the published d transit, well within the 55.5-minute catalog half-duration for d. Both fits use TESS photometry. [Fukui et al. Table 5](https://doi.org/10.3847/1538-3881/ac13a5) · [Planet c timings](../../data/published/TOI-1749_c.csv) · [Planet d timings](../../data/published/TOI-1749_d.csv)
 
 For TOI-1246 b and c, Turtelboom et al. section 4.1 includes transit midpoints in the four-planet fit. Figure 5 shows folded light curves. The event-by-event residuals in section 4.2 and Figure 6 cover d and e. We found no tabulated times with individual uncertainties for b or c in this paper. For TOI-1246 e, six survey midtimes through sector 41 match six of the seven bars in [Turtelboom et al. Figure 6](https://doi.org/10.3847/1538-3881/ac69e5). The seventh bar (transit 2) is a partial transit described in the caption. The paper counts six observed transits in section 2.1.1. The [epoch comparison](toi1246_e_figure6_comparison.csv) uses Table 3 (BTJD 1700.7134 and period 37.9216 days) for survey O−C. Figure centers were read to the nearest minute against the labeled linear axis. Both analyses use TESS photometry. These graphical residuals are excluded from tabulated midtime coverage.
 
