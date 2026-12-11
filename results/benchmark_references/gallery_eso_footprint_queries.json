@@ -31,5 +31,18 @@
     ],
     "checked_utc": "2026-12-11T08:16:25.072801+00:00"
   },
-  "method": "Raw science exposures starting up to one day before each 15-minute-padded TESS window. Retain missing exposure lengths conservatively. Compare valid J2000 POSITION coordinates, falling back to valid target coordinates. Raw metadata provided point positions or blank regions. Reduced-product search uses full seasonal time overlap and a 3.6 arcsecond circle at the target."
+  "method": "Raw science exposures starting up to one day before each 15-minute-padded TESS window. Retain missing exposure lengths conservatively. Compare valid J2000 POSITION coordinates, falling back to valid target coordinates. Raw metadata provided point positions or blank regions. Reduced-product search uses full seasonal time overlap and a 3.6 arcsecond circle at the target.",
+  "missing_target_coordinates": {
+    "endpoint": "https://archive.eso.org/tap_obs/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "csv",
+      "QUERY": "SELECT dp_id, instrument, ra_pnt, dec_pnt, target FROM dbo.raw WHERE dp_cat='SCIENCE' AND ((mjd_obs BETWEEN 60863.05421415 AND 60864.22825171) OR (mjd_obs BETWEEN 60874.97931216 AND 60876.14871411) OR (mjd_obs BETWEEN 60898.81851690 AND 60899.98391566) OR (mjd_obs BETWEEN 60910.73614000 AND 60911.90453671) OR (mjd_obs BETWEEN 60922.64972735 AND 60923.82075928) OR (mjd_obs BETWEEN 60438.61217800 AND 60439.75278837) OR (mjd_obs BETWEEN 60447.41809055 AND 60448.56010108) OR (mjd_obs BETWEEN 60456.21931574 AND 60457.36087387) OR (mjd_obs BETWEEN 60465.02204577 AND 60466.16034277) OR (mjd_obs BETWEEN 60473.82175446 AND 60474.96111612)) AND (ra IS NULL OR dec IS NULL OR ra<0 OR ra>360 OR dec<-90 OR dec>90)",
+      "MAXREC": 100000
+    },
+    "response_sha256": "1c918f22ab165bdf066440985b1de81b21bf8b69cf0bc36a3fdffe8a134682dd",
+    "rows": 4288,
+    "valid_telescope_pointings": 0
+  }
 }
