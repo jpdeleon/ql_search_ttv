@@ -93,6 +93,10 @@ def write_report(out, table):
                   "[Native-cadence matches](hd110067_survey_epoch_matches.csv) · "
                   "[30-minute matches](hd110067_quicklook_post112_epoch_matches.csv) · "
                   "[Discovery paper](https://doi.org/10.1038/s41586-023-06692-3)", "",
+                  "For TOI-561 b, Patel et al. Table 2 gives a single reference epoch from a joint fit to CHEOPS and TESS. "
+                  "Their separate fits to individual CHEOPS transits held the timing fixed and varied only the planet-to-star radius ratio. "
+                  "Those fits supply no independent per-event timing uncertainties for the benchmark. "
+                  "[Patel et al., Table 2 and transit-depth analysis](https://iris.unito.it/retrieve/handle/2318/2088366/1919596/Patel_2023.pdf)", "",
                   "For K2-138 b, Vivien et al. list three literature epochs in Table C.1, two at the same cycle. "
                   "Christiansen et al. report insufficient signal to time individual K2 transits of b, and "
                   "Vivien et al. report no confirmed b transit in their CHEOPS visits. The three entries "
