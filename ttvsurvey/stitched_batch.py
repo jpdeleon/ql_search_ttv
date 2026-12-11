@@ -591,9 +591,11 @@ def control_report():
         for host in hosts.loc[hosts.status.eq("ok")].itertuples():
             links = " · ".join(f"[{Path(name).stem.removeprefix('blind_')}]({name})"
                                for name in host.figures.split())
-            sector_table = Path(f"TIC{host.control_tic_id}") / "sector_timing.csv"
-            if (CONTROL_OUTPUT / sector_table).is_file():
-                links += f" · [per-sector timing tests]({sector_table})"
+            for filename, label in (("sector_timing.csv", "per-sector timing tests"),
+                                    ("variability.md", "variability phase check")):
+                diagnostic = Path(f"TIC{host.control_tic_id}") / filename
+                if (CONTROL_OUTPUT / diagnostic).is_file():
+                    links += f" · [{label}]({diagnostic})"
             lines.append(f"| [{host.control_tic_id}](TIC{host.control_tic_id}/blind.json) | "
                          f"{int(host.n_timed)} | {links} |")
         lines.append("")

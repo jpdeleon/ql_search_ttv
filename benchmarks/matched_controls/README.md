@@ -1,6 +1,6 @@
 # Matched two-minute SPOC controls
 
-Partial as of 2026-12-11 11:34 UTC. Native Quicklook completed 30/407 control hosts. 0 failed and 377 are pending. The input manifest lists 2,880/2,880 sector products.
+Partial as of 2026-12-11 13:50 UTC. Native Quicklook completed 30/407 control hosts. 0 failed and 377 are pending. The input manifest lists 2,880/2,880 sector products.
 
 Quicklook timed transits on 20/30 completed hosts. Raw TTV flags occurred on 2/30 and vetted flags on 1/30.
 
@@ -42,7 +42,7 @@ The single-sector subset has 5/5 completed hosts. 3/5 completed planet rows matc
 | [301609547](TIC301609547/blind.json) | 1 | [river](TIC301609547/blind_river.png) |
 | [308073360](TIC308073360/blind.json) | 5 | [river](TIC308073360/blind_river.png) · [ttv](TIC308073360/blind_ttv.png) · [ttv_transits](TIC308073360/blind_ttv_transits.png) |
 | [308098254](TIC308098254/blind.json) | 9 | [river](TIC308098254/blind_river.png) · [ttv](TIC308098254/blind_ttv.png) · [ttv_transits](TIC308098254/blind_ttv_transits.png) |
-| [320411045](TIC320411045/blind.json) | 12 | [river](TIC320411045/blind_river.png) · [ttv](TIC320411045/blind_ttv.png) · [ttv_transits](TIC320411045/blind_ttv_transits.png) · [per-sector timing tests](TIC320411045/sector_timing.csv) |
+| [320411045](TIC320411045/blind.json) | 12 | [river](TIC320411045/blind_river.png) · [ttv](TIC320411045/blind_ttv.png) · [ttv_transits](TIC320411045/blind_ttv_transits.png) · [per-sector timing tests](TIC320411045/sector_timing.csv) · [variability phase check](TIC320411045/variability.md) |
 | [321857016](TIC321857016/blind.json) | 32 | [river](TIC321857016/blind_river.png) · [ttv](TIC321857016/blind_ttv.png) · [ttv_transits](TIC321857016/blind_ttv_transits.png) |
 | [325335564](TIC325335564/blind.json) | 0 | [river](TIC325335564/blind_river.png) |
 | [337632006](TIC337632006/blind.json) | 0 | [tls](TIC337632006/blind_tls.png) |
