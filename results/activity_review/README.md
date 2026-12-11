@@ -10,3 +10,9 @@ Replaying the original vetting decisions reproduced all 86. With activity flags 
 | TOI-6705.01 | [11 transit panels](../figures/TOI-6705.01_transits.pdf) · [Epochs by PDF page and row](TOI-6705.01_epochs.csv) · [SPOC and QLP timing comparison](TOI-6705.01_qlp_comparison.csv) · [Aperture dilution](TOI-6705.01_aperture_dilution.csv) · [Neighbor photometry](TOI-6705.01_tic_photometry.csv) |
 
 The replay uses the [original timing decisions](../discovery_timing.csv), [measured epochs](../discovery_epochs.csv), and cached photometry for the original reduction. Run it with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.activity_review`.
+
+## Which star hosts the TOI-6705.01 transit?
+
+The eleven SPOC aperture measurements have median depths of 0.290% in sector 38 (three events), 0.309% in sector 65 (three), 0.355% in sector 99 (two), and 0.257% in sector 101 (three). The event counts are small and these depths have no quoted uncertainties. Sector-to-sector differences alone cannot identify the host. [Per-event depths and aperture crowding](TOI-6705.01_aperture_dilution.csv)
+
+Neighbor TIC 1149651669 is 2.376 TESS magnitudes fainter than the target. For a two-star aperture, let `q = 0.1121` be the neighbor-to-target flux ratio before aperture losses and `r` the ratio of their aperture throughputs (neighbor divided by target). A total eclipse of the neighbor then gives an aperture depth of `q*r/(1+q*r)`. Even the deepest measured event (0.421%) requires only `r ≥ 0.0377` for a neighbor eclipse to be possible. At equal throughput, a 3.07% eclipse of the neighbor explains the median event. Other aperture sources would dilute the eclipse further. Photometry that resolves the 3.62″ pair during transit could identify the dimming star. [TIC photometry](TOI-6705.01_tic_photometry.csv) · [SPOC and QLP midpoints](TOI-6705.01_qlp_comparison.csv)
