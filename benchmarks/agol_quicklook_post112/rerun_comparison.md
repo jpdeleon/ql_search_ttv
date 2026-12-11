@@ -29,6 +29,10 @@ Of 14 historical-only recoveries, 13 passed only the historical visit test. The 
 
 Using only the planet route on both reductions, the historical run recovered 8/94, and at least one of the three 30-minute methods recovered 12/94. They shared 7 planet-route recoveries. The latter count combines three methods and the cadences differ. [Decisions by planet, method and timing route](historical_route_comparison.csv)
 
+## What survey issue #15 measured
+
+The archived Agol result was 23/94 (24.5%) both before the issue work (`9cb1b87`) and when PR #20 completed it (`7f06876`). The catalog, measured epochs, timing results, Agol driver and discovery timing module were byte-for-byte identical at those two revisions. The stored 23 recoveries therefore represent one measurement. Issue #15 tested empirical vetting of flagged sectors and calibrated cross-sector searches. It did not produce a second matched Agol measurement that could establish an improvement in that rate. The paired Quicklook #112 measurements above are a separate experiment. [Survey issue #15](https://github.com/jpdeleon/ql_search_ttv/issues/15) · [Repository changes through PR #20](https://github.com/jpdeleon/ql_search_ttv/compare/9cb1b87...7f06876) · [Survey outcomes](../../results/sector_gp/NOTES.md)
+
 ## Empirical false-alarm probability
 
 | Method | Sample | Planets | Finite before | Finite after | Changed among paired finite values |
