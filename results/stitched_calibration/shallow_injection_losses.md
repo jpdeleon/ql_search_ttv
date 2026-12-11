@@ -38,3 +38,14 @@ After masking the cataloged 8.3249113-day transit of TOI-837 b, the uninjected s
 Of the 46 measured mid-times per injected draw, 30 in the first draw and 35 in the second coincided with events timed in the uninjected light curve. The median absolute offsets for those pairs were 4.76 and 4.52 minutes. Matching used half the injected transit duration and every pair was unique within its draw. Against the known injected centers, only 9/56 and 2/60 sampled transits matched. The two draws count toward orbital recovery under the published period and SDE criterion, but the uninjected comparison shows that a qualifying peak already existed.
 
 [Uninjected fit](TIC460205581/no_injection/blind.json) · [Uninjected timing diagram](TIC460205581/no_injection/blind_ttv.png) · [First draw](TIC460205581/trial_04.json) · [Second draw](TIC460205581/trial_05.json)
+
+### Matched blind searches before injection on all 40 hosts
+
+Both 3-day, 3,000 ppm constant-period draws now have a matched uninjected search on every host. The 80 comparisons use identical photometric products, sectors, masked cadence counts, pipeline, cadence, Quicklook revision and search settings within each pair.
+
+| Injected search outcome | Pre-injection peak within 1% of selected period | Pre-injection peak farther than 1% | Total |
+| --- | ---: | ---: | ---: |
+| Recovered the injected orbit | 2 | 27 | 29 |
+| Missed the injected orbit | 45 | 6 | 51 |
+
+The two recoveries with a coincident pre-injection peak are the TOI-837 draws above. Of the 51 missed recoveries, 45 selected a period already present within 1% before injection. Period agreement alone does not identify the physical source. The comparison divides the pre-injection peak period by the injected fit's selected period and counts ratios within 0.01 of unity. Orbital recovery uses the survey period criterion and SDE ≥ 7. [All 80 paired fits and epoch counts](constant_3d_3000ppm_baselines.csv)
