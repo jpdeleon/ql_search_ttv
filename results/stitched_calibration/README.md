@@ -1,14 +1,14 @@
 # Stitched injection calibration
 
-Partial as of 2026-12-11 11:22 UTC. Of 1,440 planned trials on 40 hosts, 278 succeeded, 0 failed and 1,162 are pending.
+Partial as of 2026-12-11 11:32 UTC. Of 1,440 planned trials on 40 hosts, 289 succeeded, 0 failed and 1,151 are pending.
 
 Each trial injects a transit train into the masked, cached two-minute SPOC flux before the blind Quicklook search. A recovery requires a blind peak at the injected orbital period with SDE ≥ 7 and a vetted timing signal at that period.
 
 | Injected TTV semi-amplitude | Planned | Successful | Failed | Pending | Any vetted flag / successful | Recovered at injected period / successful |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 min | 720 | 160 | 0 | 560 | 9/160 | 1/160 |
-| 10 min | 360 | 76 | 0 | 284 | 5/76 | 2/76 |
-| 30 min | 360 | 42 | 0 | 318 | 4/42 | 2/42 |
+| 10 min | 360 | 81 | 0 | 279 | 5/81 | 2/81 |
+| 30 min | 360 | 48 | 0 | 312 | 6/48 | 3/48 |
 
 The 0-minute trials are constant-period controls. A timing detection in that group is a false alarm for the injection. Rates use successful trials and can change as the remaining periods, depths and hosts are processed. Some trials were run early for their large sampled timing ranges.
 
@@ -36,6 +36,7 @@ Counts are trials. At zero timing amplitude, a vetted timing signal at the injec
 | 3 | 1,000 | 10 | 40 | 10 | 8 | 1 | 0 |
 | 3 | 1,000 | 30 | 40 | 9 | 8 | 2 | 1 |
 | 3 | 3,000 | 0 | 80 | 35 | 29 | 2 | 1 |
+| 3 | 3,000 | 10 | 40 | 21 | 17 | 4 | 2 |
 
 [Where the 3-day, 1,000 ppm TTV injections were lost](shallow_injection_losses.md) compares both timing amplitudes on the same 40 hosts.
 
