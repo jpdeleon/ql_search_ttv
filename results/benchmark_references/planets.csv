@@ -438,7 +438,7 @@ Kepler-978 b,True,False,,,0,,,29,https://doi.org/10.3847/0067-0049/225/1/9,27,0,
 Kepler-984 b,True,False,,,0,,,26,https://doi.org/10.3847/0067-0049/225/1/9,26,0,0,0,0,0,True
 L 98-59 c,True,False,,,0,,,0,,0,0,0,125,0,0,True
 L 98-59 d,True,False,,,0,,,0,,0,0,0,62,0,0,True
-LP 791-18 b,False,True,,,0,,,0,,0,0,0,0,0,0,False
+LP 791-18 b,False,True,data/published/LP_791-18_b.csv,,0,,,0,,0,0,0,0,1,0,True
 LP 791-18 c,True,True,data/published/LP_791-18_c.csv,,0,,,0,,0,0,0,14,32,0,True
 LP 791-18 d,True,True,data/published/LP_791-18_d.csv,,0,,,0,,0,0,0,0,43,0,True
 PH1 b,False,True,data/published/PH1_b.csv,,0,,,0,,0,0,0,0,7,0,True

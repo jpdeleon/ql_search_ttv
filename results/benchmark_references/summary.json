@@ -3,15 +3,15 @@
   "url": "https://epw.ipac.caltech.edu/results/datasets/exoplanet_watch_results.json",
   "sha256": "85d179513ae24b631c98824cf172d8bfff5d050341074b75e707c90282d4747a",
   "benchmark_planets": 550,
-  "with_published_midtimes": 525,
-  "still_missing_published_midtimes": 25,
+  "with_published_midtimes": 526,
+  "still_missing_published_midtimes": 24,
   "with_rowe2015_midtimes": 374,
   "with_exoclock_drd_midtimes": 61,
   "with_matched_archive_measurements": 30,
   "archive_measurements": 1764,
   "with_ivshina_midtimes": 12,
   "with_holczer_midtimes": 346,
-  "with_local_published_table": 115,
+  "with_local_published_table": 116,
   "matching": "Exoplanet Watch uses normalized planet names. Kepler timing catalogs use NASA KOI identifiers and the Kepler planet crosswalk.",
   "time_standard": "Archive Tc and fit uncertainty retained as supplied; verify reduction time standard before BJD(TDB) comparisons."
 }

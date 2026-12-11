@@ -1,0 +1,2 @@
+tc_bjd,tc_err,observation_date,measurement_source,time_standard,reference,source_url
+2458645.94429,0.00078,2019-06-11,LCO Siding Spring (two simultaneous 1 m light curves),BJD_TDB,Crossfield et al. (2019) Section 3.1 and Figure 5,https://doi.org/10.3847/2041-8213/ab3d30

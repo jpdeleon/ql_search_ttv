@@ -1,21 +1,23 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `4732b32-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `c13f2ce-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
 | Input membership | Published timing coverage | Missing |
 | --- | ---: | ---: |
 | Archive only | 397/404 | 7 |
-| Agol list only | 37/52 | 15 |
+| Agol list only | 38/52 | 14 |
 | In both lists | 91/94 | 3 |
-| All planets | 525/550 | 25 |
+| All planets | 526/550 | 24 |
 
 Wu et al. report five JWST transit times for [WASP-39 b](../../data/published/WASP-39_b.csv) and two for [WASP-43 b](../../data/published/WASP-43_b.csv). Both planets already have timing references. None of the five WASP-39 b observations shares an orbital cycle with a measured Agol survey transit. WASP-43 b belongs to the archive-only sample. [JWST timing catalog, Table 3](https://doi.org/10.3847/1538-4365/aea075)
 
+For LP 791-18 b, two LCO telescopes at Siding Spring observed the same transit on 2019 June 11. The LCO fit gives one [measured midpoint](../../data/published/LP_791-18_b.csv). Figure 5 identifies the planet and observing date axis, resolving the TOI prefix typo in the Section 3.1 fit description. [Crossfield et al., Section 3.1 and Figure 5](https://doi.org/10.3847/2041-8213/ab3d30)
+
 ## Planets without a published timing reference
 
-HD 110067 d, HD 110067 e, HD 110067 f, HD 110067 g, K2-138 b, K2-184 b, K2-342 b, Kepler-1185 b, Kepler-1705 c, Kepler-37 e, LP 791-18 b, TOI-1246 b, TOI-1246 c, TOI-1246 e, TOI-1408 b, TOI-1408 c, TOI-178 b, TOI-2076 e, TOI-5404.01, TOI-561 b, TOI-5624 e, TOI-6695 b, TOI-700 b, TOI-700 d, TOI-700 e
+HD 110067 d, HD 110067 e, HD 110067 f, HD 110067 g, K2-138 b, K2-184 b, K2-342 b, Kepler-1185 b, Kepler-1705 c, Kepler-37 e, TOI-1246 b, TOI-1246 c, TOI-1246 e, TOI-1408 b, TOI-1408 c, TOI-178 b, TOI-2076 e, TOI-5404.01, TOI-561 b, TOI-5624 e, TOI-6695 b, TOI-700 b, TOI-700 d, TOI-700 e
 
 Luque et al. identify eight HD 110067 d–g transits in TESS sectors 23 and 49. The event labels lack per-transit uncertainties and are used for cycle identification. The native-cadence survey timed five of these events. The 30-minute biweight, GP and GP-joint fits timed four, three and two, respectively. All use the same TESS observations. [Published event labels](hd110067_observed_events.csv) · [Native-cadence matches](hd110067_survey_epoch_matches.csv) · [30-minute matches](hd110067_quicklook_post112_epoch_matches.csv) · [Discovery paper](https://doi.org/10.1038/s41586-023-06692-3)
 

@@ -74,6 +74,11 @@ def write_report(out, table):
                   "references. None of the five WASP-39 b observations shares an orbital cycle with a measured "
                   "Agol survey transit. WASP-43 b belongs to the archive-only sample. "
                   "[JWST timing catalog, Table 3](https://doi.org/10.3847/1538-4365/aea075)"])
+    lines.extend(["", "For LP 791-18 b, two LCO telescopes at Siding Spring observed the same transit on "
+                  "2019 June 11. The LCO fit gives one [measured midpoint](../../data/published/LP_791-18_b.csv). "
+                  "Figure 5 identifies the planet and observing date axis, resolving the TOI prefix typo "
+                  "in the Section 3.1 fit description. "
+                  "[Crossfield et al., Section 3.1 and Figure 5](https://doi.org/10.3847/2041-8213/ab3d30)"])
     missing = table.loc[~has_times, "planet"].sort_values()
     lines.extend(["", "## Planets without a published timing reference", "",
                   ", ".join(missing) if len(missing) else "All planets have a reference.", "",
