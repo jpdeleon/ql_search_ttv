@@ -1,0 +1,55 @@
+{
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC28725672",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "103",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "sap_tls.png"
+  ],
+  "grid_period_min": 0.6011665659739005,
+  "grid_period_max": 25.245565911730388,
+  "grid_period_count": 2537,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 1.5245443094637876,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 4.127023835438196,
+  "sde": 4.477989348044635,
+  "tls_t0": 4155.613957130737,
+  "tls_duration_days": 0.14932299595092377,
+  "timing_source": "",
+  "timing_period": null,
+  "timing_t0": null,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "tic_id": "28725672",
+  "sectors": [
+    103
+  ],
+  "products": [
+    "tess2026111101500-s0103-0000000028725672-0305-s_lc.fits"
+  ],
+  "status": "ok",
+  "flux_column": "SAP_FLUX",
+  "quality_bitmask": "default",
+  "eligible_for_primary_results": false
+}

@@ -312,8 +312,28 @@ def direct_search_report(table, catalog_dir, stamp, revision):
         lines.extend(["### Aperture-flux follow-up", "",
                       "The primary counts above use PDCSAP. These separate searches use SAP from "
                       "the same SPOC product after the corrected flux failed the positivity check.", ""])
-        for path in diagnostics:
-            record = json.loads(path.read_text())
+        audit_file = run_dir / "positivity_failures_by_sector.csv"
+        if audit_file.is_file():
+            audit = pd.read_csv(audit_file, dtype={"tic_id": str})
+            passes = audit.sap_flux_finite.gt(0) & audit.sap_flux_nonpositive.le(0.01 * audit.sap_flux_finite)
+            lines.extend([f"Across {audit.tic_id.nunique()} failed hosts, {passes.sum()}/{len(audit)} "
+                          "audited sector products meet the 1% nonpositive-flux limit in SAP. "
+                          f"The estimated target fraction of the aperture ranges from "
+                          f"{100 * audit.crowding.min():.1f}% to {100 * audit.crowding.max():.1f}%. "
+                          "[Flux counts and crowding by sector](positivity_failures_by_sector.csv)", "",
+                          "Reproduce the flux counts with "
+                          "`scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.discovery_flux_audit`. "
+                          "To replay one fit, use `PYTHONPATH=runs/post112/quicklook:. MPLBACKEND=Agg "
+                          "scripts/limits.sh 1 .venv-null/bin/python -m ttvsurvey.discovery_flux_audit "
+                          "--fit-sap TIC_NUMBER`.", ""])
+        records = [(path, json.loads(path.read_text())) for path in diagnostics]
+        completed = [record for _, record in records if record.get("status") == "ok"]
+        if completed:
+            timed = sum(record["n_timed"] > 0 for record in completed)
+            flagged = sum(bool(record["vetted"]) for record in completed)
+            lines.extend([f"Of {len(completed)} completed SAP searches, {timed} timed at least one transit "
+                          f"and {flagged} returned a vetted flag.", ""])
+        for path, record in records:
             host = path.parent.parent.name
             lines.append(f"- {host} · [Primary outcome]({host}/blind.json) · "
                          f"[SAP diagnostic]({path.relative_to(run_dir)}) · " +

@@ -1,6 +1,6 @@
 # Blind discovery search on two-minute SPOC light curves
 
-As of 2026-12-11 08:32 UTC, 15/10,200 catalog hosts have successful direct fits from native Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. 12 failed, 10,170 are pending and 3 have no published product under the catalog TIC.
+As of 2026-12-11 09:44 UTC, 15/10,200 catalog hosts have successful direct fits from native Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. 12 failed, 10,170 are pending and 3 have no published product under the catalog TIC.
 
 Quicklook returned a vetted TTV flag for 3/15 completed hosts. These automated flags require inspection of the light curves.
 
@@ -14,5 +14,21 @@ A seeded sample (NumPy PCG64, seed 0) drew 10 TICs without replacement from 1,52
 
 The primary counts above use PDCSAP. These separate searches use SAP from the same SPOC product after the corrected flux failed the positivity check.
 
+Across 12 failed hosts, 14/14 audited sector products meet the 1% nonpositive-flux limit in SAP. The estimated target fraction of the aperture ranges from 1.3% to 31.0%. [Flux counts and crowding by sector](positivity_failures_by_sector.csv)
+
+Reproduce the flux counts with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.discovery_flux_audit`. To replay one fit, use `PYTHONPATH=runs/post112/quicklook:. MPLBACKEND=Agg scripts/limits.sh 1 .venv-null/bin/python -m ttvsurvey.discovery_flux_audit --fit-sap TIC_NUMBER`.
+
+Of 12 completed SAP searches, 1 timed at least one transit and 0 returned a vetted flag.
+
 - TIC1121971996 · [Primary outcome](TIC1121971996/blind.json) · [SAP diagnostic](TIC1121971996/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
 - TIC179635715 · [Primary outcome](TIC179635715/blind.json) · [SAP diagnostic](TIC179635715/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC253721744 · [Primary outcome](TIC253721744/blind.json) · [SAP diagnostic](TIC253721744/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC286072425 · [Primary outcome](TIC286072425/blind.json) · [SAP diagnostic](TIC286072425/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC28725672 · [Primary outcome](TIC28725672/blind.json) · [SAP diagnostic](TIC28725672/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC292508656 · [Primary outcome](TIC292508656/blind.json) · [SAP diagnostic](TIC292508656/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC323671287 · [Primary outcome](TIC323671287/blind.json) · [SAP diagnostic](TIC323671287/sap_diagnostic/result.json) · 54 timed epochs, vetted flag no
+- TIC350820965 · [Primary outcome](TIC350820965/blind.json) · [SAP diagnostic](TIC350820965/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC463485098 · [Primary outcome](TIC463485098/blind.json) · [SAP diagnostic](TIC463485098/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC70723074 · [Primary outcome](TIC70723074/blind.json) · [SAP diagnostic](TIC70723074/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC70787781 · [Primary outcome](TIC70787781/blind.json) · [SAP diagnostic](TIC70787781/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
+- TIC84177192 · [Primary outcome](TIC84177192/blind.json) · [SAP diagnostic](TIC84177192/sap_diagnostic/result.json) · 0 timed epochs, vetted flag no
