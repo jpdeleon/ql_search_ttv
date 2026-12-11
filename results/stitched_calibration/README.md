@@ -1,18 +1,20 @@
 # Stitched injection calibration
 
-Partial as of 2026-12-11 10:10 UTC. Of 1,440 planned trials on 40 hosts, 237 succeeded, 0 failed and 1,203 are pending.
+Partial as of 2026-12-11 10:17 UTC. Of 1,440 planned trials on 40 hosts, 238 succeeded, 0 failed and 1,202 are pending.
 
 Each trial injects a transit train into the masked, cached two-minute SPOC flux before the blind Quicklook search. A recovery requires a blind peak at the injected orbital period with SDE ≥ 7 and a vetted timing signal at that period.
 
 | Injected TTV semi-amplitude | Planned | Successful | Failed | Pending | Any vetted flag / successful | Recovered at injected period / successful |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 min | 720 | 154 | 0 | 566 | 9/154 | 1/154 |
+| 0 min | 720 | 155 | 0 | 565 | 9/155 | 1/155 |
 | 10 min | 360 | 41 | 0 | 319 | 2/41 | 0/41 |
 | 30 min | 360 | 42 | 0 | 318 | 4/42 | 2/42 |
 
 The 0-minute trials are constant-period controls. A timing detection in that group is a false alarm for the injection. Rates use successful trials and can change as the remaining periods, depths and hosts are processed. Some trials were run early for their large sampled timing ranges.
 
 [Seeded trial plan](injection_plan.csv) · [Cached sector products](../discovery_coverage/calibration_spoc_products.csv) · [Counts by injected signal](recovery_by_bin.csv) · [Observing conditions](recovery_by_observing_conditions.csv) · [Per-trial timing accuracy, first unmet recovery criterion and vetting flags](timing_recovery.csv) · [Flagged trials and controls](flagged_trials.csv)
+
+In the per-trial table, `n_timed` counts measured mid-times and `sampled_injected_epochs` counts injected transits with data during transit. `matched_epochs` counts distinct injected transits with a measured mid-time within half the injected duration. Compare matches with both denominators to assess timing coverage when the blind period is close to the injected orbit. Blank epoch counts indicate unavailable measurements.
 
 Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. Per-host directories hold the trial JSON and logs. A completed matched control also has figures under `no_injection/`.
 

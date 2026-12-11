@@ -1,7 +1,7 @@
 amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_and_vetted_at_true_period,dimension
 0.0,"[0.0, 30.0)",162,9,35,127,0,0,0,baseline_days_bin
 0.0,"[30.0, 365.0)",126,7,26,100,0,4,0,baseline_days_bin
-0.0,"[365.0, inf)",432,24,93,339,0,5,1,baseline_days_bin
+0.0,"[365.0, inf)",432,24,94,338,0,5,1,baseline_days_bin
 10.0,"[0.0, 30.0)",81,9,10,71,0,0,0,baseline_days_bin
 10.0,"[30.0, 365.0)",63,7,7,56,0,1,0,baseline_days_bin
 10.0,"[365.0, inf)",216,24,24,192,0,1,0,baseline_days_bin
@@ -9,7 +9,7 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 30.0,"[30.0, 365.0)",63,7,8,55,0,1,0,baseline_days_bin
 30.0,"[365.0, inf)",216,24,25,191,0,3,2,baseline_days_bin
 0.0,"[0.0, 200.0)",172,40,39,133,0,3,1,modulation_days_bin
-0.0,"[200.0, 400.0)",265,40,60,205,0,3,0,modulation_days_bin
+0.0,"[200.0, 400.0)",265,40,61,204,0,3,0,modulation_days_bin
 0.0,"[400.0, inf)",283,40,55,228,0,3,0,modulation_days_bin
 10.0,"[0.0, 200.0)",82,34,8,74,0,2,0,modulation_days_bin
 10.0,"[200.0, 400.0)",125,40,13,112,0,0,0,modulation_days_bin
@@ -18,7 +18,7 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 30.0,"[200.0, 400.0)",150,40,16,134,0,1,0,modulation_days_bin
 30.0,"[400.0, inf)",137,40,16,121,0,2,2,modulation_days_bin
 0.0,"[0.0, 0.25)",187,39,40,147,0,1,0,rotation_phase_bin
-0.0,"[0.25, 0.5)",187,40,38,149,0,4,0,rotation_phase_bin
+0.0,"[0.25, 0.5)",187,40,39,148,0,4,0,rotation_phase_bin
 0.0,"[0.5, 0.75)",165,39,40,125,0,3,1,rotation_phase_bin
 0.0,"[0.75, 1.0)",181,38,36,145,0,1,0,rotation_phase_bin
 10.0,"[0.0, 0.25)",88,36,9,79,0,2,0,rotation_phase_bin
@@ -30,10 +30,10 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 30.0,"[0.5, 0.75)",86,37,12,74,0,0,0,rotation_phase_bin
 30.0,"[0.75, 1.0)",88,39,11,77,0,2,1,rotation_phase_bin
 30.0,unknown,1,1,0,1,0,0,0,rotation_phase_bin
-0.0,120,720,40,154,566,0,9,1,cadence_s
+0.0,120,720,40,155,565,0,9,1,cadence_s
 10.0,120,360,40,41,319,0,2,0,cadence_s
 30.0,120,360,40,42,318,0,4,2,cadence_s
-0.0,"[0.0, 1.0)",666,40,154,512,0,9,1,sampled_oc_range_min_bin
+0.0,"[0.0, 1.0)",666,40,155,511,0,9,1,sampled_oc_range_min_bin
 0.0,unknown,54,11,0,54,0,0,0,sampled_oc_range_min_bin
 10.0,"[0.0, 1.0)",88,15,13,75,0,0,0,sampled_oc_range_min_bin
 10.0,"[1.0, 5.0)",67,25,8,59,0,0,0,sampled_oc_range_min_bin

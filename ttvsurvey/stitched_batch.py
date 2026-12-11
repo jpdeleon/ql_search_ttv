@@ -142,6 +142,7 @@ def calibration_bins(folder, hosts):
                 blind_period_recovered=blind_period_recovered, timing_period_class=row["timing_period_class"],
                 raw_detected=row.get("raw_detected"), rotation_alias=row.get("ttv_rotation_alias"),
                 vetting_rotation_period_days=row.get("vetting_rotation_period_days"),
+                sampled_injected_epochs=score.get("sampled_injected_epochs"),
                 n_timed=row.get("n_timed"), matched_epochs=score.get("matched_epochs", 0 if row.get("n_timed") == 0 else None),
                 median_absolute_difference_min=score.get("median_absolute_difference_min"),
                 matched_oc_peak_to_peak_min=score.get("injected_oc_peak_to_peak_after_linear_fit_min"),
@@ -208,7 +209,7 @@ def calibration_bins(folder, hosts):
     tmp.replace(path)
     columns = ["tic_id", "trial_index", "period", "depth", "amplitude_min", "recovery_stage", "low_snr", "blind_sde",
                "injected_window_max_power", "injected_window_best_period_days", "injected_window_grid_points", "blind_period_recovered",
-               "timing_period_class", "n_timed", "matched_epochs", "median_absolute_difference_min",
+               "timing_period_class", "n_timed", "sampled_injected_epochs", "matched_epochs", "median_absolute_difference_min",
                "matched_oc_peak_to_peak_min", "fitted_amplitude_min", "fitted_amplitude_err_min", "raw_detected", "rotation_alias", "vetting_rotation_period_days", "vetted"]
     path = folder / "timing_recovery.csv"
     tmp = path.with_suffix(".tmp")
@@ -377,6 +378,11 @@ def write_calibration_summary(folder, plan, sde_min):
                   "(../discovery_coverage/calibration_spoc_products.csv) · [Counts by injected signal]"
                   "(recovery_by_bin.csv) · [Observing conditions](recovery_by_observing_conditions.csv) · "
                   "[Per-trial timing accuracy, first unmet recovery criterion and vetting flags](timing_recovery.csv) · [Flagged trials and controls](flagged_trials.csv)", "",
+                  "In the per-trial table, `n_timed` counts measured mid-times and `sampled_injected_epochs` "
+                  "counts injected transits with data during transit. `matched_epochs` counts distinct injected "
+                  "transits with a measured mid-time within half the injected duration. Compare matches with both "
+                  "denominators to assess timing coverage when the blind period is close to the injected orbit. "
+                  "Blank epoch counts indicate unavailable measurements.", "",
                   f"Quicklook revision `{SEARCH_REVISION}`. Per-host directories hold the trial JSON "
                   "and logs. A completed matched control also has figures under `no_injection/`."])
     range_check = folder / "TIC151284882/historical_period_range_trial_03.json"

@@ -224,6 +224,7 @@ tic_id,period,depth,amplitude_min,draw,trial_index,historical_orbit,planet_route
 434226736,3.0,0.003,0.0,0,4,False,False,False,False,False,0.0,False,,False,0
 434226736,3.0,0.003,0.0,1,5,False,False,False,False,False,0.0,False,,False,0
 460205581,3.0,0.003,0.0,0,4,True,False,False,False,True,46.0,True,True,False,0
+460205581,3.0,0.003,0.0,1,5,True,False,False,False,True,46.0,True,True,False,0
 49040478,3.0,0.003,0.0,0,4,True,False,False,False,False,0.0,False,,False,0
 49040478,3.0,0.003,0.0,1,5,True,False,False,False,True,4.0,False,False,False,0
 645713782,3.0,0.003,0.0,0,4,False,False,False,False,False,0.0,False,,False,0
