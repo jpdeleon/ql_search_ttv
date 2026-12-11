@@ -1,10 +1,12 @@
 # Full-frame blind transit search
 
-Partial as of 2026-12-11 09:52 UTC. The [input catalog](../discovery_coverage/ffi_host_sectors.csv) contains 90,206 distinct Gaia sources and 104,222 TIC–pipeline groups. Quicklook completed all listed pipelines for 2/90,206 sources.
+Partial as of 2026-12-11 12:38 UTC. The [input catalog](../discovery_coverage/ffi_host_sectors.csv) contains 90,206 distinct Gaia sources and 104,222 TIC–pipeline groups. Quicklook completed all listed pipelines for 2/90,206 sources.
 
 | Successful groups | Failed | Ambiguous identity | Pending |
 | ---: | ---: | ---: | ---: |
 | 2 | 0 | 27 | 104,193 |
+
+For 9 Gaia sources, every listed group has an ambiguous identity. Another 43 sources have both an excluded group and at least one group with an unambiguous catalog identity.
 
 The batch checkpoint records 0 flagged cadence groups. 0 passed the source-identity checks in successful TIC–pipeline groups.
 

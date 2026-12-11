@@ -33,13 +33,15 @@ def test_conflicting_tic_is_excluded_before_batch_reaches_it(tmp_path):
     catalog = pd.DataFrame([
         dict(tic_id="42", gaia_dr3_id="100", sector=1, pipeline="qlp"),
         dict(tic_id="42", gaia_dr3_id="101", sector=2, pipeline="tess-spoc"),
-        dict(tic_id="43", gaia_dr3_id="102", sector=1, pipeline="qlp"),
+        dict(tic_id="43", gaia_dr3_id="100", sector=1, pipeline="qlp"),
     ])
     statuses = pd.DataFrame([dict(tic="42", pipeline="qlp", status="ok", vetted=1)])
     summarize(catalog, statuses, tmp_path)
     report = json.loads((tmp_path / "summary.json").read_text())
     assert report["planned_pipeline_groups"] == 3
     assert report["ambiguous_pipeline_groups"] == 2
+    assert report["hosts_with_only_ambiguous_groups"] == 1
+    assert report["hosts_with_some_ambiguous_groups"] == 1
     assert report["groups_pending"] == 1
     assert report["groups_successful"] == report["quicklook_vetted_groups"] == 0
 

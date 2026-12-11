@@ -157,7 +157,11 @@ def summarize(catalog, results, output, manifest=None):
     results["status"] = results.status.fillna("pending")
     results.to_csv(output / "host_pipeline_results.csv", index=False)
     complete = results.status.eq("ok").groupby(results.gaia_dr3_id).all()
-    summary = dict(planned_unique_hosts=len(complete), all_pipelines_successful=int(complete.sum()),
+    ambiguous = results.status.eq("ambiguous_identity").groupby(results.gaia_dr3_id)
+    fully_excluded = ambiguous.all()
+    summary = dict(hosts_with_only_ambiguous_groups=int(fully_excluded.sum()),
+                   hosts_with_some_ambiguous_groups=int((ambiguous.any() & ~fully_excluded).sum()),
+                   planned_unique_hosts=len(complete), all_pipelines_successful=int(complete.sum()),
                    planned_pipeline_groups=len(keys), groups_pending=len(keys) - len(statuses), groups_successful=int(statuses.status.eq("ok").sum()),
                    groups_failed=int(statuses.status.eq("failed").sum()),
                    ambiguous_pipeline_groups=int(statuses.status.eq("ambiguous_identity").sum()),
@@ -177,6 +181,9 @@ def summarize(catalog, results, output, manifest=None):
                  "| Successful groups | Failed | Ambiguous identity | Pending |", "| ---: | ---: | ---: | ---: |",
                  f"| {summary['groups_successful']:,} | {summary['groups_failed']:,} | "
                  f"{summary['ambiguous_pipeline_groups']:,} | {summary['groups_pending']:,} |", "",
+                 f"For {summary['hosts_with_only_ambiguous_groups']:,} Gaia sources, every listed group has an ambiguous identity. "
+                 f"Another {summary['hosts_with_some_ambiguous_groups']:,} sources have both an excluded group "
+                 "and at least one group with an unambiguous catalog identity.", "",
                  f"The batch checkpoint records {summary['quicklook_vetted_groups']} flagged cadence groups. "
                  f"{summary['vetted_groups']} passed the source-identity checks in successful TIC–pipeline groups.", "",
                  f"Quicklook revision `{SEARCH_REVISION}`. Each pipeline is searched separately at each measured cadence. "
