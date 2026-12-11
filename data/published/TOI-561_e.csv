@@ -1,0 +1,2 @@
+tc_bjd,tc_err,shared_photometry,published_event_label,time_standard,reference,source_url
+2458538.178,0.006,TESS s8,transit 4,BJD_TDB,Lacedelli et al. 2021 individual transit fit,https://doi.org/10.1093/mnras/staa3728

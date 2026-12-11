@@ -1,0 +1,16 @@
+tc_bjd,tc_err,err_minus,err_plus,published_epoch,published_oc_min,shared_photometry,time_standard,reference,error_source,source_url
+2458791.0538,0.0031,0.0023,0.0031,0,-74.93,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Table 5 first-transit fit,https://doi.org/10.3847/1538-3881/ae0a35
+2458796.7289,,,,1,-97.04,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2458808.1266,,,,3,-72.91,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2458813.8085,,,,4,-85.36,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459883.7340,,,,192,81.63,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459889.4203,,,,193,75.66,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459895.1182,,,,194,86.34,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459900.8190,,,,195,101.29,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459906.5131,,,,196,106.46,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460225.1790,,,,252,105.36,CHEOPS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460236.5457,,,,254,84.80,CHEOPS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460612.0110,,,,320,-68.00,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460617.6994,,,,321,-71.03,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460629.0919,,,,323,-54.41,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460634.7904,,,,324,-42.85,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35

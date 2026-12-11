@@ -1,0 +1,22 @@
+{
+  "source": "https://doi.org/10.1088/0067-0049/217/1/16",
+  "table": "https://content.cld.iop.org/journals/0067-0049/217/1/16/revision1/apjs509897t2_mrt.txt",
+  "sha256": "9fd7d764336fb87a266f4330eb7059059340be879361425fe027a6c89bfacac8",
+  "published_rows": 1945900,
+  "matched_rows": 36956,
+  "usable_rows": 36918,
+  "matched_planets": 375,
+  "usable_planets": 374,
+  "alias_source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "alias_query": "select kepoi_name, kepler_name, kepid, koi_period from cumulative where kepler_name is not null",
+  "direct_koi_period_source": "results/benchmarks.csv (exact planet-specific KOI)",
+  "derivation": "The tn column follows a linear ephemeris. Measured BJD = 2454900 + tn + TTVn. Errors are in days.",
+  "quality": "KOI period spacings must match NASA within 1%; uncertainty must be positive and both uncertainty and absolute O-C below a quarter period.",
+  "comparison": "Same Kepler photons. Compared nearest Holczer timing within 0.3 days, both errors below 0.02 days, absolute Rowe O-C 0.015 to 0.2 days.",
+  "crosscheck_rows": 3033,
+  "median_absolute_difference_minutes": {
+    "subtract_oc": 64.41416077315807,
+    "linear_only": 32.185328006744385,
+    "add_oc": 2.794000133872032
+  }
+}

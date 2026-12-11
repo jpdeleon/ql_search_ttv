@@ -1,0 +1,17 @@
+{
+  "source": "https://doi.org/10.3847/0067-0049/225/1/9",
+  "table": "https://content.cld.iop.org/journals/0067-0049/225/1/9/revision1/apjsaa25b0t3_mrt.txt",
+  "alias_service": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync",
+  "alias_query": "select kepoi_name, kepler_name, kepid, koi_period from cumulative where kepler_name is not null",
+  "sha256": {
+    "confirmed_koi.csv": "7ff49040d794b4b30f5cc5ee44391aa77d44b9d0a54b341a031b07ff8c491a4c",
+    "table3.mrt": "74c90c022b7e552a6862518d7a7de926981325f1cb07f43278a4a1b43cb593d5"
+  },
+  "published_rows": 295187,
+  "benchmark_rows": 33174,
+  "benchmark_planets": 346,
+  "usable_rows": 25659,
+  "derivation": "BJD(TDB) = 2454900 + tn + (O-C in minutes)/1440; published uncertainties in minutes divided by 1440.",
+  "quality": "All matched rows retained. Usable excludes overlaps, outliers, imputed errors and nonpositive uncertainties.",
+  "photometry": "Kepler quarters 1\u201317, PDC-MAP long cadence"
+}

@@ -1,0 +1,16 @@
+tc_bjd,tc_err,shared_photometry,time_standard,reference,source_url
+2458911.67372,0.00226,TESS,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2458924.56324,0.00297,TESS,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459246.86370,0.00210,Adams,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459607.51370,0.00760,Albanya,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459607.50634,0.00115,CHEOPS,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459633.27566,0.00173,CHEOPS,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459646.16450,0.00257,TESS,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459659.05914,0.00408,TESS,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459671.93665,0.00119,CHEOPS,BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459684.82708,0.00051,LCO Hal (z s ),BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459684.82754,0.00041,LCO Hal (r′ ),BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459684.82870,0.00100,LCO Hal (g′ ),BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459684.82983,0.00062,LCO Hal (i′ ),BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459723.50000,0.0019,LCO Tei (i′ ),BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180
+2459723.50080,0.0035,LCO Tei (g′ ),BJD_TDB,Zingales et al. 2025 Table 3,https://doi.org/10.1051/0004-6361/202451180

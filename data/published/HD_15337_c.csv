@@ -1,0 +1,11 @@
+tc_bjd,tc_err,shared_photometry,published_event_label,time_standard,reference,source_url,timing_note
+2458397.3707,0.0030,TESS,t0_1,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2458414.5495,0.0018,TESS,t0_2,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2458431.7292,0.0018,TESS,t0_3,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2459118.9567,0.0032,TESS,t0_4,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2459136.1403,0.0030,TESS,t0_5,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2459462.5652,,CHEOPS,t0_6,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,Uncertainty reported as 0.0000 d at table precision.
+2459514.1058,0.0009,CHEOPS,t0_7,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2459531.2863,0.0012,CHEOPS,t0_8,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2460149.7560,0.0002,JWST,t0_9,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,
+2460184.1140,0.0002,JWST,t0_10,BJD (time scale unspecified in source table),Wallack et al. 2026 Table 3,https://arxiv.org/abs/2602.22327,

@@ -1,0 +1,5 @@
+published_epoch,tc_bjd,tc_err,err_minus,err_plus,shared_photometry,time_standard,reference,source_url
+0,2459377.8765,0.0023,0.0023,0.0022,TESS s39,BJD_TDB,Almenara et al. 2025 Table D.2,https://arxiv.org/abs/2511.20074
+15,2460110.8734,0.0094,0.0094,0.006,TESS s66,BJD_TDB,Almenara et al. 2025 Table D.2,https://arxiv.org/abs/2511.20074
+30,2460843.8084,0.0013,0.0012,0.0013,TESS s93 + ASTEP+ Blue & Red,BJD_TDB,Almenara et al. 2025 Table D.2,https://arxiv.org/abs/2511.20074
+31,2460892.6861,0.0027,0.0025,0.0027,ECAM + CHEOPS,BJD_TDB,Almenara et al. 2025 Table D.2,https://arxiv.org/abs/2511.20074

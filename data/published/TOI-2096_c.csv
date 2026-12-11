@@ -1,0 +1,6 @@
+tc_bjd,tc_err,err_minus,err_plus,predicted_btjd,observed_minus_predicted_days,observing_date,shared_photometry,use_for_photometric_comparison,timing_note,time_standard,reference,source_url
+2459134.68418,0.00090,0.00084,0.00090,2134.68415,0.00003,11 Oct 2020,TRAPPIST-North-0.6m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459204.95079,0.00193,0.00123,0.00193,2204.95039,0.00040,20 Dec 2020,LCO-1.0m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459230.50086,0.00092,0.00083,0.00092,2230.50175,-0.00089,15 Jan 2021,TRAPPIST-North-0.6m,False,Section 5.3 excludes this meridian-flip observation.,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459262.44069,0.00070,0.00068,0.00070,2262.44094,-0.00025,16 Feb 2021,Artemis-1.0m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459294.38033,0.00037,0.00036,0.00037,2294.38014,0.00019,20 Mar 2021,Artemis-1.0m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440

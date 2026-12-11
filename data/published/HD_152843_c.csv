@@ -1,0 +1,2 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,time_standard,reference,source_url,timing_note
+2459002.7708,0.0011,0.0011,0.0011,TESS s25,BJD (time scale unspecified in source table),Eisner et al. 2021 Table 3,https://doi.org/10.1093/mnras/stab1253,Single observed transit of planet c in the discovery data.

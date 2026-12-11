@@ -1,0 +1,3 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,observing_date,reference,time_standard,source_url,timing_note
+2459453.6435,0.0041,0.0031,0.0041,EulerCam,2021-08-26,Bourrier et al. (2023) Sect. 5.11,Time scale unspecified for EulerCam measurements in Sect. 5.11,https://arxiv.org/abs/2301.07727,Individual fit to a partial transit.
+2459462.6676,0.0033,0.0033,0.0032,EulerCam,2021-09-04,Bourrier et al. (2023) Sect. 5.11,Time scale unspecified for EulerCam measurements in Sect. 5.11,https://arxiv.org/abs/2301.07727,Individual fit to a partial transit.

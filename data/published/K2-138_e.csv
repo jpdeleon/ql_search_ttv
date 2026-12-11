@@ -1,0 +1,13 @@
+tc_bjd,tc_err,reference,shared_photometry,published_epoch,time_standard,source_url
+2457740.6449,0.0028,Vivien et al. 2024 Table C.2,K2,0,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457748.9067,0.0032,Vivien et al. 2024 Table C.2,K2,1,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457757.1691,0.0027,Vivien et al. 2024 Table C.2,K2,2,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457765.4292,0.0032,Vivien et al. 2024 Table C.2,K2,3,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457773.6804,0.0241,Vivien et al. 2024 Table C.2,K2,4,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457781.9516,0.0050,Vivien et al. 2024 Table C.2,K2,5,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457798.4757,0.0040,Vivien et al. 2024 Table C.2,K2,7,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457806.7375,0.0027,Vivien et al. 2024 Table C.2,K2,8,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457815.0029,0.0076,Vivien et al. 2024 Table C.2,K2,9,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2459078.9850,0.0035,Vivien et al. 2024 Table C.2,CHEOPS,162,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2459087.2384,0.0082,Vivien et al. 2024 Table C.2,CHEOPS,163,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2459120.2834,0.0055,Vivien et al. 2024 Table C.2,CHEOPS,167,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013

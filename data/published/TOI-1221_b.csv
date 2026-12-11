@@ -1,0 +1,9 @@
+tc_bjd,tc_err,err_minus,err_plus,published_epoch,shared_photometry,reference,time_standard,source_url
+2458404.1844,0.006,0.0051,0.0060,0,TESS,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651
+2458495.8474,0.0075,0.0048,0.0075,1,TESS,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651
+2458587.5401,0.0087,0.0087,0.0061,2,TESS,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651
+2458679.2361,0.0056,0.0056,0.0056,3,TESS,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651
+2459137.6494,0.0061,0.0061,0.0043,8,TESS,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651
+2459229.3342,0.0067,0.0051,0.0067,9,TESS,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651
+2459504.3456,0.0054,0.0047,0.0054,12,LCOGT,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651
+2459687.7466,0.0044,0.0044,0.0044,14,LCOGT,Mann et al. 2023 Table 4,BJD_TDB,https://arxiv.org/abs/2209.13651

@@ -1,0 +1,17 @@
+tc_bjd,tc_err,published_epoch,reference,shared_photometry,time_standard,source_url
+2458689.960319,0.042524505,0,Greklek-McKeon et al. 2025 Table 4,TESS PM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2458727.560744,0.007774661,2,Greklek-McKeon et al. 2025 Table 4,TESS PM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2458877.975750,0.003210000,10,Greklek-McKeon et al. 2025 Table 4,D20,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2458896.775891,0.009553679,11,Greklek-McKeon et al. 2025 Table 4,TESS PM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459348.011768,0.001941440,35,Greklek-McKeon et al. 2025 Table 4,MuSCAT3,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459423.229205,0.005522536,39,Greklek-McKeon et al. 2025 Table 4,TESS EM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459442.021347,0.003062748,40,Greklek-McKeon et al. 2025 Table 4,TESS EM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459611.240567,0.001092947,49,Greklek-McKeon et al. 2025 Table 4,MuSCAT,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459611.248289,0.003351727,49,Greklek-McKeon et al. 2025 Table 4,TESS EM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459630.041436,0.003002736,50,Greklek-McKeon et al. 2025 Table 4,TESS EM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459648.843530,0.002544507,51,Greklek-McKeon et al. 2025 Table 4,Sinistro,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459648.843729,0.001267564,51,Greklek-McKeon et al. 2025 Table 4,WIRC,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459648.845373,0.003014198,51,Greklek-McKeon et al. 2025 Table 4,TESS EM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2459742.873075,0.015162918,56,Greklek-McKeon et al. 2025 Table 4,WIRC,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2460363.304827,0.003415930,89,Greklek-McKeon et al. 2025 Table 4,TESS SEM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe
+2460382.112135,0.002607625,90,Greklek-McKeon et al. 2025 Table 4,TESS SEM,BJD (time scale unspecified in source table),https://doi.org/10.3847/1538-3881/adc0fe

@@ -1,0 +1,14 @@
+{
+  "paper": "https://doi.org/10.3847/1538-4365/ac545b",
+  "sha256": {
+    "table3.txt": "2b7ff1ce6dbbad001fdbc7d6d468d6c5657e73168961c5956bf5b719767a9795",
+    "table4.txt": "f2019563061306a4560a0e86a9d609dd4e4e9eaf0a0ec4508586d21d3a32d8e4"
+  },
+  "matched_planets": 12,
+  "timing_rows": 1223,
+  "individual_bjd_tdb": 1165,
+  "compared_planets": 2,
+  "paired_measurements": 44,
+  "distinct_agol_epochs": 44,
+  "match": "Normalized host or planet name and unique period within 0.5%; individual BJD TDB rows only for residuals."
+}

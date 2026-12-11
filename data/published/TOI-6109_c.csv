@@ -1,0 +1,12 @@
+tc_bjd,tc_err,err_minus,err_plus,published_epoch,published_oc_min,shared_photometry,time_standard,reference,error_source,source_url
+2458798.0657,0.0011,0.0009,0.0011,0,21.52,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Table 5 first-transit fit,https://doi.org/10.3847/1538-3881/ae0a35
+2458806.5997,,,,1,14.51,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459882.4967,,,,127,12.25,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459891.0234,,,,128,-5.35,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459899.5498,,,,129,-23.27,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2459908.0797,,,,130,-36.20,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460223.8590,,,,167,-265.52,CHEOPS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460300.7982,,,,176,-136.82,CHEOPS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460616.8824,,,,213,72.96,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460625.4160,,,,214,65.39,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35
+2460633.9592,,,,215,71.64,TESS,BTJD (BJD_TDB - 2457000),Dattilo et al. 2025 Table 6,Not tabulated,https://doi.org/10.3847/1538-3881/ae0a35

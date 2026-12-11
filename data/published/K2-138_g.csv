@@ -1,0 +1,5 @@
+tc_bjd,tc_err,reference,shared_photometry,published_epoch,time_standard,source_url
+2457773.8541,0.0044,Vivien et al. 2024 Table C.2,K2,0,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2457815.8205,0.0044,Vivien et al. 2024 Table C.2,K2,1,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2458193.5155,0.0084,Vivien et al. 2024 Table C.2,Spitzer,10,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013
+2459116.7492,0.0020,Vivien et al. 2024 Table C.2,CHEOPS,32,BJD_TDB,https://doi.org/10.1051/0004-6361/202348013

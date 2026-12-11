@@ -1,0 +1,14 @@
+tc_bjd,tc_err,published_epoch,shared_photometry,time_standard,reference,source_url
+2457919.05628,0.00088,0,K2,BJD_TDB,Jiang et al. (2025) Table 6 (from Rodriguez et al. 2018),https://doi.org/10.3847/1538-3881/adbe7a
+2457938.54211,0.00108,1,K2,BJD_TDB,Jiang et al. (2025) Table 6 (from Rodriguez et al. 2018),https://doi.org/10.3847/1538-3881/adbe7a
+2457958.03343,0.00112,2,K2,BJD_TDB,Jiang et al. (2025) Table 6 (from Rodriguez et al. 2018),https://doi.org/10.3847/1538-3881/adbe7a
+2457977.50614,0.00120,3,K2,BJD_TDB,Jiang et al. (2025) Table 6 (from Rodriguez et al. 2018),https://doi.org/10.3847/1538-3881/adbe7a
+2459263.36386,0.00509,69,TESS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2459536.15176,0.00438,83,TESS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2459555.63343,0.00776,84,TESS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2459575.13036,0.00618,85,TESS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2460003.72884,0.00502,107,TESS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2460023.21754,0.00272,108,CHEOPS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2460042.70279,0.00321,109,CHEOPS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2460062.18893,0.00330,110,CHEOPS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a
+2460276.52460,0.00381,121,TESS,BJD_TDB,Jiang et al. (2025) Table 6,https://doi.org/10.3847/1538-3881/adbe7a

@@ -1,0 +1,7 @@
+tc_bjd,tc_err,published_epoch,shared_photometry,reference,source_url,time_standard
+2457096.6229,0.0025,0,K2,Livingston et al. Supplementary Table 2,https://doi.org/10.1038/s41586-025-09840-z,BJD (time scale unspecified in source CSV)
+2459481.7983,0.0013,49,TESS,Livingston et al. Supplementary Table 2,https://doi.org/10.1038/s41586-025-09840-z,BJD (time scale unspecified in source CSV)
+2459871.2516,0.0027,57,MuSCAT3/LCO1m$\times$1/LCO40cm$\times$1,Livingston et al. Supplementary Table 2,https://doi.org/10.1038/s41586-025-09840-z,BJD (time scale unspecified in source CSV)
+2459968.61,0.0033,59,LCO1m$\times$2,Livingston et al. Supplementary Table 2,https://doi.org/10.1038/s41586-025-09840-z,BJD (time scale unspecified in source CSV)
+2460260.681,0.0025,65,MuSCAT3/LCO1m$\times$2,Livingston et al. Supplementary Table 2,https://doi.org/10.1038/s41586-025-09840-z,BJD (time scale unspecified in source CSV)
+2460309.3465,0.0036,66,LCO1m$\times$1,Livingston et al. Supplementary Table 2,https://doi.org/10.1038/s41586-025-09840-z,BJD (time scale unspecified in source CSV)

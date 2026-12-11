@@ -30,10 +30,38 @@ def test_compare_midtimes_matches_cycles_and_reports_minutes():
     assert np.isclose(out.diff_err_min.iloc[0], np.hypot(1.44, 1.44), atol=1e-3)
 
 
+def test_two_telescopes_measuring_one_transit_remain_separate(tmp_path, monkeypatch):
+    monkeypatch.setattr(step_recovery, "PUBLISHED", tmp_path)
+    monkeypatch.setattr(step_recovery, "RESULTS_DIR", tmp_path)
+    ours = pd.DataFrame({"tc_bjd": [2459470.148], "tc_err": [0.001]})
+    literature = pd.DataFrame({
+        "tc_bjd": [2459470.14753, 2459470.14844], "tc_err": [0.00083, 0.00035],
+        "shared_photometry": ["TESS", "CHEOPS"], "reference": "Table A.1",
+    })
+    literature.to_csv(tmp_path / "WASP-47_b.csv", index=False)
+    summary = step_recovery.published_comparison("WASP-47 b", ours, 4.159)
+    assert summary["n_matched"] == summary["n_matched_with_errors"] == 1
+    assert summary["n_measurement_pairs"] == 2
+    matches = pd.read_csv(tmp_path / "midtimes_WASP-47_b.csv")
+    assert matches.shared_photometry.tolist() == ["TESS", "CHEOPS"]
+    assert np.allclose(matches.diff_min, (ours.tc_bjd.iloc[0] - literature.tc_bjd) * 1440)
+
+
 def test_compare_midtimes_empty_when_no_shared_cycle():
     ours = pd.DataFrame({"tc_bjd": [2458005.0], "tc_err": [0.001]})
     published = pd.DataFrame({"tc_bjd": [2458000.0], "tc_err": [0.001]})
     assert compare_midtimes(ours, published, period=10.0).empty
+
+
+def test_gallery_comparison_withholds_ineligible_reference_times(tmp_path, monkeypatch):
+    monkeypatch.setattr(step_recovery, "PUBLISHED", tmp_path)
+    monkeypatch.setattr(step_recovery, "RESULTS_DIR", tmp_path)
+    times = pd.DataFrame({"tc_bjd": [2458000.0, 2458010.0], "tc_err": [0.001, 0.001]})
+    times.assign(time_standard=["BJD (time scale unspecified)", "BJD_TDB"],
+                 use_for_photometric_comparison=[True, False]).to_csv(tmp_path / "Example_b.csv", index=False)
+    result = step_recovery.published_comparison("Example b", times, 10.0)
+    assert result == {"published_status": "no eligible photometric reference times", "n_matched": 0}
+    assert pd.read_csv(tmp_path / "midtimes_Example_b.csv").empty
 
 
 def test_parse_toi216_drops_ground_based_times_and_converts_to_bjd():

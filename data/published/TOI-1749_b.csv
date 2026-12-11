@@ -1,0 +1,2 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,use_for_photometric_comparison,timing_note,time_standard,reference,source_url
+2459133.4612,0.0079,0.0027,0.0079,MuSCAT2,False,Marginal (~3 sigma) joint fit to three bands. Timing search restricted by TESS ephemeris.,BJD_TDB,Fukui et al. (2021) Sect. 3.3.2,https://doi.org/10.3847/1538-3881/ac13a5

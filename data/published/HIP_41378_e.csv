@@ -1,0 +1,2 @@
+tc_bjd,tc_err,shared_photometry,measurement_source,timing_note,use_for_photometric_comparison,time_standard,reference,source_url
+2457142.01570,0.00064,K2,This work,,True,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2

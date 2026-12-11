@@ -1,0 +1,10 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,time_standard,reference,source_url,transited_star
+2458391.2516,0.0073,0.0073,0.0073,TESS s3,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2458483.9048,0.0029,0.0029,0.0029,TESS s6,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2458579.0423,0.0052,0.0052,0.0052,TESS s10,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2459049.9515,0.0034,0.0034,0.0034,TESS s27,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2459238.2258,0.0034,0.0034,0.0034,TESS s34,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2459331.0148,0.0024,0.0024,0.0024,TESS s37,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2459989.6356,0.0047,0.0047,0.0047,TESS s62,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2460085.4243,0.0044,0.0044,0.0044,TESS s65,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary
+2460178.2853,0.0077,0.0077,0.0077,TESS s68,BJD (time scale unspecified in source table),Wang & Liu 2024 Table 1,https://doi.org/10.3847/1538-3881/ad4a60,primary

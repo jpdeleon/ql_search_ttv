@@ -1,0 +1,7 @@
+tc_bjd,tc_err,published_epoch,shared_photometry,reference,time_standard,source_url
+2458699.3854,0.0018,0,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458725.7099,0.0019,1,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458883.6007,0.0020,7,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458909.9075,0.0025,8,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459436.2605,0.0015,28,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459620.5189,0.0014,35,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327

@@ -1,0 +1,4 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,time_standard,reference,source_url,published_epoch
+2458830.7642,0.0020,0.0020,0.0020,TESS,BJD_TDB,Dalba et al. 2024 Table 6,https://escholarship.org/uc/item/8xr2s1dv,0
+2459611.2370,0.0019,0.0019,0.0019,TESS,BJD_TDB,Dalba et al. 2024 Table 6,https://escholarship.org/uc/item/8xr2s1dv,3
+2459871.4604,0.0020,0.0020,0.0020,TESS,BJD_TDB,Dalba et al. 2024 Table 6,https://escholarship.org/uc/item/8xr2s1dv,4

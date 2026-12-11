@@ -1,0 +1,170 @@
+"""Inventory timing references for each planet in the frozen recovery samples."""
+import hashlib
+import json
+import re
+import subprocess
+from datetime import date
+from shutil import which
+
+import numpy as np
+import pandas as pd
+import requests
+
+from ttvsurvey.exoclock import name_key
+from ttvsurvey.config import RESULTS_DIR, ROOT
+from ttvsurvey.downloads import with_backoff
+from ttvsurvey.step_timing import slug
+from ttvsurvey.recovery import comparable_photometric_times
+
+INDEX = "https://epw.ipac.caltech.edu/results/datasets/exoplanet_watch_results.json"
+
+
+def compare_local_tables(table, out):
+    from ttvsurvey.exoclock import pair_cycles
+
+    times = []
+    for row in table.loc[table.published_table.ne("")].itertuples():
+        reference = pd.read_csv(ROOT / row.published_table)
+        times.append(reference.assign(planet=row.planet, published_table=row.published_table))
+    published = pd.concat(times, ignore_index=True).rename(
+        columns={"tc_bjd":"published_bjd", "tc_err":"published_err_days"})
+    epochs = pd.read_csv(RESULTS_DIR / "agol2025_epochs.csv").rename(columns={"planet_id":"planet"})
+    planets = pd.read_csv(RESULTS_DIR / "agol2025_planets.csv").dropna(subset=["planet_id"])
+    comparable = comparable_photometric_times(published)
+    pairs = pair_cycles(epochs[["planet","epoch","sector","tc_bjd","tc_err","author"]],
+                        comparable, planets.set_index("planet_id").period)
+    pairs["diff_err_min"] = 1440 * np.hypot(pairs.tc_err, pairs.published_err_days)
+    pairs.to_csv(out / "local_published_agol_comparison.csv", index=False)
+    table["published_table_rows"] = table.planet.map(published.groupby("planet").size()).fillna(0).astype(int)
+    table["agol_pairs_with_local_tables"] = table.planet.map(pairs.groupby("planet").size()).fillna(0).astype(int)
+
+
+def write_report(out, table):
+    """Summarize the two frozen input lists without counting shared planets twice."""
+    has_times = table.has_published_midtimes
+    archive, agol = table.archive_flagged, table.agol
+    if table.planet.duplicated().any() or not (archive | agol).all():
+        raise ValueError("Every inventory row must identify one unique input planet")
+    groups = [("Archive only", archive & ~agol), ("Agol list only", agol & ~archive),
+              ("In both lists", archive & agol), ("All planets", archive | agol)]
+    revision = "unavailable"
+    if which("git"):
+        result = subprocess.run(["git", "describe", "--always", "--dirty"], cwd=ROOT,
+                                capture_output=True, text=True, check=False)
+        if result.returncode == 0:
+            revision = result.stdout.strip()
+    lines = ["# Published transit timing inventory", "",
+             f"Inventory completed {date.today().isoformat()} at revision `{revision}`. "
+             f"Processed all {len(table)} planned planets, with 0 failed and 0 pending lookups "
+             "in this catalog run. Literature coverage remains incomplete.", "",
+             "The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the "
+             "[resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.", "",
+             "| Input membership | Published timing coverage | Missing |",
+             "| --- | ---: | ---: |"]
+    for label, selected in groups:
+        total = int(selected.sum())
+        count = int((selected & has_times).sum())
+        lines.append(f"| {label} | {count}/{total} | {total - count} |")
+    missing = table.loc[~has_times, "planet"].sort_values()
+    lines.extend(["", "## Planets without a published timing reference", "",
+                  ", ".join(missing) if len(missing) else "All planets have a reference.", "",
+                  "## Measurements and reproduction", "",
+                  "The [planet table](planets.csv) lists timing counts by source and paths to the "
+                  "[individual published tables](../../data/published/). A planet counts once if "
+                  "it has a published table or a matching catalog timing. The separate "
+                  "[Exoplanet Watch observations](archive_observations.csv) include contributed fits. "
+                  "The [snapshot metadata](summary.json) records their source and checksum.", "",
+                  "The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list "
+                  "published and survey times, their differences, and the observing instruments. "
+                  "The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) "
+                  "reports detection rates and links to the fits and figures.", "",
+                  'For TOI-1246 e, six survey midtimes through sector 41 match six of the seven bars in [Turtelboom et '
+                  'al. Figure 6](https://doi.org/10.3847/1538-3881/ac69e5). The seventh bar (transit 2) is a partial '
+                  'transit described in the caption. The paper counts six observed transits in section 2.1.1. The '
+                  '[epoch comparison](toi1246_e_figure6_comparison.csv) uses Table 3 (BTJD 1700.7134 and period 37.9216 '
+                  'days) for survey O−C. Figure centers were read to the nearest minute against the labeled linear '
+                  'axis. Both analyses use TESS photometry. These graphical residuals are excluded from tabulated '
+                  'midtime coverage.', "",
+                  "Rebuild from the repository root with "
+                  "`scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.benchmark_references`.", ""])
+    (out / "README.md").write_text("\n".join(lines))
+
+
+def run():
+    snapshot = ROOT / "cache" / "exoplanet_watch_results.json"
+    if not snapshot.exists():
+        def get():
+            r = requests.get(INDEX, timeout=120)
+            r.raise_for_status()
+            return r.content
+        contents = with_backoff(get)
+        json.loads(contents)
+        tmp = snapshot.with_suffix(".tmp")
+        tmp.write_bytes(contents)
+        tmp.replace(snapshot)
+    raw = snapshot.read_bytes()
+    catalog = json.loads(raw)
+    targets = {name_key(row["name"]): row for row in catalog["targets"]}
+    if len(targets) != len(catalog["targets"]):
+        raise ValueError("Normalized archive planet names collide")
+    planets = pd.read_csv(RESULTS_DIR / "benchmarks.csv").pl_name
+    agol = pd.read_csv(RESULTS_DIR / "agol2025_planets.csv").planet_id.dropna()
+    rows, observations = [], []
+    for name in sorted(set(planets) | set(agol)):
+        paper = ROOT / "data" / "published" / (slug(name) + ".csv")
+        target = targets.get(name_key(name), {})
+        source = ""
+        measured = []
+        if target:
+            source = "https://epw.ipac.caltech.edu/results/targets/" + target["name"].lower().replace(" ", "_") + ".html"
+        for obs in target.get("observations", []):
+            tc = pd.to_numeric(obs["parameters"].get("Tc"), errors="coerce")
+            err = pd.to_numeric(obs["errors"].get("Tc"), errors="coerce")
+            if np.isfinite(tc) and np.isfinite(err) and err > 0:
+                measured.append(tc)
+                observations.append(dict(planet=name, archive_id=obs["identifier"], tc_jd=tc,
+                                         tc_err_days=err, observer=obs["obscode"]["id"],
+                                         used_for_archive_ephemeris=obs.get("data_flag_ephemeris"),
+                                         source=source))
+        rows.append(dict(planet=name, archive_flagged=name in set(planets), agol=name in set(agol),
+                         published_table=str(paper.relative_to(ROOT)) if paper.exists() else "",
+                         archive_source=source, measured_archive_rows=len(measured),
+                         first_tc=min(measured, default=None), last_tc=max(measured, default=None)))
+    out = RESULTS_DIR / "benchmark_references"
+    out.mkdir(exist_ok=True)
+    table = pd.DataFrame(rows)
+    from ttvsurvey import holczer
+    literature = holczer.extract(set(table.planet), out)
+    table["holczer2016_midtimes"] = table.planet.map(literature).fillna(0).astype(int)
+    table["holczer2016_reference"] = table.holczer2016_midtimes.gt(0).map({True:holczer.PAPER, False:""})
+    from ttvsurvey import rowe
+    rowe_counts = rowe.extract(set(table.planet), out)
+    table["rowe2015_usable_midtimes"] = table.planet.map(rowe_counts).fillna(0).astype(int)
+    from ttvsurvey import ivshina
+    tess_literature = ivshina.extract(out)
+    table["ivshina2022_midtimes"] = table.planet.map(tess_literature).fillna(0).astype(int)
+    from ttvsurvey import nabbie
+    current = nabbie.extract(out)
+    table["nabbie2026_timings"] = table.planet.map(current).fillna(0).astype(int)
+    from ttvsurvey import exoclock
+    released = exoclock.extract(out)
+    table["exoclock_drd_midtimes"] = table.planet.map(released).fillna(0).astype(int)
+    compare_local_tables(table, out)
+    count_columns = ["rowe2015_usable_midtimes", "holczer2016_midtimes", "ivshina2022_midtimes", "nabbie2026_timings", "exoclock_drd_midtimes"]
+    table["has_published_midtimes"] = table.published_table.ne("") | table[count_columns].gt(0).any(axis=1)
+    table.to_csv(out / "planets.csv", index=False)
+    pd.DataFrame(observations).to_csv(out / "archive_observations.csv", index=False)
+    summary = dict(snapshot=catalog["timestamp"], url=INDEX, sha256=hashlib.sha256(raw).hexdigest(),
+                   benchmark_planets=len(table), with_published_midtimes=int(table.has_published_midtimes.sum()),
+                   still_missing_published_midtimes=int((~table.has_published_midtimes).sum()),
+                   with_rowe2015_midtimes=len(rowe_counts), with_exoclock_drd_midtimes=len(released), with_matched_archive_measurements=int(table.measured_archive_rows.gt(0).sum()),
+                   archive_measurements=len(observations), with_ivshina_midtimes=len(tess_literature), with_holczer_midtimes=len(literature), with_local_published_table=int(table.published_table.ne("").sum()),
+                   matching="Exoplanet Watch uses normalized planet names. Kepler timing catalogs use NASA KOI identifiers and the Kepler planet crosswalk.",
+                   time_standard="Archive Tc and fit uncertainty retained as supplied; verify reduction time standard before BJD(TDB) comparisons.")
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    write_report(out, table)
+    print(summary)
+
+
+if __name__ == "__main__":
+    run()

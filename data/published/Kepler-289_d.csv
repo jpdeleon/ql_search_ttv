@@ -1,0 +1,16 @@
+tc_bjd,tc_err,published_epoch,shared_photometry,time_standard,reference,source_url
+2454975.6273,0.013,259,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455041.7704,0.0025,260,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455107.8096,0.0076,261,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455173.9891,0.0052,262,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455239.9956,0.0034,263,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455306.0688,0.0044,264,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455438.0827,0.0052,266,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455504.0615,0.0053,267,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455570.0297,0.0031,268,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455701.9615,0.0046,270,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455965.9588,0.0056,274,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456164.1943,0.0039,277,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456230.2533,0.0056,278,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456296.378,0.0054,279,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456362.447,0.0045,280,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553

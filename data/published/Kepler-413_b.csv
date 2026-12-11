@@ -1,0 +1,9 @@
+tc_bjd,tc_err,published_event_label,duration_days,duration_err_days,reference,source_url,shared_photometry,time_standard
+2454995.6201,0.0019,1,0.1517,0.0113,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)
+2455062.3363,0.0018,2,0.18,0.0138,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)
+2455125.0938,0.0033,3,0.1549,0.0145,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)
+2455963.1529,0.0045,4,0.1551,0.0209,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)
+2456026.1544,0.0037,5,0.1083,0.0062,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)
+2456092.3978,0.0075,6,0.3587,0.0199,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)
+2456156.2889,0.0057,7,0.0921,0.0144,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)
+2456219.5674,0.0084,8,0.2149,0.0236,Kostov et al. 2014 Table 5,https://arxiv.org/abs/1401.7275,Kepler,BJD (time scale unspecified in source table)

@@ -1,0 +1,22 @@
+tc_bjd,tc_err,published_epoch,shared_photometry,reference,time_standard,source_url
+2458688.7211,0.0036,0,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458694.9699,0.0023,1,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458701.2284,0.0028,2,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458707.4861,0.0022,3,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458713.7520,0.0032,4,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458720.0034,0.0018,5,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458726.2605,0.0080,6,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458732.5187,0.0022,7,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458876.4569,0.0019,30,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458895.2336,0.0022,33,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458901.4896,0.0029,34,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458907.7538,0.0024,35,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2458920.2739,0.0087,37,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459420.9969,0.0018,117,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459427.2600,0.0026,118,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459439.7757,0.0017,120,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459446.0284,0.0018,121,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459614.9957,0.0024,148,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459621.2509,0.0033,149,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459627.5170,0.0022,150,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327
+2459633.7730,0.0039,151,TESS,Dai et al. 2023 Tables 8–9,TESS BJD_TDB,https://doi.org/10.3847/1538-3881/aca327

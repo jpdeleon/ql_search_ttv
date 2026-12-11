@@ -1,0 +1,8 @@
+tc_bjd,tc_err,shared_photometry,measurement_source,timing_note,use_for_photometric_comparison,time_standard,reference,source_url
+2457186.91477,0.00053,K2,This work,,True,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2
+2458271.07523,0.00077,K2,This work,,True,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2
+2458813.0913,0.0046,NGTS,Bryant et al. (2021),,True,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2
+2459355.10066,0.00054,HST,This work,,True,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2
+2459897.0196,0.0009,Spectrographs,Grouffal et al. (2025),Spectroscopic timing,False,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2
+2460438.891,0.052,Tierras,García-Mejía et al. (2025),Median of a uniform posterior; weak timing constraint,False,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2
+2460980.888,0.029,Global,This work,,True,BJD_TDB,Leonardi et al. 2026 Table 3,https://arxiv.org/abs/2606.23551v2

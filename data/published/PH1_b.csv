@@ -1,0 +1,8 @@
+tc_bjd,tc_err,kepler_quarter,published_err_min,shared_photometry,time_standard,reference,source_url
+2455070.80674,0.006208333333333333,2,8.94,Kepler,BJD (time scale unspecified in source table),Schwamb et al. 2013 Table 2,https://doi.org/10.1088/0004-637X/768/2/127
+2455207.44916,0.00625,4,9.00,Kepler,BJD (time scale unspecified in source table),Schwamb et al. 2013 Table 2,https://doi.org/10.1088/0004-637X/768/2/127
+2455344.11218,0.004263888888888888,5,6.14,Kepler,BJD (time scale unspecified in source table),Schwamb et al. 2013 Table 2,https://doi.org/10.1088/0004-637X/768/2/127
+2455479.98746,0.0061736111111111115,7,8.89,Kepler,BJD (time scale unspecified in source table),Schwamb et al. 2013 Table 2,https://doi.org/10.1088/0004-637X/768/2/127
+2455613.17869,0.006277777777777777,8,9.04,Kepler,BJD (time scale unspecified in source table),Schwamb et al. 2013 Table 2,https://doi.org/10.1088/0004-637X/768/2/127
+2455749.20260,0.0045069444444444445,10,6.49,Kepler,BJD (time scale unspecified in source table),Schwamb et al. 2013 Table 2,https://doi.org/10.1088/0004-637X/768/2/127
+2455885.91042,0.006208333333333333,11,8.94,Kepler,BJD (time scale unspecified in source table),Schwamb et al. 2013 Table 2,https://doi.org/10.1088/0004-637X/768/2/127

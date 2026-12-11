@@ -1,0 +1,5 @@
+tc_bjd,tc_err,err_minus,err_plus,reference,source_url,shared_photometry,time_standard
+2455119.0900,0.0069,0.0069,0.0059,Ofir et al. 2014 Table 2 (median),https://arxiv.org/abs/1310.2064,Kepler,BJD (time scale unspecified in source table)
+2455310.6292,0.0053,0.0053,0.0051,Ofir et al. 2014 Table 2 (median),https://arxiv.org/abs/1310.2064,Kepler,BJD (time scale unspecified in source table)
+2455693.0483,0.0065,0.0065,0.0058,Ofir et al. 2014 Table 2 (median),https://arxiv.org/abs/1310.2064,Kepler,BJD (time scale unspecified in source table)
+2456075.3152,0.0052,0.0051,0.0052,Ofir et al. 2014 Table 2 (median),https://arxiv.org/abs/1310.2064,Kepler,BJD (time scale unspecified in source table)

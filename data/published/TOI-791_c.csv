@@ -1,0 +1,6 @@
+tc_bjd,tc_err,published_epoch,shared_photometry,time_standard,reference,source_url
+2459201.96844372,0.00231274,1,TESS,BJD (time scale unspecified in source table),Dransfield et al. 2026 Table B1 and Figures 8-9,https://doi.org/10.1093/mnras/stag864
+2460130.01643396,0.00211466,5,TESS,BJD (time scale unspecified in source table),Dransfield et al. 2026 Table B1 and Figures 8-9,https://doi.org/10.1093/mnras/stag864
+2460362.04797325,0.00826268,6,CTIO + OACC-CAO,BJD (time scale unspecified in source table),Dransfield et al. 2026 Table B1 and Figures 8-9,https://doi.org/10.1093/mnras/stag864
+2460826.0993888,0.00492143,8,ASTEP+,BJD (time scale unspecified in source table),Dransfield et al. 2026 Table B1 and Figures 8-9,https://doi.org/10.1093/mnras/stag864
+2461058.12316399,0.00686396,9,CTIO + PEST,BJD (time scale unspecified in source table),Dransfield et al. 2026 Table B1 and Figures 8-9,https://doi.org/10.1093/mnras/stag864

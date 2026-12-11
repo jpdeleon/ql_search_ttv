@@ -1,0 +1,5 @@
+tc_bjd,tc_err,published_conjunction,transited_star,shared_photometry,time_standard,use_for_photometric_comparison,reference,source_url,timing_note
+2455586.44,,5,primary,Kepler,BJD (time scale unspecified in source table),False,Kostov et al. (2020) Table 1,https://ntrs.nasa.gov/citations/20210013402,Observed double-transit conjunction. Per-transit uncertainties not tabulated.
+2455582.0,,5,secondary,Kepler,BJD (time scale unspecified in source table),False,Kostov et al. (2020) Table 1,https://ntrs.nasa.gov/citations/20210013402,Observed double-transit conjunction. Per-transit uncertainties not tabulated.
+2455712.32,,6,primary,Kepler,BJD (time scale unspecified in source table),False,Kostov et al. (2020) Table 1,https://ntrs.nasa.gov/citations/20210013402,Observed double-transit conjunction. Per-transit uncertainties not tabulated.
+2455710.4,,6,secondary,Kepler,BJD (time scale unspecified in source table),False,Kostov et al. (2020) Table 1,https://ntrs.nasa.gov/citations/20210013402,Observed double-transit conjunction. Per-transit uncertainties not tabulated.

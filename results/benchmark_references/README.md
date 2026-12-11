@@ -1,0 +1,26 @@
+# Published transit timing inventory
+
+Inventory completed 2026-12-11 at revision `a8960c1-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+
+The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
+
+| Input membership | Published timing coverage | Missing |
+| --- | ---: | ---: |
+| Archive only | 393/404 | 11 |
+| Agol list only | 35/52 | 17 |
+| In both lists | 91/94 | 3 |
+| All planets | 519/550 | 31 |
+
+## Planets without a published timing reference
+
+HD 110067 d, HD 110067 e, HD 110067 f, HD 110067 g, HR 858 c, K2-138 b, K2-184 b, K2-342 b, Kepler-1185 b, Kepler-1705 c, Kepler-37 e, LP 791-18 b, TIC 279401253 b, TOI-1246 b, TOI-1246 c, TOI-1246 e, TOI-125 d, TOI-1408 b, TOI-1408 c, TOI-178 b, TOI-2076 e, TOI-2535 b, TOI-5404.01, TOI-561 b, TOI-5624 e, TOI-6041 b, TOI-6695 b, TOI-700 b, TOI-700 d, TOI-700 e, TOI-836.01
+
+## Measurements and reproduction
+
+The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.
+
+The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list published and survey times, their differences, and the observing instruments. The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) reports detection rates and links to the fits and figures.
+
+For TOI-1246 e, six survey midtimes through sector 41 match six of the seven bars in [Turtelboom et al. Figure 6](https://doi.org/10.3847/1538-3881/ac69e5). The seventh bar (transit 2) is a partial transit described in the caption. The paper counts six observed transits in section 2.1.1. The [epoch comparison](toi1246_e_figure6_comparison.csv) uses Table 3 (BTJD 1700.7134 and period 37.9216 days) for survey O−C. Figure centers were read to the nearest minute against the labeled linear axis. Both analyses use TESS photometry. These graphical residuals are excluded from tabulated midtime coverage.
+
+Rebuild from the repository root with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.benchmark_references`.

@@ -14,7 +14,7 @@ import pandas as pd
 from quicklook import h5io
 
 from ttvsurvey.config import GALLERY_DIR, RESULTS_DIR, ROOT
-from ttvsurvey.recovery import classify_period, compare_midtimes
+from ttvsurvey.recovery import classify_period, comparable_photometric_times, compare_midtimes
 from ttvsurvey.step_timing import slug
 from ttvsurvey.timing import Ephem, time_planet
 
@@ -24,23 +24,33 @@ PUBLISHED = ROOT / "data" / "published"
 
 
 def published_comparison(
-    planet: str, epochs: pd.DataFrame, period: float, table: str = ""
+    planet: str, epochs: pd.DataFrame, period: float, table: str = "", run: str = ""
 ) -> dict:
     path = PUBLISHED / f"{slug(table or planet)}.csv"
-    if not path.exists() or epochs.empty:
+    label = slug(planet) + (f"_{slug(run)}" if run else "")
+    output = RESULTS_DIR / f"midtimes_{label}.csv"
+    if not path.exists():
+        output.unlink(missing_ok=True)
         return {"published_status": "no published table on disk", "n_matched": 0}
-    published = pd.read_csv(path)
+    published = comparable_photometric_times(pd.read_csv(path))
     matched = compare_midtimes(epochs, published, period)
+    matched.to_csv(output, index=False)
+    if epochs.empty:
+        return {"published_status": "no measured epochs", "n_matched": 0}
+    if published.empty:
+        return {"published_status": "no eligible photometric reference times", "n_matched": 0}
     if matched.empty:
         return {"published_status": "no shared cycle", "n_matched": 0}
-    matched.to_csv(RESULTS_DIR / f"midtimes_{slug(planet)}.csv", index=False)
-    pull = matched.diff_min / matched.diff_err_min
+    with_errors = matched[matched.diff_err_min.gt(0) & np.isfinite(matched.diff_err_min)]
+    pull = with_errors.diff_min / with_errors.diff_err_min
     return {
-        "published_status": f"compared ({published.reference.iloc[0]})",
-        "n_matched": len(matched),
+        "published_status": "compared (" + ", ".join(matched.reference.unique()) + ")",
+        "n_matched": matched.tc_bjd.nunique(),
+        "n_measurement_pairs": len(matched),
+        "n_matched_with_errors": with_errors.tc_bjd.nunique(),
         "median_abs_diff_min": float(matched.diff_min.abs().median()),
         "reduced_chi2": float(np.mean(pull**2)),
-        "shared_photometry": str(published.shared_photometry.iloc[0]),
+        "shared_photometry": ", ".join(matched.shared_photometry.astype(str).unique()),
     }
 
 
@@ -56,7 +66,7 @@ def _outcomes(planet: str, run: str, timing, period: float, found: float) -> dic
         "amplitude_min": stats["amplitude_min"],
         "pvalue": stats["pvalue"],
         "pvalue_robust": stats["pvalue_robust"],
-        **published_comparison(planet, timing.epochs, period),
+        **published_comparison(planet, timing.epochs, period, run=run),
     }
 
 

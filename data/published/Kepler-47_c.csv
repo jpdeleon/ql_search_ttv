@@ -1,0 +1,5 @@
+tc_bjd,tc_err,published_epoch,published_err_min,duration_h,duration_err_h,timing_note,reference,source_url,shared_photometry,time_standard
+2455246.65182,0.004131944444444444,1,5.95,4.14,0.64,,Orosz et al. 2019 Table 2,https://arxiv.org/abs/1904.07255,Kepler,BJD (time scale unspecified in source table)
+2455550.47424,0.0035277777777777777,2,5.08,5.96,0.39,,Orosz et al. 2019 Table 2,https://arxiv.org/abs/1904.07255,Kepler,BJD (time scale unspecified in source table)
+2455850.97978,0.00798611111111111,3,11.50,8.07,1.46,,Orosz et al. 2019 Table 2,https://arxiv.org/abs/1904.07255,Kepler,BJD (time scale unspecified in source table)
+2456154.79184,0.004458333333333333,4,6.42,6.15,0.68,,Orosz et al. 2019 Table 2,https://arxiv.org/abs/1904.07255,Kepler,BJD (time scale unspecified in source table)

@@ -1,0 +1,16 @@
+tc_bjd,tc_err,shared_photometry,time_standard,reference,source_url
+2457163.1671,0.0035,K2,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2457194.8661,0.004,K2,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2457606.9849,0.004,Spitzer,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2458272.8811,0.003,K2,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2458494.8820,0.015,TESS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2459509.8919,0.0094,TESS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2459541.5800,0.017,TESS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2459573.3330,0.014,TESS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2459636.7637,0.0043,CHEOPS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2459922.1468,0.004,CHEOPS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2459985.5543,0.0051,CHEOPS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2459985.5541,0.0089,TESS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2460270.9410,0.015,TESS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2460714.8127,0.0069,TESS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3
+2460746.5209,0.0028,CHEOPS,BJD_TDB,Leonardi et al. Table 3,https://arxiv.org/abs/2509.14156v3

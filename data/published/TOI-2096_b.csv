@@ -1,0 +1,9 @@
+tc_bjd,tc_err,err_minus,err_plus,predicted_btjd,observed_minus_predicted_days,observing_date,shared_photometry,use_for_photometric_comparison,timing_note,time_standard,reference,source_url
+2459099.67212,0.00734,0.00319,0.00734,2099.67258,-0.00046,07 Sep 2020,OMM-1.6m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459124.62148,0.00786,0.00420,0.00786,2124.62508,-0.00360,01 Oct 2020,TRAPPIST-North-0.6m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459177.65002,0.00210,0.00210,0.00151,2177.64916,0.00086,23 Nov 2020,TRAPPIST-North-0.6m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459187.00568,0.00609,0.00609,0.00177,2187.00635,-0.00067,02 Dec 2020,SAINT-EX-1.0m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459205.72183,0.00079,0.00071,0.00079,2205.72073,0.00110,21 Dec 2020,Liverpool-2.0m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459255.62394,0.00117,0.00117,0.00108,2255.62574,-0.00180,09 Feb 2021,Artemis-1.0m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459258.74406,0.00329,0.00115,0.00329,2258.74480,-0.00074,12 Feb 2021,Artemis-1.0m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440
+2459277.45396,0.00148,0.00148,0.00138,2277.45918,-0.00522,03 Mar 2021,TRAPPIST-North-0.6m,True,,BJD_TDB,Pozuelos et al. 2023 Table D.1,https://doi.org/10.1051/0004-6361/202245440

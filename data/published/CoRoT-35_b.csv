@@ -1,0 +1,27 @@
+tc_bjd,tc_err,published_event_label,predicted_bjd,published_oc_min,published_err_min,shared_photometry,time_standard,reference,source_url
+2456032.24842500,0.003020833,1,2456032.2843,-51.66,4.35,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456035.54820000,0.003125000,2,2456035.5117,52.56,4.50,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456038.77260972,0.003055556,3,2456038.7392,48.11,4.40,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456041.94791528,0.003125000,4,2456041.9667,-27.05,4.50,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456045.19790833,0.003013889,5,2456045.1942,5.34,4.34,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456048.42977639,0.003034722,6,2456048.4217,11.63,4.37,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456051.65076667,0.002993056,7,2456051.6491,2.40,4.31,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456054.87473889,0.003041667,8,2456054.8766,-2.68,4.38,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456058.07399583,0.003118056,9,2456058.1041,-43.35,4.49,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456061.32453750,0.003076389,10,2456061.3316,-10.17,4.43,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456064.54965556,0.003083333,11,2456064.5591,-13.60,4.44,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456067.82412500,0.003069444,12,2456067.7865,54.18,4.42,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456070.99911111,0.003000000,13,2456071.0140,-21.44,4.32,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456074.24961806,0.003034722,14,2456074.2415,11.69,4.37,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456077.44690278,0.003006944,15,2456077.4690,-31.82,4.33,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456080.69968056,0.003020833,16,2456080.6965,4.58,4.35,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456083.91968472,0.003041667,17,2456083.9239,-6.07,4.38,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456087.14996944,0.003020833,18,2456087.1514,-2.06,4.35,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456090.39837222,0.003062500,19,2456090.3789,28.04,4.41,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456093.59995556,0.002965278,20,2456093.6064,-9.28,4.27,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456096.82746250,0.003055556,21,2456096.8339,-9.27,4.40,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456100.04948056,0.003076389,22,2456100.0613,-17.02,4.43,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456103.30086944,0.003076389,23,2456103.2888,17.38,4.43,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456106.49961944,0.003048611,24,2456106.5163,-24.02,4.39,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456109.74977222,0.003041667,25,2456109.7438,8.60,4.38,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131
+2456112.94958472,0.003013889,26,2456112.9713,-31.27,4.34,CoRoT,BJD_TDB,Sebastian et al. (2022) Table D1,https://doi.org/10.1093/mnras/stac2131

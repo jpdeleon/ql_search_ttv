@@ -1,0 +1,6 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,time_standard,reference,source_url,published_epoch
+2458059.60965,0.00210,0.00210,0.00198,NGTS,BJD_TDB,Gill et al. 2024 Table 5,https://doi.org/10.1093/mnras/stae1256,0
+2459168.98798,0.00063,0.00061,0.00063,TESS s31,BJD_TDB,Gill et al. 2024 Table 5,https://doi.org/10.1093/mnras/stae1256,16
+2459307.67868,0.00278,0.00271,0.00278,NGTS,BJD_TDB,Gill et al. 2024 Table 5,https://doi.org/10.1093/mnras/stae1256,18
+2459515.68780,0.00184,0.00184,0.00182,NGTS,BJD_TDB,Gill et al. 2024 Table 5,https://doi.org/10.1093/mnras/stae1256,21
+2459931.70114,0.00221,0.00217,0.00221,NGTS,BJD_TDB,Gill et al. 2024 Table 5,https://doi.org/10.1093/mnras/stae1256,27

@@ -1,0 +1,8 @@
+tc_bjd,tc_err,err_minus,err_plus,published_epoch,shared_photometry,time_standard,reference,source_url
+2458648.7449,0.0034,0.0034,0.0034,0,TESS Sector 12,BJD_TDB,Almenara et al. (2026) Table A.3,https://arxiv.org/abs/2607.09656
+2459364.4154,0.0028,0.0028,0.0028,17,TESS Sector 39,BJD_TDB,Almenara et al. (2026) Table A.3,https://arxiv.org/abs/2607.09656
+2460122.2028,0.0024,0.0024,0.0024,35,TESS Sector 66,BJD_TDB,Almenara et al. (2026) Table A.3,https://arxiv.org/abs/2607.09656
+2460837.8563,0.0023,0.0023,0.0023,52,TESS Sector 93,BJD_TDB,Almenara et al. (2026) Table A.3,https://arxiv.org/abs/2607.09656
+2461132.5664,0.0024,0.0024,0.0024,59,TESS Sector 102,BJD_TDB,Almenara et al. (2026) Table A.3,https://arxiv.org/abs/2607.09656
+2461174.6535,0.0032,0.0032,0.0032,60,TESS Sector 103,BJD_TDB,Almenara et al. (2026) Table A.3,https://arxiv.org/abs/2607.09656
+2461216.7349,0.0017,0.0017,0.0015,61,"CHEOPS, ASTEP+ Blue & Red",BJD_TDB,Almenara et al. (2026) Table A.3,https://arxiv.org/abs/2607.09656

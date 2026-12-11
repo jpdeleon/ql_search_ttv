@@ -1,0 +1,51 @@
+published_epoch,tc_bjd,tc_err,shared_photometry,time_standard,reference,source_url
+-226,2458956.03370946,0.00311000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-225,2458959.37366368,0.00517000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-224,2458962.72816271,0.00549000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-223,2458966.07238390,0.00337000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-222,2458969.41420846,0.00285000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-221,2458972.76329561,0.00335000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-220,2458976.11441643,0.00640000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-219,2458979.45588928,0.00344000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-202,2459036.39117005,0.00071500,LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-100,2459377.94893691,0.00860149,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-86,2459424.78535186,0.00373972,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-84,2459431.48034340,0.00059700,LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-14,2459666.06899834,0.00014800,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-11,2459676.12237684,0.00370000,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-4,2459699.53654669,0.00463000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+-2,2459706.23337622,0.00048800,TESS + MuSCAT,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+0,2459712.92259750,0.00251000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+1,2459716.27075880,0.00178000,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+2,2459719.61366655,0.00036900,SPECULOOS-North + MuSCAT2,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+3,2459722.95871120,0.00014900,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+5,2459729.64513527,0.00039600,SPECULOOS-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+8,2459739.67809341,0.00063500,TRAPPIST-South,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+11,2459749.70844875,0.00039500,SPECULOOS-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+13,2459756.38869089,0.00426315,SPECULOOS-North + OSN-1.5m,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+16,2459766.42456143,0.00031500,SAINT-EX,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+19,2459776.45123640,0.00039400,SPECULOOS-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+22,2459786.48088223,0.00039300,SPECULOOS-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+25,2459796.51408078,0.00298935,SPECULOOS-North + LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+97,2460037.68757200,0.00031000,SPECULOOS-North + TRAPPIST-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+100,2460047.74237832,0.00023400,SPECULOOS-North + LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+101,2460051.09383990,0.00019800,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+103,2460057.79748197,0.00040000,LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+104,2460061.14790259,0.00153000,LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+105,2460064.51864170,0.02000000,TRAPPIST-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+108,2460074.55214637,0.00031000,SPECULOOS-North + LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+109,2460077.89791170,0.00330000,LCOGT-0.35m,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+111,2460084.60438173,0.00303000,SPECULOOS-North + LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+114,2460094.65119102,0.00024000,SPECULOOS-North + LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+117,2460104.69785000,0.00040000,LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+119,2460111.39533000,0.00020000,SPECULOOS-North + CAHA-1.23m,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+122,2460121.43747558,0.0002400,SPECULOOS-North + LCOGT-1m0 + TUBITAK-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+125,2460131.47835115,0.00051600,SPECULOOS-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+202,2460389.14534935,0.00034517,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+204,2460395.84795994,0.00095855,LCOGT-1m0,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+206,2460402.55465865,0.00039847,SPECULOOS-North,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+207,2460405.90637088,0.00024873,MuSCAT3,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+216,2460436.083329,0.002400,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+217,2460439.440196,0.002300,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+218,2460442.784055,0.002300,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074
+220,2460449.479219,0.001500,TESS,BJD_TDB,Barkaoui et al. 2025 arXiv Table C.1,https://arxiv.org/abs/2502.07074

@@ -1,0 +1,26 @@
+tc_bjd,tc_err,published_epoch,shared_photometry,time_standard,reference,source_url
+2454965.7135,0.011,0,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455069.3174,0.0036,3,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455172.9482,0.0114,6,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455207.4916,0.0065,7,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455242.0273,0.0033,8,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455311.13,0.0099,10,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455345.6525,0.004,11,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455380.2047,0.0115,12,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455414.7413,0.0085,13,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455483.8431,0.0032,15,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455518.3919,0.0061,16,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455587.4808,0.0079,18,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455622.0154,0.0084,19,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455691.1267,0.0071,21,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455794.7404,0.0041,24,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455863.8461,0.0082,26,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455932.9209,0.0059,28,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2455967.4557,0.0073,29,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456002.0152,0.0045,30,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456071.074,0.0056,32,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456140.1719,0.0058,34,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456174.7327,0.009,35,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456243.8126,0.0053,37,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456278.3415,0.0056,38,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553
+2456381.9937,0.0209,41,Kepler,BJD (time scale unspecified in source table),Greklek-McKeon et al. (2023) Table 1,https://doi.org/10.3847/1538-3881/ac8553

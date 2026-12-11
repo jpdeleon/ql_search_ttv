@@ -1,0 +1,15 @@
+tc_bjd,tc_err,reference,shared_photometry,published_epoch,time_standard,source_url
+2457662.554360,0.002000,Agol et al. 2021 Table 14 (observed),Spitzer,0,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2457756.387400,0.001300,Agol et al. 2021 Table 14 (observed),K2,5,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2457775.153900,0.001600,Agol et al. 2021 Table 14 (observed),K2,6,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2457793.923000,0.002500,Agol et al. 2021 Table 14 (observed),K2,7,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2457812.698700,0.004500,Agol et al. 2021 Table 14 (observed),K2,8,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2457831.466140,0.000580,Agol et al. 2021 Table 14 (observed),Spitzer,9,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2457962.862710,0.000830,Agol et al. 2021 Table 14 (observed),SSO,16,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2457981.631470,0.001200,Agol et al. 2021 Table 14 (observed),LT + SSO,17,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2458019.168490,0.000860,Agol et al. 2021 Table 14 (observed),Spitzer,19,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2458037.932840,0.000850,Agol et al. 2021 Table 14 (observed),Spitzer,20,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2458188.050690,0.000530,Agol et al. 2021 Table 14 (observed),Spitzer,28,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2458206.819150,0.000670,Agol et al. 2021 Table 14 (observed),Spitzer,29,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2458394.513659,0.001400,Agol et al. 2021 Table 14 (observed),LT + SSO,39,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
+2458769.838090,0.000560,Agol et al. 2021 Table 14 (observed),Spitzer,59,BJD_TDB,https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/timings_table_with_sources.tex
