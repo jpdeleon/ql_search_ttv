@@ -134,6 +134,10 @@ def write_report(out, table):
                   'The remaining discrepant sector 95 timing falls 1.41 days from the nearest tabulated event of any '
                   'of the four planets. The [per-epoch differences](local_published_agol_comparison.csv) retain the '
                   'survey labels so these discrepancies remain visible.', "",
+                  'The five WASP-148 b gallery midtimes in May and June 2024 fell 3.51–8.63 minutes later than '
+                  'the [Almenara et al. photodynamical forecasts](https://wrap.warwick.ac.uk/id/eprint/168457/1/WRAP-Photodynamical-analysis-resonant-planetary-system-WASP-148-22.pdf#page=21). '
+                  'The [forecast comparison](wasp148_gallery_forecast.csv) preserves the asymmetric 68.3% prediction intervals. '
+                  'Independent ground observations cover only the last two cycles, June 5 and June 13.', "",
                   'For TOI-1749 c, the sector 23 survey midpoint at BJD 2458932.98649 is 227.2 minutes '
                   'later than the published c transit at epoch 55. It falls only 1.1 minutes after the '
                   'published d transit, well within the 55.5-minute catalog half-duration for d. '

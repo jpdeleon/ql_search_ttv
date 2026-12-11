@@ -1,6 +1,6 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `c9a2459-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `e49b7ec-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
@@ -36,6 +36,8 @@ The [planet table](planets.csv) lists timing counts by source and paths to the [
 The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list published and survey times, their differences, and the observing instruments. The within_half_duration flag compares the absolute timing difference with half the catalog transit duration. A blank flag means the comparison could not be evaluated. The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) reports detection rates and links to the fits and figures.
 
 For TOI-125 b and c, the quarter-period matching window pairs 13 and 8 survey timings with the same orbital cycle in [Naponiello et al. Table A.1](https://arxiv.org/pdf/2612.02068#page=12). Only 11 and 6, respectively, fall within half the catalog transit duration of the designated planet. Two sector 68 survey times labeled b fall 5.2 and 7.6 minutes before published transits of c and d. The sector 69 survey time labeled c falls 1.0 minute after a published transit of d. The remaining discrepant sector 95 timing falls 1.41 days from the nearest tabulated event of any of the four planets. The [per-epoch differences](local_published_agol_comparison.csv) retain the survey labels so these discrepancies remain visible.
+
+The five WASP-148 b gallery midtimes in May and June 2024 fell 3.51–8.63 minutes later than the [Almenara et al. photodynamical forecasts](https://wrap.warwick.ac.uk/id/eprint/168457/1/WRAP-Photodynamical-analysis-resonant-planetary-system-WASP-148-22.pdf#page=21). The [forecast comparison](wasp148_gallery_forecast.csv) preserves the asymmetric 68.3% prediction intervals. Independent ground observations cover only the last two cycles, June 5 and June 13.
 
 For TOI-1749 c, the sector 23 survey midpoint at BJD 2458932.98649 is 227.2 minutes later than the published c transit at epoch 55. It falls only 1.1 minutes after the published d transit, well within the 55.5-minute catalog half-duration for d. Both fits use TESS photometry. [Fukui et al. Table 5](https://doi.org/10.3847/1538-3881/ac13a5) · [Planet c timings](../../data/published/TOI-1749_c.csv) · [Planet d timings](../../data/published/TOI-1749_d.csv)
 
