@@ -93,6 +93,16 @@ def write_report(folder, changes, table, nulls=None):
              "under `runs/post112/quicklook/`, then run "
              "`PYTHONPATH=runs/post112/quicklook MPLBACKEND=Agg MEMORY_PER_CPU_GB=6 scripts/limits.sh 1 "
              ".venv-null/bin/python -m ttvsurvey.agol_rebenchmark --post112 --figures --workers 1`.", "",
+             "The Wōtan GP fits used `--flatten-method gp --gp-kernel squared_exp --gp-kernel-size 1`. "
+             "Quicklook passed that squared-exponential kernel to Wōtan with no transit-training mask. "
+             "The `gp-joint` fits used a separate rotation GP. All methods retained the target transits "
+             "and used `--custom-ephem --ttv-search` with the catalog ephemeris. "
+             "Enabling `--mask-ephem` in this revision removes masked cadences from the raw light curve "
+             "before timing. A transit-masked, simple exponential-kernel GP therefore has no measured "
+             "recovery rate in this comparison. "
+             "[Supported kernels](https://github.com/jpdeleon/quicklook/blob/64fbc0814b4335a11a664748659a52cfcad32a9c/quicklook/cli/app.py#L39) · "
+             "[Ephemeris masking](https://github.com/jpdeleon/quicklook/blob/64fbc0814b4335a11a664748659a52cfcad32a9c/quicklook/tql.py#L592) · "
+             "[Wōtan arguments](https://github.com/jpdeleon/quicklook/blob/64fbc0814b4335a11a664748659a52cfcad32a9c/quicklook/tql.py#L2190)", "",
              "The table covers all 94 archive-flagged planets. Survey recovery uses the "
              "planet or visit route. Native vetting uses Quicklook’s final detection flag.", "",
              "| Method | Decision | Before | After | Change (percentage points) | Gained | Lost |",
