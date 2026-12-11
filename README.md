@@ -129,11 +129,19 @@ on six hosts. GP-joint vetted TOI-1130 c and TOI-2202 b in addition to three
 also vetted by biweight. Only biweight vetted TOI-2525 c. These unions describe
 overlap across the three searches. [Paired planet and host outcomes](benchmarks/agol_quicklook_post112/paired_methods.csv)
 
-All three runs used the same cached sectors, catalog ephemerides and 30-minute binned
-fluxes. Binning made the dense Wōtan GP fit feasible. The historical 23/94
-(24.5%) used the original cadence and a different reduction. The matched
-biweight run provides a control at the same cadence.
-The recovery counts exclude the separate cross-sector screen from issue #15.
+The historical search recovered **23/94 (24.5%)** at native cadence. Issue #15
+evaluated cross-sector vetting and retained that archived Agol measurement.
+The three Quicklook methods together recovered **12/94 (12.8%)** on the same
+30-minute bins, which made the dense Wōtan GP fit feasible. Both the cadence
+and the reduction changed between the historical and Quicklook searches.
+[Issue #15 and per-method comparison](benchmarks/agol_quicklook_post112/rerun_comparison.md)
+
+A paired replay isolated the effect of binning on the historical visit test.
+Using identical photometry, sectors, ephemerides and injection draws, **22/94**
+passed at native cadence and **0/94** passed at 30-minute cadence. The most
+densely sampled binned transit window had five measurements, below the ten
+required. Fifteen of the 23 historical recoveries depended on the visit test
+alone. [Paired fits](benchmarks/agol_visit_cadence/README.md) · [Window counts](benchmarks/agol_visit_cadence/window_coverage.md)
 
 Repeating the 30-minute benchmark after Quicklook #112 changed zero of the
 94 archive-flagged planets' recovery or final vetting decisions in any method.
