@@ -27,7 +27,7 @@ HIP 41378 e,False,True,data/published/HIP_41378_e.csv,,0,,,0,,0,0,0,0,1,0,True
 HIP 41378 f,False,True,data/published/HIP_41378_f.csv,,0,,,0,,0,0,0,0,7,0,True
 HIP 67522 b,True,False,data/published/HIP_67522_b.csv,,0,,,0,,0,0,0,0,24,0,True
 HR 858 b,True,False,,,0,,,0,,0,0,0,16,0,0,True
-HR 858 c,True,False,,,0,,,0,,0,0,0,0,0,0,False
+HR 858 c,True,False,data/published/HR_858_c.csv,,0,,,0,,0,0,0,0,16,0,True
 K2-138 b,False,True,,,0,,,0,,0,0,0,0,0,0,False
 K2-138 c,False,True,data/published/K2-138_c.csv,,0,,,0,,0,0,0,0,18,0,True
 K2-138 d,False,True,data/published/K2-138_d.csv,,0,,,0,,0,0,0,0,20,0,True
