@@ -1,19 +1,19 @@
 {
   "planned_hosts": 407,
   "planned_planets": 474,
-  "completed_hosts": 8,
+  "completed_hosts": 12,
   "failed_hosts": 0,
-  "pending_hosts": 399,
-  "timed_hosts": 4,
+  "pending_hosts": 395,
+  "timed_hosts": 8,
   "raw_ttv_hosts": 0,
   "vetted_ttv_hosts": 0,
-  "planets_at_catalog_period": 6,
+  "planets_at_catalog_period": 8,
   "planets_at_period_alias": 0,
   "planned_trials": 407,
-  "results_available": 8,
-  "successful": 8,
+  "results_available": 12,
+  "successful": 12,
   "failed": 0,
   "vetted": 0,
   "hosts_with_all_products": 407,
-  "processed_planets": 8
+  "processed_planets": 14
 }

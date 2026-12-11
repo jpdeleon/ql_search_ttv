@@ -1,0 +1,93 @@
+{
+  "tic_id": "97714451",
+  "sectors": [
+    72,
+    87
+  ],
+  "products": [
+    "tess2023315124025-s0072-0000000097714451-0267-s_lc.fits",
+    "tess2024353092137-s0087-0000000097714451-0284-s_lc.fits"
+  ],
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC97714451",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png",
+    "blind_ttv.png",
+    "blind_ttv_transits.png"
+  ],
+  "grid_period_min": 0.6016091336896827,
+  "grid_period_max": 418.1965223525415,
+  "grid_period_count": 53361,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 5.395287011938402,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": false,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 3265.205084888817,
+      "tc_err_days": 0.006635093857617295,
+      "snr": 10.261655369498442
+    },
+    {
+      "epoch": 1,
+      "tc_btjd": 3271.4506609044506,
+      "tc_err_days": 0.008233231208555632,
+      "snr": 8.219320026759208
+    },
+    {
+      "epoch": 2,
+      "tc_btjd": 3277.676038923688,
+      "tc_err_days": 0.006454479104305814,
+      "snr": 10.317006945919756
+    },
+    {
+      "epoch": 3,
+      "tc_btjd": 3283.8328810732028,
+      "tc_err_days": 0.01241378689138102,
+      "snr": 8.966449612387112
+    },
+    {
+      "epoch": 65,
+      "tc_btjd": 3670.5244745692025,
+      "tc_err_days": 0.006476935425524913,
+      "snr": 10.514959303676306
+    },
+    {
+      "epoch": 67,
+      "tc_btjd": 3682.99528747306,
+      "tc_err_days": 0.007059953454338764,
+      "snr": 9.987979300080797
+    }
+  ],
+  "found_period": 6.235279441425284,
+  "sde": 28.130055129321725,
+  "tls_t0": 3265.215019271027,
+  "tls_duration_days": 0.25355786116181084,
+  "timing_source": "tls",
+  "timing_period": 6.235279441425284,
+  "timing_t0": 3265.215019271027,
+  "n_timed": 6,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": 0.7654198313808767,
+  "status": "ok"
+}
