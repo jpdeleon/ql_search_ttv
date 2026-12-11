@@ -1,0 +1,87 @@
+{
+  "tic_id": "419091401",
+  "sectors": [
+    61
+  ],
+  "products": [
+    "tess2023018032328-s0061-0000000419091401-0250-s_lc.fits"
+  ],
+  "masked_cadences": 2008,
+  "baseline_days": 23.954224532273656,
+  "period": 3.0,
+  "depth": 0.003,
+  "amplitude_min": 0.0,
+  "draw": 1,
+  "super_period": 111.86810159030242,
+  "injected_t0": 2966.809075002528,
+  "injected_duration_days": 0.09524406311809197,
+  "modulation_phase_rad": 2.94527002429032,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC419091401",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "61",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "grid_period_min": 0.6013124268278937,
+  "grid_period_max": 23.46536126293698,
+  "grid_period_count": 2363,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "injected_period_power": {
+    "injected_period_days": 3.0,
+    "relative_tolerance": 0.01,
+    "grid_points_in_window": 13,
+    "finite_grid_points": 2363,
+    "best_period_days": 3.021803343580757,
+    "best_power": -0.8888254982280517,
+    "grid_points_with_higher_power": 2132
+  },
+  "vetting_rotation_period_days": 0.5504136000381752,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": true,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 2966.3508569393507,
+      "tc_err_days": 0.01290384863305941,
+      "snr": 8.337003264221607
+    },
+    {
+      "epoch": 2,
+      "tc_btjd": 2979.103463248562,
+      "tc_err_days": 0.022108615287629668,
+      "snr": 4.79307029572684
+    }
+  ],
+  "found_period": 6.365062989764579,
+  "sde": 8.65742134440095,
+  "tls_t0": 2966.365148826949,
+  "tls_duration_days": 0.20115346807753506,
+  "timing_source": "tls",
+  "timing_period": 6.365062989764579,
+  "timing_t0": 2966.365148826949,
+  "n_timed": 2,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok",
+  "period_class": "mismatch",
+  "timing_period_class": "mismatch",
+  "injection_timing": {
+    "sampled_injected_epochs": 7,
+    "matched_epochs": 0,
+    "pairs": []
+  }
+}

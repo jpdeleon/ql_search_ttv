@@ -1,12 +1,12 @@
 # Stitched injection calibration
 
-Partial as of 2026-12-11 09:29 UTC. Of 1,440 planned trials on 40 hosts, 210 succeeded, 0 failed and 1,230 are pending.
+Partial as of 2026-12-11 10:00 UTC. Of 1,440 planned trials on 40 hosts, 232 succeeded, 0 failed and 1,208 are pending.
 
 Each trial injects a transit train into the masked, cached two-minute SPOC flux before the blind Quicklook search. A recovery requires a blind peak at the injected orbital period with SDE ≥ 7 and a vetted timing signal at that period.
 
 | Injected TTV semi-amplitude | Planned | Successful | Failed | Pending | Any vetted flag / successful | Recovered at injected period / successful |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0 min | 720 | 127 | 0 | 593 | 7/127 | 0/127 |
+| 0 min | 720 | 149 | 0 | 571 | 9/149 | 1/149 |
 | 10 min | 360 | 41 | 0 | 319 | 2/41 | 0/41 |
 | 30 min | 360 | 42 | 0 | 318 | 4/42 | 2/42 |
 
@@ -17,6 +17,8 @@ The 0-minute trials are constant-period controls. A timing detection in that gro
 Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. Per-host directories hold the trial JSON and logs. A completed matched control also has figures under `no_injection/`.
 
 For TIC 151284882 the strongest TLS peak was at 20.727 days before injection and 20.730 days after injection. The maximum power within 1% of three days rose from 1.28 to 7.10. Within the historical 1–20 day search range, the strongest point in the injected native spectrum was at 19.74257 days (power 7.54, using the full-grid normalization). [Period range comparison](TIC151284882/historical_period_range_trial_03.json) · [Uninjected periodogram](TIC151284882/no_injection/blind_tls.png)
+
+For TIC 259230140 the second 3-day, 3,000 ppm constant-period draw passed final TTV vetting at the injected orbit. [Both draws and sector omission tests](TIC259230140/constant_3000ppm.md)
 
 [Paired historical and native Quicklook outcomes](constant_3d_1000ppm_historical_comparison.csv) cover the completed 3-day, 1,000 ppm constant-period injections.
 

@@ -391,6 +391,11 @@ def write_calibration_summary(folder, plan, sde_min):
                       "using the full-grid normalization). [Period range comparison]"
                       "(TIC151284882/historical_period_range_trial_03.json) · [Uninjected periodogram]"
                       "(TIC151284882/no_injection/blind_tls.png)"])
+    control_case = "TIC259230140/constant_3000ppm.md"
+    if (folder / control_case).is_file():
+        lines.extend(["", "For TIC 259230140 the second 3-day, 3,000 ppm constant-period draw "
+                      "passed final TTV vetting at the injected orbit. "
+                      f"[Both draws and sector omission tests]({control_case})"])
     historical_pairs = "constant_3d_1000ppm_historical_comparison.csv"
     if (folder / historical_pairs).exists():
         lines.extend(["", f"[Paired historical and native Quicklook outcomes]({historical_pairs}) "
