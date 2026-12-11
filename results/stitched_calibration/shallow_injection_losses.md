@@ -22,3 +22,11 @@ On 29/31 hosts the four blind peak periods agreed to within 1% across the two co
 The pre-injection comparison is complete for all 31 hosts. On 29/31, the peak selected before injection and the four peaks selected after injection differed by at most 1% in period. The pre-injection peak on TIC 150424946 was 2.589 days, matching two of its four injected runs. On TIC 77951245 it was 39.36 days, matching the 30-minute draw. All 31 hosts therefore selected a peak already present before injection in at least one draw.
 
 Of the 29 hosts with a rotation estimate, seven had a pre-injection peak within 1% of half, once or twice that estimate. These period matches alone do not establish a physical origin. The denominator is the 31 hosts that missed both shallow variable-timing injections. [Per-host blind periods](shallow_competing_periods.csv) · [Calibration summary](README.md)
+
+### Depth comparison across the same 40 hosts
+
+All 40 hosts completed the first constant-period draw at both 1,000 and 3,000 ppm. The blind search recovered the injected 3-day orbit with SDE ≥ 7 on 8/40 hosts at 1,000 ppm and 13/40 at 3,000 ppm. Eight hosts recovered it at both depths, five only at 3,000 ppm, and 27 at neither. At both depths the same two hosts had vetted timing signals at other periods. Neither depth produced a vetted timing signal at the injected orbit.
+
+Each pair uses identical cached products, sectors, transit masks and Quicklook settings. The seeded injection epoch differs between depths for every host, so the five additional recoveries measure the difference between these two sets of draws. They cannot be attributed to depth alone. The second draw is outside this comparison.
+
+[Paired measurements for all 40 hosts](constant_3d_depth_comparison_draw0.csv) · [Seeded injection plan](injection_plan.csv). To reproduce, pair trial 00 and trial 04 by TIC, classify orbital recovery with `period_class == "P"` and `sde >= 7`, and compare timing decisions using `vetted` and `timing_period_class`.
