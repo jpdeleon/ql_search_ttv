@@ -1,0 +1,90 @@
+{
+  "tic_id": "83377800",
+  "sectors": [
+    43,
+    45,
+    71,
+    72
+  ],
+  "products": [
+    "tess2021258175143-s0043-0000000083377800-0214-s_lc.fits",
+    "tess2021310001228-s0045-0000000083377800-0216-s_lc.fits",
+    "tess2023289093419-s0071-0000000083377800-0266-s_lc.fits",
+    "tess2023315124025-s0072-0000000083377800-0267-s_lc.fits"
+  ],
+  "masked_cadences": 3641,
+  "baseline_days": 811.4157062394506,
+  "injection": null,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC83377800",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png"
+  ],
+  "grid_period_min": 0.6016071355132289,
+  "grid_period_max": 794.9806551495897,
+  "grid_period_count": 103953,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "control_period_windows": [
+    {
+      "reference_period_days": 3.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 447,
+      "finite_grid_points": 103953,
+      "best_period_days": 3.0238775919306797,
+      "best_power": 2.453082763791265,
+      "grid_points_with_higher_power": 2329
+    },
+    {
+      "reference_period_days": 6.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 354,
+      "finite_grid_points": 103953,
+      "best_period_days": 6.0475620386328,
+      "best_power": 3.2772952263367845,
+      "grid_points_with_higher_power": 1357
+    },
+    {
+      "reference_period_days": 12.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 281,
+      "finite_grid_points": 103953,
+      "best_period_days": 11.964097301463804,
+      "best_power": 2.252410172136959,
+      "grid_points_with_higher_power": 2645
+    }
+  ],
+  "vetting_rotation_period_days": 5.789141828149649,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 5.746111013028212,
+  "sde": 31.088925706252812,
+  "tls_t0": 2476.016667362957,
+  "tls_duration_days": 0.22184325462135318,
+  "timing_source": "tls",
+  "timing_period": 5.746111013028212,
+  "timing_t0": 2476.016667362957,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok"
+}
