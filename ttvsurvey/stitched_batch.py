@@ -491,6 +491,17 @@ def control_report():
         hosts,on="control_tic_id",validate="many_to_one")
     planets["period_class"] = [classify_period(r.found_period,r.control_pl_orbper) if r.status=="ok"
                                else "" for r in planets.itertuples()]
+    orbit_path = CONTROL_OUTPUT / "catalog_orbits.csv"
+    if orbit_path.is_file():
+        orbits = pd.read_csv(orbit_path, dtype={"tic_id": str})
+        observed = hosts.loc[hosts.status.eq("ok"), ["control_tic_id", "found_period"]]
+        same_host = orbits.merge(observed, left_on="tic_id", right_on="control_tic_id", validate="many_to_one")
+        matches = same_host.loc[[classify_period(r.found_period, r.period_days) == "P"
+                                 for r in same_host.itertuples()]]
+        companions = matches.groupby("tic_id").planet.agg(list).to_dict()
+        planets["other_catalog_period_matches"] = [
+            " | ".join(name for name in companions.get(r.control_tic_id, []) if name != r.control)
+            for r in planets.itertuples()]
     planets.to_csv(CONTROL_OUTPUT/"per_planet.csv",index=False)
     counts = dict(planned_hosts=len(hosts), planned_planets=len(planets), completed_hosts=int(hosts.status.eq("ok").sum()),
                   failed_hosts=int(hosts.status.eq("failed").sum()), pending_hosts=int(hosts.status.eq("pending").sum()),
@@ -525,6 +536,13 @@ def control_report():
              "[Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) "
              "· [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)", "",
              "Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch controls-report`.", ""]
+    if orbit_path.is_file() and processed_planets:
+        other_only = planets.period_class.ne("P") & planets.other_catalog_period_matches.ne("")
+        lines.extend([f"On {int(other_only.sum())}/{processed_planets} completed planet rows, the blind peak "
+                      "missed the designated orbit and matched a different cataloged planet on the same TIC "
+                      "within 1%. A companion match is recorded separately in the planet outcomes. "
+                      "[Orbits on all control hosts](catalog_orbits.csv) come from the 2026-12-03 "
+                      "NExScI transiting-planet snapshot.", ""])
     sectors = hosts.control_tic_id.map(manifest.groupby("tic_id").sector.nunique()).fillna(0)
     lines.extend(["| Sectors per host | Planned hosts | Completed hosts | Vetted flags on completed hosts |",
                   "| --- | ---: | ---: | ---: |"])

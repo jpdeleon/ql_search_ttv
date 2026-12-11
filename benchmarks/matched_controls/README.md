@@ -1,6 +1,6 @@
 # Matched two-minute SPOC controls
 
-Partial as of 2026-12-11 11:16 UTC. Native Quicklook completed 24/407 control hosts. 0 failed and 383 are pending. The input manifest lists 2,880/2,880 sector products.
+Partial as of 2026-12-11 11:17 UTC. Native Quicklook completed 24/407 control hosts. 0 failed and 383 are pending. The input manifest lists 2,880/2,880 sector products.
 
 Quicklook timed transits on 16/24 completed hosts. Raw TTV flags occurred on 1/24 and vetted flags on 1/24.
 
@@ -9,6 +9,8 @@ Completed hosts cover 28/474 matched planet rows. 9 match the catalog orbit with
 Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. Each blind search uses `ql run --ttv-search` on all available two-minute SPOC sectors for the control host. [Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) · [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)
 
 Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch controls-report`.
+
+On 4/28 completed planet rows, the blind peak missed the designated orbit and matched a different cataloged planet on the same TIC within 1%. A companion match is recorded separately in the planet outcomes. [Orbits on all control hosts](catalog_orbits.csv) come from the 2026-12-03 NExScI transiting-planet snapshot.
 
 | Sectors per host | Planned hosts | Completed hosts | Vetted flags on completed hosts |
 | --- | ---: | ---: | ---: |

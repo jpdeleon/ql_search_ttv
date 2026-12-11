@@ -125,6 +125,11 @@ def test_control_summary_uses_current_catalog_and_available_figures(tmp_path, mo
     (output / "TIC10" / "blind_ttv.png").touch()
     pd.DataFrame(records).to_csv(catalog / "controls.csv", index=False)
     pd.DataFrame(products).to_csv(output / "spoc_products.csv", index=False)
+    pd.DataFrame([
+        dict(tic_id="10", planet="control 10", period_days=3.0),
+        dict(tic_id="10", planet="companion 10", period_days=3.01),
+        dict(tic_id="20", planet="companion 20", period_days=3.0),
+    ]).to_csv(output / "catalog_orbits.csv", index=False)
     counts = stitched_batch.control_report()
     assert counts["planned_hosts"] == counts["hosts_with_all_products"] == 2
     assert counts["completed_hosts"] == counts["planets_at_catalog_period"] == 1
@@ -132,5 +137,7 @@ def test_control_summary_uses_current_catalog_and_available_figures(tmp_path, mo
     assert json.loads((output / "summary.json").read_text()) == counts
     assert json.loads((output / "control_summary.json").read_text()) == counts
     table = pd.read_csv(output / "per_planet.csv").set_index("control_tic_id")
+    assert table.loc[10, "other_catalog_period_matches"] == "companion 10"
+    assert pd.isna(table.loc[20, "other_catalog_period_matches"])
     assert table.loc[20, "status"] == "pending"
     assert "figures" in table.loc[20, "reason"]
