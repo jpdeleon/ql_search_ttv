@@ -174,6 +174,7 @@ tic_id,trial_index,period,depth,amplitude_min,recovery_stage,low_snr,blind_sde,i
 422923265,2,3.0,0.001,10.0,different orbital period,,15.160032760077334,,,,False,mismatch,0,0.0,,,,,False,,4.414222637552268,False
 422923265,3,3.0,0.001,30.0,raw timing test failed,True,17.351212944337316,,,,True,P,17,17.0,1.8916131791775115,12.404137439509359,18.390244500656287,14.649888946585163,False,False,4.414222637552268,False
 422923265,4,3.0,0.003,0.0,raw timing test failed,False,72.52339269317251,72.52339269317251,3.0000271397797595,1015.0,True,P,16,16.0,0.9233827616844792,0.0,,,False,False,4.414222637552268,False
+422923265,5,3.0,0.003,0.0,raw timing test failed,False,64.40292460735733,64.40292460735733,3.0000271397797595,1015.0,True,P,17,17.0,0.9016629913821816,0.0,,,False,False,4.414222637552268,False
 42524156,0,3.0,0.001,0.0,orbital alias,,5.629379989776468,,,,False,mismatch,0,0.0,,,,,False,,,False
 42524156,1,3.0,0.001,0.0,orbital alias,,5.912009033587562,,,,False,mismatch,0,0.0,,,,,False,,,False
 42524156,2,3.0,0.001,10.0,orbital alias,,5.746597175450285,,,,False,mismatch,0,0.0,,,,,False,,1.0053477754862936,False
@@ -185,11 +186,13 @@ tic_id,trial_index,period,depth,amplitude_min,recovery_stage,low_snr,blind_sde,i
 427943483,2,3.0,0.001,10.0,different orbital period,True,10.648021639811988,,,,False,mismatch,5,0.0,,,,,True,False,6.23738062182525,False
 427943483,3,3.0,0.001,30.0,different orbital period,True,10.860288616455623,,,,False,mismatch,5,0.0,,,,,True,False,6.23738062182525,False
 427943483,4,3.0,0.003,0.0,different orbital period,True,10.769563537540257,3.4490571994766035,2.9947230240301774,417.0,False,mismatch,5,0.0,,,,,True,False,6.23738062182525,False
+427943483,5,3.0,0.003,0.0,different orbital period,True,10.661119925090542,2.848368623001073,3.027671224826237,417.0,False,mismatch,6,1.0,19.969005702005234,,,,True,False,6.23738062182525,False
 434226736,0,3.0,0.001,0.0,different orbital period,,14.344230623031187,,,,False,mismatch,0,0.0,,,,,False,,,False
 434226736,1,3.0,0.001,0.0,different orbital period,,14.392040005002498,,,,False,mismatch,0,0.0,,,,,False,,,False
 434226736,2,3.0,0.001,10.0,different orbital period,,14.366236265067707,,,,False,mismatch,0,0.0,,,,,False,,1.885821353909179,False
 434226736,3,3.0,0.001,30.0,different orbital period,,14.364470444310156,,,,False,mismatch,0,0.0,,,,,False,,1.885821353909179,False
 434226736,4,3.0,0.003,0.0,different orbital period,,14.413008058130362,1.5646518986694702,2.999999228564385,418.0,False,mismatch,0,0.0,,,,,False,,1.885821353909179,False
+434226736,5,3.0,0.003,0.0,different orbital period,,14.078353055813992,1.4065427676882165,2.9987064756065434,418.0,False,mismatch,0,0.0,,,,,False,,1.885821353909179,False
 460205581,0,3.0,0.001,0.0,rejected by vetting,,23.707855198767625,,,,True,P,45,,,,,,True,,,False
 460205581,1,3.0,0.001,0.0,rejected by vetting,,23.17230531024607,,,,True,P,45,5.0,45.34996587775822,0.0,,,True,,,False
 460205581,2,3.0,0.001,10.0,rejected by vetting,False,23.45709942866335,,,,True,P,45,5.0,38.965639028465375,0.9638776905687418,-584.3717731396933,873.8507178272778,True,True,2.9787449517704783,False
@@ -200,11 +203,13 @@ tic_id,trial_index,period,depth,amplitude_min,recovery_stage,low_snr,blind_sde,i
 49040478,2,3.0,0.001,10.0,different orbital period,,6.992866186470142,,,,False,mismatch,0,0.0,,,,,False,,6.208584706958621,False
 49040478,3,3.0,0.001,30.0,different orbital period,,6.136821946935311,,,,False,mismatch,0,0.0,,,,,False,,6.208584706958621,False
 49040478,4,3.0,0.003,0.0,orbital peak below SDE threshold,,6.885099564306233,6.885099564306233,3.0001282991954006,13.0,False,mismatch,0,0.0,,,,,False,,6.208584706958621,False
+49040478,5,3.0,0.003,0.0,raw timing test failed,True,9.194812889071432,9.194812889071432,3.0001282991954006,13.0,True,P,4,4.0,3.724787076571374,0.0,,,False,False,6.208584706958621,False
 645713782,0,3.0,0.001,0.0,different orbital period,,12.941820223020178,,,,False,mismatch,0,0.0,,,,,False,,,False
 645713782,1,3.0,0.001,0.0,different orbital period,,12.87416145205303,,,,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
 645713782,2,3.0,0.001,10.0,different orbital period,,12.924211113307814,,,,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
 645713782,3,3.0,0.001,30.0,different orbital period,,12.946634966153258,,,,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
 645713782,4,3.0,0.003,0.0,different orbital period,,12.909876887116985,5.289797744697846,3.0288402170921804,413.0,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
+645713782,5,3.0,0.003,0.0,different orbital period,,12.936867296282164,5.244143599005943,3.0288402170921804,413.0,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
 77951245,0,3.0,0.001,0.0,different orbital period,,16.971840143942188,,,,False,mismatch,2,,,,,,False,,,False
 77951245,1,3.0,0.001,0.0,different orbital period,True,16.86573932164178,,,,False,mismatch,2,0.0,,,,,False,,5.75108923149827,False
 77951245,2,3.0,0.001,10.0,different orbital period,True,17.490771146328917,,,,False,mismatch,2,0.0,,,,,False,,5.75108923149827,False
