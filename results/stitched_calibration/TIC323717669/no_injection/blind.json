@@ -1,0 +1,175 @@
+{
+  "tic_id": "323717669",
+  "sectors": [
+    57,
+    77,
+    78
+  ],
+  "products": [
+    "tess2022273165103-s0057-0000000323717669-0245-s_lc.fits",
+    "tess2024085201119-s0077-0000000323717669-0272-s_lc.fits",
+    "tess2024114025118-s0078-0000000323717669-0273-s_lc.fits"
+  ],
+  "masked_cadences": 3825,
+  "baseline_days": 598.9616286580758,
+  "injection": null,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC323717669",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png",
+    "blind_ttv.png",
+    "blind_ttv_transits.png"
+  ],
+  "grid_period_min": 0.6016086671474448,
+  "grid_period_max": 586.8138567657576,
+  "grid_period_count": 75909,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "control_period_windows": [
+    {
+      "reference_period_days": 3.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 329,
+      "finite_grid_points": 75909,
+      "best_period_days": 3.0262029279469784,
+      "best_power": 3.163476436932183,
+      "grid_points_with_higher_power": 1019
+    },
+    {
+      "reference_period_days": 6.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 261,
+      "finite_grid_points": 75909,
+      "best_period_days": 6.052193480689478,
+      "best_power": 2.668931215071885,
+      "grid_points_with_higher_power": 1488
+    },
+    {
+      "reference_period_days": 12.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 207,
+      "finite_grid_points": 75909,
+      "best_period_days": 12.001286017119083,
+      "best_power": 5.3992245425041565,
+      "grid_points_with_higher_power": 265
+    }
+  ],
+  "vetting_rotation_period_days": 4.344714880259749,
+  "ttv_rotation_alias": true,
+  "ttv_low_snr": true,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 2854.980619338486,
+      "tc_err_days": 0.00433833970238445,
+      "snr": 7.911217141947805
+    },
+    {
+      "epoch": 1,
+      "tc_btjd": 2859.260939366425,
+      "tc_err_days": 0.004793250356341492,
+      "snr": 7.960034110495546
+    },
+    {
+      "epoch": 3,
+      "tc_btjd": 2867.7155730112827,
+      "tc_err_days": 0.004226833175433172,
+      "snr": 6.966244966023761
+    },
+    {
+      "epoch": 4,
+      "tc_btjd": 2871.9714953808966,
+      "tc_err_days": 0.0030950399828106813,
+      "snr": 10.37294078637646
+    },
+    {
+      "epoch": 5,
+      "tc_btjd": 2876.217065773601,
+      "tc_err_days": 0.003367869736700753,
+      "snr": 8.38975859334855
+    },
+    {
+      "epoch": 6,
+      "tc_btjd": 2880.451605145708,
+      "tc_err_days": 0.0038493292638412543,
+      "snr": 9.123903261145536
+    },
+    {
+      "epoch": 128,
+      "tc_btjd": 3397.8845498985224,
+      "tc_err_days": 0.0038064983650354786,
+      "snr": 9.061227005871842
+    },
+    {
+      "epoch": 129,
+      "tc_btjd": 3402.121191387589,
+      "tc_err_days": 0.0035114669160022046,
+      "snr": 7.32180036661806
+    },
+    {
+      "epoch": 130,
+      "tc_btjd": 3406.3671643136367,
+      "tc_err_days": 0.00488433467995644,
+      "snr": 7.072199791161188
+    },
+    {
+      "epoch": 133,
+      "tc_btjd": 3419.0911141826177,
+      "tc_err_days": 0.0053232973540216924,
+      "snr": 6.331951324592165
+    },
+    {
+      "epoch": 137,
+      "tc_btjd": 3436.062924850008,
+      "tc_err_days": 0.003493239734904273,
+      "snr": 7.829886604670159
+    },
+    {
+      "epoch": 138,
+      "tc_btjd": 3440.295802470186,
+      "tc_err_days": 0.0045506586945080136,
+      "snr": 7.6368786999159655
+    },
+    {
+      "epoch": 139,
+      "tc_btjd": 3444.555215965876,
+      "tc_err_days": 0.0036822745033820363,
+      "snr": 7.421102463989008
+    },
+    {
+      "epoch": 140,
+      "tc_btjd": 3448.796968058407,
+      "tc_err_days": 0.005636607479535099,
+      "snr": 6.391946964359248
+    }
+  ],
+  "found_period": 4.241184800841076,
+  "sde": 45.76831320791049,
+  "tls_t0": 2855.0087374028813,
+  "tls_duration_days": 0.13692956701344522,
+  "timing_source": "tls",
+  "timing_period": 4.241184800841076,
+  "timing_t0": 2855.0087374028813,
+  "n_timed": 14,
+  "raw_detected": true,
+  "vetted": false,
+  "robust_p": 7.778343785457085e-07,
+  "status": "ok"
+}

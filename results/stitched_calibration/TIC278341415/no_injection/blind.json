@@ -1,0 +1,92 @@
+{
+  "tic_id": "278341415",
+  "sectors": [
+    56,
+    57,
+    76,
+    77,
+    83
+  ],
+  "products": [
+    "tess2022244194134-s0056-0000000278341415-0243-s_lc.fits",
+    "tess2022273165103-s0057-0000000278341415-0245-s_lc.fits",
+    "tess2024058030222-s0076-0000000278341415-0271-s_lc.fits",
+    "tess2024085201119-s0077-0000000278341415-0272-s_lc.fits",
+    "tess2024249191853-s0083-0000000278341415-0280-s_lc.fits"
+  ],
+  "masked_cadences": 33698,
+  "baseline_days": 759.0521290994989,
+  "injection": null,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC278341415",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png"
+  ],
+  "grid_period_min": 0.6016143777466904,
+  "grid_period_max": 743.6534506659763,
+  "grid_period_count": 97023,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "control_period_windows": [
+    {
+      "reference_period_days": 3.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 417,
+      "finite_grid_points": 97023,
+      "best_period_days": 3.02698635109747,
+      "best_power": 5.9737488696600085,
+      "grid_points_with_higher_power": 173
+    },
+    {
+      "reference_period_days": 6.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 331,
+      "finite_grid_points": 97023,
+      "best_period_days": 6.054710595307324,
+      "best_power": 5.692036670492441,
+      "grid_points_with_higher_power": 207
+    },
+    {
+      "reference_period_days": 12.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 263,
+      "finite_grid_points": 97023,
+      "best_period_days": 12.08706863603862,
+      "best_power": 3.0656432354649112,
+      "grid_points_with_higher_power": 1398
+    }
+  ],
+  "vetting_rotation_period_days": 2.4950547344288254,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 3.7884925882919944,
+  "sde": 14.533218950144065,
+  "tls_t0": 2827.5935846765024,
+  "tls_duration_days": 0.39674018354915364,
+  "timing_source": "tls",
+  "timing_period": 3.7884925882919944,
+  "timing_t0": 2827.5935846765024,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok"
+}
