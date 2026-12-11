@@ -1,0 +1,7 @@
+ephemeris,method,t0_bjd,period,calibration_epochs,test_reference_epochs,timed,same_cycle,within_half_duration,median_abs_minutes,survey_recovered,vetted
+frozen,biweight,2458684.7,4.1727,12,22,1,0,0,,False,False
+frozen,gp,2458684.7,4.1727,12,22,0,0,0,,False,False
+frozen,gp-joint,2458684.7,4.1727,12,22,0,0,0,,False,False
+early_fit,biweight,2458684.269013102,4.173632563589707,12,22,1,1,0,470.5240997672081,False,False
+early_fit,gp,2458684.269013102,4.173632563589707,12,22,0,0,0,,False,False
+early_fit,gp-joint,2458684.269013102,4.173632563589707,12,22,0,0,0,,False,False

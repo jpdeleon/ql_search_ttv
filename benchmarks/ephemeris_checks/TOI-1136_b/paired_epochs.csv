@@ -1,0 +1,2 @@
+ephemeris,method,published_epoch,published_bjd,published_err_days,measured_bjd,measured_err_days,diff_min
+early_fit,biweight,182,2459443.5572,0.0112,2459443.883952847,0.011711197569818064,470.5240997672081
