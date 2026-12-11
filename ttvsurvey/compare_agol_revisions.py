@@ -129,6 +129,24 @@ def write_report(folder, changes, table, nulls=None):
                   f"Both missed {(~historical & ~current).sum()}. The cadence and reduction changed together, "
                   "so this comparison cannot isolate a software-revision effect.", "",
                   "[Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)"])
+    gp = flagged.gp_benchmark_pass.eq(True)
+    joint = flagged["gp-joint_benchmark_pass"].eq(True)
+    lines.extend(["", "## Where the two GP methods disagree", "",
+                  f"Both methods recovered {(gp & joint).sum()} planets. Wōtan GP alone recovered "
+                  f"{(gp & ~joint).sum()}, GP-joint alone recovered {(joint & ~gp).sum()}, and "
+                  f"{(~gp & ~joint).sum()} passed neither. Their union recovered {(gp | joint).sum()}/{len(flagged)}. "
+                  "The table lists survey decisions with the number of timed transits, the timing p-value "
+                  "after dropping the worst transit, and median transit signal-to-noise.", "",
+                  "| Planet | Recovered by | Wōtan GP epochs / p / S/N | GP-joint epochs / p / S/N |",
+                  "| --- | --- | --- | --- |"])
+    for _, row in flagged.loc[gp != joint].sort_values("planet_id").iterrows():
+        cells = []
+        for method in ("gp", "gp-joint"):
+            p = row[f"{method}_robust_p"]
+            probability = f"{p:.3g}" if pd.notna(p) else "unavailable"
+            cells.append(f"{int(row[f'{method}_n_timed'])} / {probability} / {row[f'{method}_median_snr']:.1f}")
+        winner = "Wōtan GP" if row.gp_benchmark_pass else "GP-joint"
+        lines.append(f"| {row.planet_id} | {winner} | {cells[0]} | {cells[1]} |")
     original = pd.read_csv(ROOT / "results/agol2025_timing.csv").set_index("planet_id", verify_integrity=True)
     sample = flagged.set_index("planet_id", verify_integrity=True)
     routes = original.loc[sample.index, ["planet_route_pass", "visit_route_pass"]].eq(True)

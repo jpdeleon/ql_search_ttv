@@ -23,6 +23,18 @@ The historical native-cadence reduction recovered 23/94 (24.5%). At 30-minute ca
 
 [Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)
 
+## Where the two GP methods disagree
+
+Both methods recovered 3 planets. Wōtan GP alone recovered 2, GP-joint alone recovered 3, and 86 passed neither. Their union recovered 8/94. The table lists survey decisions with the number of timed transits, the timing p-value after dropping the worst transit, and median transit signal-to-noise.
+
+| Planet | Recovered by | Wōtan GP epochs / p / S/N | GP-joint epochs / p / S/N |
+| --- | --- | --- | --- |
+| KOI-13 b | Wōtan GP | 144 / 4.87e-56 / 30.7 | 155 / 0.609 / 32.0 |
+| TOI-1130 c | GP-joint | 2 / unavailable / 22.1 | 8 / 6.38e-21 / 45.9 |
+| TOI-199 b | GP-joint | 9 / 0.0226 / 90.0 | 9 / 1.05e-202 / 63.1 |
+| TOI-2525 b | Wōtan GP | 5 / 1.2e-06 / 12.6 | 4 / 1.52e-44 / 8.2 |
+| TOI-270 c | GP-joint | 9 / 0.0928 / 12.3 | 33 / 4.76e-54 / 11.8 |
+
 ## Recovery by timing route
 
 Of 14 historical-only recoveries, 13 passed only the historical visit test. The historical planet route alone recovered the following among those losses: WASP-148 b. The 30-minute methods recovered 0/94 through the visit route.
