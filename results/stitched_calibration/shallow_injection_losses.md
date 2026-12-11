@@ -70,3 +70,9 @@ The final timing decision was negative. The estimated rotation period changed fr
 A full replay using the uninjected rotation estimate passed final Quicklook vetting. The period search, all 51 measured mid-times and uncertainties, and the raw timing statistic reproduced exactly. Across the two fit records, only the rotation estimate, rotation-alias flag and final decision changed. This replay is separate from the survey count. [Verified field comparison](TIC166053959/rotation_replay_draw_2.json)
 
 [Variable-timing injection](TIC166053959/trial_06.json) · [Uninjected fit](TIC166053959/no_injection/blind.json) · [Constant-period draw 0](TIC166053959/trial_04.json) · [Constant-period draw 1](TIC166053959/trial_05.json)
+
+### Event attribution on TIC 238235254
+
+The 3-day, 3,000 ppm injection with 10-minute timing semi-amplitude passed the native end-to-end criterion at 3.000005 days. Quicklook timed 38 events, of which 36 matched 42 sampled injected transits. Before injection, and in both constant-period draws at the same depth, the vetted signal was instead at 1.484088 days.
+
+The pinned Quicklook timing test on all 38 saved mid-times reproduced the robust p-value of 2.13 × 10⁻¹⁰. Measured epochs 11 and 252 fell outside the half-duration matching window. After omitting those two and refitting the linear ephemeris to the 36 matched times, the all-event p-value was 0.0112 and the drop-worst p-value was 0.382. Both exceed the 0.001 raw-detection threshold. At the known modulation period and phase the fitted semi-amplitude was 0.62 ± 6.21 minutes. The published blind decision counts this trial as recovered, but its matched events alone do not establish detection of the injected modulation. [Injected fit and matched epochs](TIC238235254/trial_06.json) · [Uninjected fit](TIC238235254/no_injection/blind.json)
