@@ -93,6 +93,12 @@ def write_report(out, table):
                   "[Native-cadence matches](hd110067_survey_epoch_matches.csv) · "
                   "[30-minute matches](hd110067_quicklook_post112_epoch_matches.csv) · "
                   "[Discovery paper](https://doi.org/10.1038/s41586-023-06692-3)", "",
+                  "The review labels the large-TTV planet TOI-5404b and cites Vítková et al. The cited study identifies TOI-4504 c (TIC 349972412), "
+                  "an 82.54-day warm Jupiter. The frozen survey instead searched TOI-5404.01 (TIC 56798909) at 2.177475 days. "
+                  "Keep the survey result for reproducibility. Use the [TOI-4504 c timing comparison](toi4504_c_literature_comparison.csv) for the cited planet. "
+                  "TOI-5404.01 has no archive TTV flag and contributes zero planets to the 94-planet recovery denominator. "
+                  "[Review, p. 21](https://britastro.org/wp-content/uploads/2022/11/Fabrycky_Agol_TTVs_2025.pdf#page=22) · "
+                  "[Vítková et al.](https://arxiv.org/abs/2412.05609)", "",
                   "For TOI-561 b, Patel et al. Table 2 gives a single reference epoch from a joint fit to CHEOPS and TESS. "
                   "Their separate fits to individual CHEOPS transits held the timing fixed and varied only the planet-to-star radius ratio. "
                   "Those fits supply no independent per-event timing uncertainties for the benchmark. "
