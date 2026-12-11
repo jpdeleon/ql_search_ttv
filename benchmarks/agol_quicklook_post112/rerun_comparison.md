@@ -17,7 +17,7 @@ The table covers all 94 archive-flagged planets. Survey recovery uses the planet
 
 Of 146 planets, 145 had usable photometry for all three methods. The frozen cache had no light curve for Kepler-1625 b.
 
-The historical native-cadence result was 23/94 (24.5%). Its reduction and sampling differ from this paired comparison.
+The historical native-cadence reduction recovered 23/94 (24.5%). At 30-minute cadence the three methods together recovered 12/94 (12.8%). Both reductions recovered 9 planets, the historical reduction alone recovered 14, and the 30-minute methods alone recovered 3 (KOI-13 b, TOI-1136 e, TOI-2525 b). Both missed 68. The cadence and reduction changed together, so this comparison cannot isolate a software-revision effect.
 
 [Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)
 

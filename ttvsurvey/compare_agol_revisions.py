@@ -103,11 +103,21 @@ def write_report(folder, changes, table, nulls=None):
         after = f"{r.after}/{r.flagged} ({100*r.after/r.flagged:.1f}%)"
         lines.append(f"| {r.method} | {labels[r.decision]} | {before} | {after} | "
                      f"{r.change_percentage_points:+.1f} | {r.gained or 'None'} | {r.lost or 'None'} |")
+    flagged = table.loc[table.ttv_flag.eq(1)]
+    historical = flagged.original_pass
+    current = flagged[[f"{method}_benchmark_pass" for method in METHODS]].any(axis=1)
+    current_only = sorted(flagged.loc[current & ~historical, "planet_id"])
     missing = table.loc[table.biweight_status.eq("no_light_curve"), "planet_id"].tolist()
     lines.extend(["", f"Of {len(table)} planets, {len(table)-len(missing)} had usable photometry "
                   f"for all three methods. The frozen cache had no light curve for {', '.join(missing)}.",
-                  "", "The historical native-cadence result was 23/94 (24.5%). Its reduction "
-                  "and sampling differ from this paired comparison.", "",
+                  "", f"The historical native-cadence reduction recovered {historical.sum()}/{len(flagged)} "
+                  f"({historical.mean():.1%}). At 30-minute cadence the three methods together recovered "
+                  f"{current.sum()}/{len(flagged)} ({current.mean():.1%}). "
+                  f"Both reductions recovered {(current & historical).sum()} planets, the historical reduction "
+                  f"alone recovered {(historical & ~current).sum()}, and the 30-minute methods alone recovered "
+                  f"{len(current_only)} ({', '.join(current_only) or 'none'}). "
+                  f"Both missed {(~historical & ~current).sum()}. The cadence and reduction changed together, "
+                  "so this comparison cannot isolate a software-revision effect.", "",
                   "[Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)"])
     if nulls is not None:
         lines.extend(["", "## Empirical false-alarm probability", "",
