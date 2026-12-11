@@ -16,20 +16,35 @@ from ttvsurvey.ffi_search import product, run_group
 from ttvsurvey.stitched_search import SEARCH_REVISION
 
 
-def saved_group_matches(tic, pipeline, gaia, sectors, output):
+def saved_group_counts(tic, pipeline, gaia, sectors, output):
+    """Return cadence-group and flag counts for a complete, matching set of fits."""
+    count = vetted = 0
     covered = []
     for path in (output / f"TIC{tic}" / pipeline).glob("*s/blind.json"):
-        row = json.loads(path.read_text())
-        if row.get("quicklook_revision") != SEARCH_REVISION or row["gaia_dr3_id"] != gaia or row["status"] != "ok":
-            return False
+        try:
+            row = json.loads(path.read_text())
+        except json.JSONDecodeError:
+            return None
+        if (row.get("quicklook_revision") != SEARCH_REVISION or row.get("gaia_dr3_id") != gaia
+                or row.get("status") != "ok" or row.get("tic_id") != tic
+                or row.get("pipeline", "").lower() != pipeline
+                or path.parent.name != f"{row.get('cadence_s')}s"):
+            return None
         if output.resolve().is_relative_to(ROOT / "benchmarks") and not (row.get("all_figures_requested") and row.get("figures")):
-            return False
+            return None
         if any(not (path.parent / name).is_file() for name in row.get("figures", [])):
-            return False
-        if row.get("products") != [product(tic, sec, pipeline)[0].name for sec in row["sectors"]]:
-            return False
-        covered.extend(row["sectors"])
-    return json.dumps(sorted(covered)) == sectors
+            return None
+        fit_sectors = row.get("sectors", [])
+        if not fit_sectors or not set(fit_sectors).issubset(sectors):
+            return None
+        if row.get("products") != [product(tic, sec, pipeline)[0].name for sec in fit_sectors]:
+            return None
+        covered.extend(fit_sectors)
+        count += 1
+        vetted += bool(row.get("vetted"))
+    if count and sorted(covered) == sectors:
+        return count, vetted
+    return None
 
 
 def run(manifest, output, tics=None):
@@ -60,7 +75,7 @@ def run(manifest, output, tics=None):
                 continue
             prior = db.execute("SELECT gaia, sectors, status FROM groups WHERE tic=? AND pipeline=?",
                                (tic, pipeline)).fetchone()
-            if prior == (gaia, sectors, "ok") and saved_group_matches(tic, pipeline, gaia, sectors, output):
+            if prior == (gaia, sectors, "ok") and saved_group_counts(tic, pipeline, gaia, json.loads(sectors), output):
                 continue
             count = vetted = 0
             try:
@@ -183,13 +198,13 @@ def summarize(catalog, results, output, manifest=None):
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=RESULTS_DIR / "discovery_coverage/ffi_host_sectors.csv")
     parser.add_argument("--output", type=Path, default=RESULTS_DIR / "ffi_search")
     parser.add_argument("--tic", action="append", help="Process this catalog TIC while retaining full-catalog totals (repeatable)")
     parser.add_argument("--summary-only", action="store_true", help="Refresh counts from existing fits and the progress database")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.summary_only:
         catalog = pd.read_csv(args.manifest, dtype={"tic_id": str, "gaia_dr3_id": str, "planned_tic": str})
         uri = (args.output / "progress.sqlite").resolve().as_uri() + "?mode=ro"
@@ -199,7 +214,26 @@ if __name__ == "__main__":
         else:
             results = pd.DataFrame(columns=["tic", "pipeline", "gaia", "sectors", "status", "error",
                                             "cadence_groups", "vetted"])
+        recorded = set(zip(results.tic, results.pipeline))
+        saved = {(p.parents[2].name[3:], p.parents[1].name)
+                 for p in args.output.glob("TIC*/*/*s/blind.json")} - recorded
+        if saved:
+            candidates = catalog.merge(pd.DataFrame(sorted(saved), columns=["tic_id", "pipeline"]),
+                                       on=["tic_id", "pipeline"], validate="many_to_one")
+            recovered = []
+            for (tic, pipeline), matches in candidates.groupby(["tic_id", "pipeline"]):
+                sectors = sorted(set(map(int, matches.sector)))
+                gaia = matches.gaia_dr3_id.iloc[0]
+                counts = saved_group_counts(tic, pipeline, gaia, sectors, args.output)
+                if counts:
+                    recovered.append(dict(tic=tic, pipeline=pipeline, gaia=gaia, sectors=json.dumps(sectors),
+                                          status="ok", error="", cadence_groups=counts[0], vetted=counts[1]))
+            results = pd.concat([results, pd.DataFrame(recovered)], ignore_index=True)
         args.output.mkdir(parents=True, exist_ok=True)
         summarize(catalog, results, args.output, args.manifest)
     else:
         run(args.manifest, args.output, args.tic)
+
+
+if __name__ == "__main__":
+    main()

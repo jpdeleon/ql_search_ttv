@@ -42,3 +42,27 @@ def test_conflicting_tic_is_excluded_before_batch_reaches_it(tmp_path):
     assert report["ambiguous_pipeline_groups"] == 2
     assert report["groups_pending"] == 1
     assert report["groups_successful"] == report["quicklook_vetted_groups"] == 0
+
+
+def test_summary_without_database_counts_only_complete_matching_fits(tmp_path):
+    from ttvsurvey.ffi_batch import SEARCH_REVISION, main, product
+
+    manifest = tmp_path / "manifest.csv"
+    rows = []
+    for tic in ("42", "43", "44"):
+        for sector in (1, 2):
+            rows.append(dict(tic_id=tic, gaia_dr3_id="100", sector=sector, pipeline="qlp"))
+        sectors = [1] if tic == "43" else [1, 2]
+        path = tmp_path / f"TIC{tic}/qlp/1800s/blind.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(dict(
+            tic_id=tic, gaia_dr3_id="101" if tic == "44" else "100",
+            pipeline="qlp", cadence_s=1800, sectors=sectors, status="ok",
+            products=[product(tic, sector, "qlp")[0].name for sector in sectors],
+            quicklook_revision=SEARCH_REVISION, vetted=False,
+        )))
+    pd.DataFrame(rows).to_csv(manifest, index=False)
+    main(["--summary-only", "--manifest", str(manifest), "--output", str(tmp_path)])
+    table = pd.read_csv(tmp_path / "host_pipeline_results.csv", dtype={"tic_id": str})
+    assert table.set_index("tic_id").status.to_dict() == {"42": "ok", "43": "pending", "44": "pending"}
+    assert not (tmp_path / "progress.sqlite").exists()
