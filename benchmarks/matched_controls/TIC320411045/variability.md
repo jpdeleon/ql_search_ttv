@@ -1,0 +1,5 @@
+# Variability phase of the TIC 320411045 control signal
+
+All 12 fitted events fall on the fainter half of the sector-specific sinusoidal variability model. The eight events in sector 87 are within 0.11 cycles of its minimum. The four in sector 108 are 0.15–0.22 cycles from minimum. The fitted periods are 2.4065 days in sector 87 and 2.3921 days in sector 108. The timing fits used a 2.3217-day orbit, whereas TOI-6448 b has a catalog period of 14.8443 days. [Event phases](variability_phases.csv) · [Original timing fit](blind.json) · [Per-sector tests](sector_timing.csv)
+
+For each two-minute SPOC sector, the diagnostic uses finite PDCSAP flux and the default TESS quality mask. It excludes the catalog planet's predicted transits (3.528-hour duration) and a window one fitted duration wide around each measured dip. A single-sinusoid Lomb–Scargle fit searches 0.1–2 cycles/day with 20 frequency samples per peak. The phase origin is the fitted flux minimum in that sector. Alignment with recurring low flux supports a variability interpretation. The events were selected from the same light curves, so these phases do not provide an independent false-alarm probability.
