@@ -21,6 +21,8 @@ For K2-138 b, Vivien et al. list three literature epochs in Table C.1, two at th
 
 Kepler-37 e is KOI-245.04 (51.21 days). The cached Holczer and Rowe timing catalogs contain 34 and 35 measurements for Kepler-37 d (KOI-245.01, 39.79 days), respectively, and neither supplies a measured midpoint for e. The HARPS-N analysis treats e as a putative planet and discusses the timing signal measured on d. [Per-planet counts](planets.csv) · [HARPS-N analysis](https://doi.org/10.1093/mnras/stab2192)
 
+For Kepler-1705 c, the [photodynamical timing table](kepler1705c_photodynamic_times.csv) contains 107 median transit times and their lower and upper posterior quantiles. The analysis fitted the orbital dynamics to the Kepler light curve. These model timings are available for comparison, while individually fitted transit midpoints remain unverified. The table adds 2454833 to the three released date columns. [Leleu et al., Table 3](https://arxiv.org/pdf/2111.06825#page=8) · [VizieR release](https://doi.org/10.26093/cds/vizier.36550066)
+
 ## Measurements and reproduction
 
 The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.
