@@ -49,3 +49,9 @@ Both 3-day, 3,000 ppm constant-period draws now have a matched uninjected search
 | Missed the injected orbit | 45 | 6 | 51 |
 
 The two recoveries with a coincident pre-injection peak are the TOI-837 draws above. Of the 51 missed recoveries, 45 selected a period already present within 1% before injection. Period agreement alone does not identify the physical source. The comparison divides the pre-injection peak period by the injected fit's selected period and counts ratios within 0.01 of unity. Orbital recovery uses the survey period criterion and SDE ≥ 7. [All 80 paired fits and epoch counts](constant_3d_3000ppm_baselines.csv)
+
+### A measured 10-minute signal that missed the blind timing test
+
+On TIC 151284882 the uninjected peak was at 20.727 days. The 3,000 ppm, three-day injection with 10-minute timing semi-amplitude moved the selected peak to 3.000085 days. All 17 measured mid-times matched injected centers, covering 17/18 sampled transits. The known injected timing residuals span 13.79 minutes across these epochs after fitting a linear ephemeris. The median absolute difference between measured and injected mid-times was 0.79 minutes.
+
+Fitting the measured times with a free epoch, free linear period, and a sinusoid fixed to the injected modulation period (129.415 days) and phase gives a semi-amplitude of 10.53 ± 2.06 minutes, using the quoted independent timing errors. The blind raw timing test did not flag this trial (robust p = 0.0706). The fixed-phase result uses information supplied by the injection and is diagnostic only. This trial remains a miss in the end-to-end survey count. [Measured and injected times](TIC151284882/trial_06.json) · [Uninjected search](TIC151284882/no_injection/blind.json) · [Per-trial amplitudes](timing_recovery.csv)
