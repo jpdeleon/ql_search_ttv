@@ -158,12 +158,13 @@ def test_report_ranks_only_after_both_manual_logs(fake_fetch, results):
 def test_cli_dispatches_each_step(step, tmp_path, monkeypatch):
     called = []
     names = (
-        "step_sample", "step_targets", "step_inventory", "step_recovery",
+        "step_sample", "observed_controls", "step_targets", "step_inventory", "step_recovery",
         "step_recovery_young", "step_timing", "step_injection", "step_report", "step_blends", "step_blind", "step_leads", "agol", "pilot",
     )
     for name in names:
         fake = types.ModuleType(f"ttvsurvey.{name}")
-        fake.run = lambda *a, _n=name, **kw: called.append(_n)
+        entry = "main" if name == "observed_controls" else "run"
+        setattr(fake, entry, lambda *a, _n=name, **kw: called.append(_n))
         monkeypatch.setitem(sys.modules, f"ttvsurvey.{name}", fake)
         monkeypatch.setattr(ttvsurvey, name, fake, raising=False)
     monkeypatch.setattr(cli, "RESULTS_DIR", tmp_path)
@@ -172,4 +173,6 @@ def test_cli_dispatches_each_step(step, tmp_path, monkeypatch):
 
     cli.main([step])
 
+    if step == "controls":
+        assert called == ["observed_controls"]
     assert len(called) == (2 if step == "recovery" else 1)

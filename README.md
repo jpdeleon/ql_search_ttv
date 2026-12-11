@@ -43,7 +43,8 @@ The `ttvsurvey` package runs the workflow. Install it into a virtual environment
 ```bash
 uv venv .venv
 uv pip install -p .venv -e ../quicklook pyarrow pytest pytest-cov
-.venv/bin/python -m ttvsurvey sample      # step 1: NExScI controls, held-out split
+.venv/bin/python -m ttvsurvey sample      # NExScI snapshot and historical catalog-only controls
+scripts/limits.sh 1 .venv/bin/python -m ttvsurvey controls  # match observed coverage and variability
 .venv/bin/python -m ttvsurvey targets     # step 4: UCC members, age and probability cuts
 .venv/bin/python -m ttvsurvey inventory   # step 5: planets, TOIs and CTOIs on members
 .venv/bin/python -m ttvsurvey.published   # published mid-times for steps 2-3

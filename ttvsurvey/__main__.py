@@ -15,7 +15,7 @@ LOG = logging.getLogger("ttvsurvey")
 WORKERS = 30
 NICENESS = 18  # shared machine: stay out of the way
 
-STEPS = ("sample", "targets", "inventory", "leads", "recovery", "discovery", "inject", "rank", "blends", "blind", "agol", "pilot")
+STEPS = ("sample", "controls", "targets", "inventory", "leads", "recovery", "discovery", "inject", "rank", "blends", "blind", "agol", "pilot")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -30,6 +30,10 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.step in ("sample", "targets", "inventory"):
         importlib.import_module(f"ttvsurvey.step_{args.step}").run()
+    elif args.step == "controls":
+        from ttvsurvey import observed_controls
+
+        observed_controls.main()
     elif args.step == "recovery":
         from ttvsurvey import step_recovery, step_recovery_young
 
