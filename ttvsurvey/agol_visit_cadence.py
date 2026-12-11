@@ -56,7 +56,7 @@ def run():
             "from the archive.\n\nBoth fits use the same cached flux, sectors, catalog ephemeris, "
             "historical visit test, seed and ten error-calibration injections. Only the input binning "
             "changes. A pass here refers to the visit test alone.\n\n"
-            "[Paired visit results](visit_cadence.csv) · [Frozen planet catalog](../../results/agol2025_planets.csv)\n\n"
+            "[Paired visit results](visit_cadence.csv) · [Window coverage for all 94 planets](window_coverage.md) · [Frozen planet catalog](../../results/agol2025_planets.csv)\n\n"
             "Reproduce with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.agol_visit_cadence`.\n")
 
 
