@@ -1,0 +1,16 @@
+{
+  "endpoint": "https://archive.eso.org/tap_obs/sync",
+  "parameters": {
+    "REQUEST": "doQuery",
+    "LANG": "ADQL",
+    "FORMAT": "csv",
+    "MAXREC": 10000,
+    "QUERY": "SELECT dp_id, mjd_obs, exposure, instrument, dp_cat, dp_type FROM dbo.raw WHERE ((\"ra\" BETWEEN 50.86656084 AND 51.59028196 AND \"dec\" BETWEEN -74.05754580 AND -73.85754580) OR (\"ra_pnt\" BETWEEN 50.86656084 AND 51.59028196 AND \"dec_pnt\" BETWEEN -74.05754580 AND -73.85754580)) OR ((\"ra\" BETWEEN 253.99077140 AND 254.27023300 AND \"dec\" BETWEEN 44.20253610 AND 44.40253610) OR (\"ra_pnt\" BETWEEN 253.99077140 AND 254.27023300 AND \"dec_pnt\" BETWEEN 44.20253610 AND 44.40253610))"
+  },
+  "checked_utc": "2026-12-11T08:13:41.113760+00:00",
+  "response_sha256": "3ae0d2f0e53cb7f22d33b2bd41317d2bdf9e9928f91ef784054d7b2a38cc3122",
+  "rows": 60,
+  "earliest_mjd": 58542.10373051,
+  "latest_mjd": 60374.06993662,
+  "method": "Raw exposure metadata. Target/pointing centers within a box of half-width 0.1 degrees on the sky. Seasons padded by one day. Transit windows padded by 15 minutes to cover BJD(TDB) versus UTC offsets."
+}

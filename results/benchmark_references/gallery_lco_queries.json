@@ -1,0 +1,34 @@
+[
+  {
+    "target": "TOI-2202_b",
+    "endpoint": "https://archive-api.lco.global/frames/",
+    "parameters": {
+      "covers": "POINT(51.2284214 -73.9575458)",
+      "start": "2025-07-07",
+      "end": "2025-09-07",
+      "public": "true",
+      "limit": 100
+    },
+    "count": 1,
+    "first_page_sha256": "ea1a44b833fa7d857151b474626e455692648a07792c3ea3fd07ae00a9c3c4a4",
+    "count_estimated": true,
+    "returned_frames": 80,
+    "unique_exposures": 40
+  },
+  {
+    "target": "WASP-148_b",
+    "endpoint": "https://archive-api.lco.global/frames/",
+    "parameters": {
+      "covers": "POINT(254.1305022 44.3025361)",
+      "start": "2024-05-08",
+      "end": "2024-06-15",
+      "public": "true",
+      "limit": 100
+    },
+    "count": 1,
+    "first_page_sha256": "1a278c6be5a24e0ce063d9f1a0d5df1fff5358fd7aaa952be85ae3ab702a1666",
+    "count_estimated": true,
+    "returned_frames": 0,
+    "unique_exposures": 0
+  }
+]
