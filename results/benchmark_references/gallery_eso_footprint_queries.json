@@ -1,0 +1,35 @@
+{
+  "raw": {
+    "endpoint": "https://archive.eso.org/tap_obs/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "votable",
+      "QUERY": "SELECT dp_id, mjd_obs, exposure, instrument, s_region, ra, dec FROM dbo.raw WHERE dp_cat='SCIENCE' AND ((mjd_obs BETWEEN 60863.05421415 AND 60864.22825171) OR (mjd_obs BETWEEN 60874.97931216 AND 60876.14871411) OR (mjd_obs BETWEEN 60898.81851690 AND 60899.98391566) OR (mjd_obs BETWEEN 60910.73614000 AND 60911.90453671) OR (mjd_obs BETWEEN 60922.64972735 AND 60923.82075928) OR (mjd_obs BETWEEN 60438.61217800 AND 60439.75278837) OR (mjd_obs BETWEEN 60447.41809055 AND 60448.56010108) OR (mjd_obs BETWEEN 60456.21931574 AND 60457.36087387) OR (mjd_obs BETWEEN 60465.02204577 AND 60466.16034277) OR (mjd_obs BETWEEN 60473.82175446 AND 60474.96111612))",
+      "MAXREC": 100000
+    },
+    "query_status": [
+      "OK"
+    ],
+    "checked_utc": "2026-12-11T08:15:25.632723+00:00",
+    "response_sha256": "1f3aca09c0182414a64e983376b54645ebf26011d2bf536b0d98c1669d9b7af8",
+    "rows": 36525
+  },
+  "reduced": {
+    "endpoint": "https://archive.eso.org/tap_obs/sync",
+    "parameters": {
+      "REQUEST": "doQuery",
+      "LANG": "ADQL",
+      "FORMAT": "votable",
+      "QUERY": "SELECT obs_publisher_did, instrument_name, dataproduct_type,t_min,t_max FROM ivoa.ObsCore WHERE (t_min<=60924.7352433 AND t_max>=60863.1412329 AND INTERSECTS(CIRCLE('ICRS',51.2284214,-73.9575458,0.001),s_region)=1) OR (t_min<=60475.8914353 AND t_max>=60438.6824832 AND INTERSECTS(CIRCLE('ICRS',254.1305022,44.3025361,0.001),s_region)=1)",
+      "MAXREC": 10000
+    },
+    "response_sha256": "b76aa23eb7b4f527262ef0c884818190d9ff522329ce7733cfb149a9fe4efbe8",
+    "rows": 0,
+    "query_status": [
+      "OK"
+    ],
+    "checked_utc": "2026-12-11T08:16:25.072801+00:00"
+  },
+  "method": "Raw science exposures starting up to one day before each 15-minute-padded TESS window. Retain missing exposure lengths conservatively. Compare valid J2000 POSITION coordinates, falling back to valid target coordinates. Raw metadata provided point positions or blank regions. Reduced-product search uses full seasonal time overlap and a 3.6 arcsecond circle at the target."
+}
