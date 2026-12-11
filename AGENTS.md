@@ -16,6 +16,35 @@
   and where to find the outputs. Remove obsolete generated products within that
   run's scope. Preserve source data, current figures, and inspection notes.
 
+## Catalog runs
+
+- Give each catalog run a single output directory. Put benchmark outputs from
+  `ql run --ttv-search` under `benchmarks/<catalog_run>/` and discovery
+  outputs under `results/<catalog_run>/`. Reuse the existing directory on a
+  resume. Give comparisons that must coexist distinct run names.
+- Keep the input catalog snapshot in `catalog/` or its existing `data/`
+  location. Reference it from the run summary. Use `cache/` for reusable
+  downloads and `runs/` for scratch work. Keep the aggregate results and
+  summary at the output directory root. Group target figures, fit outputs
+  and logs below it by planet or TIC, with method and sector in the path or
+  filename wherever they distinguish fits.
+- Write or refresh a readable summary at the run root after every completed or
+  partial run. Update the existing report when one exists. Record the catalog
+  and selection, date, software revision, command or key settings, and whether
+  the run is complete. Report counts for planned, processed, failed, missing
+  and pending targets. Identify the counting unit (planet, host or sector)
+  and give each recovery or detection rate as a numerator and denominator.
+  Link the aggregate table, per-target figures and failure details using
+  relative paths. Compare reruns on the same targets and decision rule.
+- For example, `benchmarks/agol_quicklook_post112/` keeps its per-planet
+  `agol2025_quicklook.csv`, `summary.json` and `rerun_comparison.md` at the
+  root and the method-specific fits and figures under `TOI-1130_c/`.
+- Remove superseded generated files only within the targets and methods
+  actually rerun. A one-target replay updates that target and its scoped
+  summary and preserves the full-catalog totals. Keep `for_manual_vetting/`
+  figure-only and limited to new TTV candidates after excluding benchmark
+  targets. Keep HDF5 files with their run products.
+
 # Running parallel jobs on the shared server
 
 The server (`muscat-ut3`) has 2 sockets x 32 cores x 2 hyperthreads: 64 physical
