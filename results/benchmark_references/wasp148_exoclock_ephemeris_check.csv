@@ -1,0 +1,21 @@
+date,observatory,archive_entry,exoclock_cycle,published_bjd_tdb,live_oc_min,published_minus_reconstructed_min
+2023-09-14,Private observatory Vierzon,by_planet/WASP-148b/WASP-148b_983_2023-09-14_Private_observatory_Vierzon_Lum_Lionel_Rousselot_1344.txt,184,2460202.4556,-0.88,0.004480038881301884
+2023-08-01,Galilaios,by_planet/WASP-148b/WASP-148b_978_2023-08-01_Galilaios_R_Dimitris_Stouraitis_180.txt,179,2460158.4363,-1.22,-0.0011199104785919456
+2023-06-18,P:M.P.H.R. Deep Sky (K81),by_planet/WASP-148b/WASP-148b_973_2023-06-18_P:M.P.H.R._Deep_Sky_(K81)_Lum_Paolo_Arcangelo_Matassa_554.txt,174,2460114.4215,4.91,0.0032798612117765913
+2023-05-05,Tartu Observatory,by_planet/WASP-148b/WASP-148b_968_2023-05-05_Tartu_Observatory_R_To╠ânis_Eenma╠êe_240.txt,169,2460070.41307,20.22,0.00047974169254416665
+2023-03-14,P:M.P.H.R. Deep Sky (K81),by_planet/WASP-148b/WASP-148b_962_2023-03-14_P:M.P.H.R._Deep_Sky_(K81)_Lum_Paolo_Arcangelo_Matassa_554.txt,163,2460017.598,31.46,-0.004639870524407286
+2022-08-05,Private Observatory (I64),by_planet/WASP-148b/WASP-148b_937_2022-08-05_Private_Observatory_(I64)_R_Adrian_Jones_80.txt,138,2459797.4812,0.5,-0.004640251398086548
+2022-08-05,Planetarium Mailly le Château,by_planet/WASP-148b/WASP-148b_937_2022-08-05_Planetarium_Mailly_le_Cha╠éteau_Lum_Ste╠üphane_Montchaud_810.txt,138,2459797.477,-5.55,-0.002640035748481928
+2022-08-05,Cavallino,by_planet/WASP-148b/WASP-148b_937_2022-08-05_Cavallino_Lum_Mauro_Calo╠ü_82.txt,138,2459797.4766,-6.13,0.0013602721691130526
+2022-08-05,Burnham Observatory,by_planet/WASP-148b/WASP-148b_937_2022-08-05_Burnham_Observatory_Clear_Martin_Valentine_Crow_55.txt,138,2459797.4754,-7.86,0.0033598548173907616
+2022-08-05,Centro Astronómico Alto Turia (CAAT). MPC J57,by_planet/WASP-148b/WASP-148b_937_2022-08-05_Centro_Astrono╠ümico_Alto_Turia_(CAAT)._MPC_J57_V_Alvaro_Fornas_Silva_377.txt,138,2459797.4745,-9.15,-0.0026399552822109484
+2022-06-22,Otivar dome2,by_planet/WASP-148b/WASP-148b_932_2022-06-22_Otivar_dome2_R_Adam_Popowicz_321.txt,133,2459753.458,-5.47,0.0037599515914914505
+2022-06-22,Centro Astronómico Alto Turia (CAAT). MPC J57,by_planet/WASP-148b/WASP-148b_932_2022-06-22_Centro_Astrono╠ümico_Alto_Turia_(CAAT)._MPC_J57_V_Alvaro_Fornas_Silva_377.txt,133,2459753.4529,-12.81,-0.0002403134107584748
+2022-05-09,Observatory Pyskowice,by_planet/WASP-148b/WASP-148b_927_2022-05-09_Observatory_Pyskowice_R_Adam_Popowicz_221.txt,128,2459709.449,9.02,0.0001602876186375113
+2022-05-09,Burgundy Observatory,by_planet/WASP-148b/WASP-148b_927_2022-05-09_Burgundy_Observatory_Lum_Ste╠üphane_Montchaud_546.txt,128,2459709.441,-2.5,0.00016041100025177002
+2022-05-09,Atlas,by_planet/WASP-148b/WASP-148b_927_2022-05-09_Atlas_Clear_Elisabeth_Maris_628.txt,128,2459709.439,-5.38,0.00015993893146504234
+2022-05-09,privat observatory Herges-Hallenberg,by_planet/WASP-148b/WASP-148b_927_2022-05-09_privat_observatory_Herges-Hallenberg_AstrodonExoPlanet-BB_Manfred_Raetz_125.txt,128,2459709.4385,-6.1,0.00016049146652186153
+2022-05-09,Osservatorio Polifunzionale del Chianti,by_planet/WASP-148b/WASP-148b_927_2022-05-09_Osservatorio_Polifunzionale_del_Chianti_V_Lorenzo_Betti_95.txt,128,2459709.4379,-6.96,-0.003840052485466039
+2022-03-18,Private Observatory (I64),by_planet/WASP-148b/WASP-148b_921_2022-03-18_Private_Observatory_(I64)_R_Adrian_Jones_80.txt,122,2459656.632,17.48,-0.004159699678421447
+2022-03-18,William James II Observatory,by_planet/WASP-148b/WASP-148b_921_2022-03-18_William_James_II_Observatory_Lum_Simon_Dawes_56.txt,122,2459656.6297,14.16,0.0038398915529249678
+2022-03-18,Burnham Observatory,by_planet/WASP-148b/WASP-148b_921_2022-03-18_Burnham_Observatory_R_Martin_Valentine_Crow_55.txt,122,2459656.6285,12.44,-0.004159855246543387

@@ -1,0 +1,2 @@
+planet,gallery_epoch,exoclock_cycle,observation_date,observatory,filter,exposure_s,reference_bjd_tdb,reference_period_days,observed_minus_calculated_min,reported_err_min,reconstructed_ground_bjd_tdb,gallery_bjd_tdb,gallery_err_min,tess_minus_ground_min,combined_formal_err_min,source
+WASP-148 b,285,214,2024-06-05,PWS Trevinca,R,90,2458582.5548,8.803812,25.53,5.9,2460466.588297167,2460466.591194269,1.716933791736576,4.1718267649412155,6.144742602030369,https://www.exoclock.space/database/planets/WASP-148b/

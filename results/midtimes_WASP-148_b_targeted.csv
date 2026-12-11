@@ -1,0 +1,4 @@
+tc_bjd,published_bjd,diff_min,diff_err_min,reference,shared_photometry,published_epoch
+2460475.391435288,2460475.3961476088,-6.7857420444488525,5.461033695712601,VarAstro 12158 (DQ 5 (poor)),independent ground,
+2460475.391435288,2460475.354728212,52.85818912088871,6.9606806151200775,VarAstro 12159 (DQ 5 (poor)),independent ground,
+2460466.591194269,2460466.588297167,4.1718267649412155,6.1447426020303375,ExoClock PWS Trevinca 2024-06-05 (reconstructed from O-C),independent ground,

@@ -1,0 +1,13 @@
+tc_bjd,tc_err,reference,shared_photometry,published_epoch,err_minus,err_plus
+2458961.122300,0.002922,Maciejewski et al. 2020 Table 2,TESS,114,0.002914,0.002922
+2458969.927527,0.00235,Maciejewski et al. 2020 Table 2,TESS,115,0.002184,0.002350
+2458978.735938,0.002248,Maciejewski et al. 2020 Table 2,TESS,116,0.002248,0.002190
+2458987.540311,0.003212,Maciejewski et al. 2020 Table 2,TESS,117,0.002834,0.003212
+2459005.153892,0.002386,Maciejewski et al. 2020 Table 2,TESS,119,0.002353,0.002386
+2459013.955938,0.003285,Maciejewski et al. 2020 Table 2,TESS,120,0.003242,0.003285
+2459031.570109,0.002784,Maciejewski et al. 2020 Table 2,TESS,122,0.002746,0.002784
+2459040.372302,0.001727,Maciejewski et al. 2020 Table 2,ground,123,0.001727,0.001551
+2459084.397443,0.000849,Maciejewski et al. 2020 Table 2,ground,128,0.000849,0.000848
+2460475.3961476088,0.00341,VarAstro 12158 (DQ 5 (poor)),independent ground,,,
+2460475.3547282116,0.00454,VarAstro 12159 (DQ 5 (poor)),independent ground,,,
+2460466.588297167,0.004097222222222223,ExoClock PWS Trevinca 2024-06-05 (reconstructed from O-C),independent ground,,,
