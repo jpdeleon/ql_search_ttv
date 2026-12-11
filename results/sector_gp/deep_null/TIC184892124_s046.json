@@ -1,0 +1,13 @@
+{
+  "tic_id": "184892124",
+  "sector": 46,
+  "family_size": 8333,
+  "planned": 199992,
+  "attempted": 5000,
+  "usable": 4995,
+  "exceedances": 0,
+  "observed_statistic": 2.120559121961255e-06,
+  "status": "running",
+  "reproduced_original": true,
+  "best_possible_final_adjusted_p": 0.041667500050003
+}
