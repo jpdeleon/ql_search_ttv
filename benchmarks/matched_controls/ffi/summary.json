@@ -1,4 +1,6 @@
 {
+  "hosts_with_only_ambiguous_groups": 0,
+  "hosts_with_some_ambiguous_groups": 0,
   "planned_unique_hosts": 2,
   "all_pipelines_successful": 2,
   "planned_pipeline_groups": 2,

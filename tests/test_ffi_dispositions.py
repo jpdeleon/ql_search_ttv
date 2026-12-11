@@ -68,3 +68,28 @@ def test_summary_without_database_counts_only_complete_matching_fits(tmp_path):
     table = pd.read_csv(tmp_path / "host_pipeline_results.csv", dtype={"tic_id": str})
     assert table.set_index("tic_id").status.to_dict() == {"42": "ok", "43": "pending", "44": "pending"}
     assert not (tmp_path / "progress.sqlite").exists()
+
+
+def test_summary_rechecks_saved_figures_for_database_success(tmp_path):
+    import sqlite3
+
+    from ttvsurvey.ffi_batch import SEARCH_REVISION, main, product
+
+    manifest = tmp_path / "manifest.csv"
+    pd.DataFrame([dict(tic_id="42", gaia_dr3_id="100", sector=1, pipeline="qlp")]).to_csv(manifest, index=False)
+    with sqlite3.connect(tmp_path / "progress.sqlite") as db:
+        db.execute("CREATE TABLE groups (tic, pipeline, gaia, sectors, status, error, cadence_groups, vetted)")
+        db.execute("INSERT INTO groups VALUES ('42','qlp','100','[1]','ok','',1,0)")
+    folder = tmp_path / "TIC42/qlp/1800s"
+    folder.mkdir(parents=True)
+    (folder / "blind.json").write_text(json.dumps(dict(
+        tic_id="42", gaia_dr3_id="100", pipeline="qlp", sectors=[1], cadence_s=1800,
+        quicklook_revision=SEARCH_REVISION, products=[product("42", 1, "qlp")[0].name],
+        figures=["blind_tls.png"], status="ok", vetted=False,
+    )))
+    args = ["--summary-only", "--manifest", str(manifest), "--output", str(tmp_path)]
+    main(args)
+    assert json.loads((tmp_path / "summary.json").read_text())["groups_pending"] == 1
+    (folder / "blind_tls.png").touch()
+    main(args)
+    assert json.loads((tmp_path / "summary.json").read_text())["groups_successful"] == 1

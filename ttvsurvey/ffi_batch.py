@@ -221,6 +221,8 @@ def main(argv=None):
         else:
             results = pd.DataFrame(columns=["tic", "pipeline", "gaia", "sectors", "status", "error",
                                             "cadence_groups", "vetted"])
+        # Verify successful groups against the current manifest and saved products.
+        results = results.loc[results.status.ne("ok")]
         recorded = set(zip(results.tic, results.pipeline))
         saved = {(p.parents[2].name[3:], p.parents[1].name)
                  for p in args.output.glob("TIC*/*/*s/blind.json")} - recorded
