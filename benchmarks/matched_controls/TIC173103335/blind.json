@@ -1,0 +1,101 @@
+{
+  "tic_id": "173103335",
+  "sectors": [
+    45,
+    46,
+    72
+  ],
+  "products": [
+    "tess2021310001228-s0045-0000000173103335-0216-s_lc.fits",
+    "tess2021336043614-s0046-0000000173103335-0217-s_lc.fits",
+    "tess2023315124025-s0072-0000000173103335-0267-s_lc.fits"
+  ],
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC173103335",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png",
+    "blind_ttv.png",
+    "blind_ttv_transits.png"
+  ],
+  "grid_period_min": 0.6016204164975342,
+  "grid_period_max": 743.5735581757838,
+  "grid_period_count": 97012,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 5.4401065984919725,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": true,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 2528.1701109217875,
+      "tc_err_days": 0.004181804467696323,
+      "snr": 6.766100809959508
+    },
+    {
+      "epoch": 2,
+      "tc_btjd": 2548.284310850669,
+      "tc_err_days": 0.004901339703825275,
+      "snr": 5.99461239522173
+    },
+    {
+      "epoch": 3,
+      "tc_btjd": 2558.3498466249935,
+      "tc_err_days": 0.002720422962621691,
+      "snr": 8.949240763815157
+    },
+    {
+      "epoch": 4,
+      "tc_btjd": 2568.3940433193484,
+      "tc_err_days": 0.003822055351545092,
+      "snr": 7.54041961934448
+    },
+    {
+      "epoch": 5,
+      "tc_btjd": 2578.446704855525,
+      "tc_err_days": 0.007034693628747042,
+      "snr": 4.398593727861175
+    },
+    {
+      "epoch": 74,
+      "tc_btjd": 3272.2188459357994,
+      "tc_err_days": 0.004045592171959631,
+      "snr": 7.2943096512707655
+    },
+    {
+      "epoch": 75,
+      "tc_btjd": 3282.2752861935433,
+      "tc_err_days": 0.005120033467808182,
+      "snr": 5.913057764149601
+    }
+  ],
+  "found_period": 10.054712161399943,
+  "sde": 14.442869185875626,
+  "tls_t0": 2528.1765384757646,
+  "tls_duration_days": 0.11659391900929864,
+  "timing_source": "tls",
+  "timing_period": 10.054712161399943,
+  "timing_t0": 2528.1765384757646,
+  "n_timed": 7,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": 0.9024837475053519,
+  "status": "ok"
+}

@@ -1,0 +1,83 @@
+{
+  "tic_id": "173090902",
+  "sectors": [
+    45,
+    46,
+    72
+  ],
+  "products": [
+    "tess2021310001228-s0045-0000000173090902-0216-s_lc.fits",
+    "tess2021336043614-s0046-0000000173090902-0217-s_lc.fits",
+    "tess2023315124025-s0072-0000000173090902-0267-s_lc.fits"
+  ],
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC173090902",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png",
+    "blind_ttv.png",
+    "blind_ttv_transits.png"
+  ],
+  "grid_period_min": 0.6016080610542845,
+  "grid_period_max": 743.5680602313341,
+  "grid_period_count": 97012,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 3.8863619201403705,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": true,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 69,
+      "tc_btjd": 2572.9925840963397,
+      "tc_err_days": 0.0005914178129985808,
+      "snr": 3.4902875904892072
+    },
+    {
+      "epoch": 1123,
+      "tc_btjd": 3271.3206819635293,
+      "tc_err_days": 0.0012277862926221741,
+      "snr": 3.2454299810723928
+    },
+    {
+      "epoch": 1136,
+      "tc_btjd": 3279.9285926597536,
+      "tc_err_days": 0.0011572291691336718,
+      "snr": 3.813411223218898
+    },
+    {
+      "epoch": 1143,
+      "tc_btjd": 3284.5523148349284,
+      "tc_err_days": 0.002050019059544972,
+      "snr": 3.377676439903389
+    }
+  ],
+  "found_period": 0.662548693139509,
+  "sde": 10.206007614152487,
+  "tls_t0": 2527.275905220883,
+  "tls_duration_days": 0.020072886532965982,
+  "timing_source": "tls",
+  "timing_period": 0.662548693139509,
+  "timing_t0": 2527.275905220883,
+  "n_timed": 4,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": 0.0020152202709224553,
+  "status": "ok"
+}
