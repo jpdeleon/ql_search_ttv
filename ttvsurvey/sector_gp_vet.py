@@ -191,12 +191,19 @@ def finish_export(index, dest, index_path, retired):
     """Publish the current index, remove obsolete exported figures, and tally the queue."""
     removed = 0
     checkpoints_removed = 0
+    hdf5_removed = 0
     for name in set(index.folder) | set(retired):
         if not re.fullmatch(r"TIC\d+_s\d+", name):
             continue
         folder = dest / name
         checkpoints = folder / ".ipynb_checkpoints"
-        if folder.is_symlink() or checkpoints.is_symlink() or not checkpoints.is_dir():
+        if folder.is_symlink() or not folder.is_dir():
+            continue
+        for product in folder.iterdir():
+            if product.suffix.lower() in {".h5", ".hdf5"} and product.is_file():
+                product.unlink()
+                hdf5_removed += 1
+        if checkpoints.is_symlink() or not checkpoints.is_dir():
             continue
         for figure in checkpoints.glob("*-checkpoint.*"):
             if figure.is_file() and figure.suffix.lower() in FIGURE_TYPES:
@@ -224,7 +231,7 @@ def finish_export(index, dest, index_path, retired):
                "figures": sum(1 for name in index.folder for p in (dest / name).glob("*")
                               if p.is_file() and p.suffix.lower() in FIGURE_TYPES),
                "screen": index["screen"].fillna("unassessed").value_counts().to_dict() if "screen" in index else {},
-               "retired_folder_figures_removed": removed, "figure_checkpoints_removed": checkpoints_removed,
+               "hdf5_products_removed": hdf5_removed, "retired_folder_figures_removed": removed, "figure_checkpoints_removed": checkpoints_removed,
                "survey_candidates": int(index["survey_candidate"].eq(True).sum()) if "survey_candidate" in index else None}
     index_path.with_suffix(".summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     LOG.info("Manual vetting export: %s", summary)

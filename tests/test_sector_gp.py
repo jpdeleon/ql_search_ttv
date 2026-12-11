@@ -118,3 +118,23 @@ def test_retry_failed_reopens_failed_runs_only(tmp_path):
     status.write_text("".join(json.dumps(r) + "\n" for r in rows))
     assert sector_gp.done_keys(status) == {("1", 2), ("3", 4)}
     assert sector_gp.done_keys(status, retry=("failed",)) == {("3", 4)}
+
+
+def test_finish_export_removes_hdf5_from_current_and_retired_folders(tmp_path):
+    import pandas as pd
+    from ttvsurvey.sector_gp_vet import finish_export
+
+    dest = tmp_path / "for_manual_vetting"
+    active = dest / "TIC1_s001"
+    retired = dest / "TIC2_s002"
+    for folder in (active, retired):
+        folder.mkdir(parents=True)
+        (folder / "transits.png").touch()
+        (folder / "fit.H5").touch()
+        (folder / "lightcurve.hdf5").touch()
+    index_path = tmp_path / "runs" / "index.csv"
+    index = pd.DataFrame([{"folder": active.name, "tic_id": "1"}])
+    finish_export(index, dest, index_path, [retired.name])
+    assert list(active.iterdir()) == [active / "transits.png"]
+    assert not retired.exists()
+    assert json.loads(index_path.with_suffix(".summary.json").read_text())["hdf5_products_removed"] == 4
