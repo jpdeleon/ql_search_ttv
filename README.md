@@ -193,15 +193,17 @@ At 3,000 ppm, both three-day constant-period draws are complete on all 40 hosts.
 
 `results/blend_checks.csv` covers the 16 reviewed signals. CTOI-238235254.01, CTOI-238611475.01 and CTOI-298292983.01 have difference-image centroids more than one TESS pixel (21") from the target. The images cannot separate the 3.6" neighbor of TOI-6705.01. Odd/even errors assume white noise and overstate the significance on variable stars (the confirmed planet TOI-1227 b scores 7.6 sigma). A centroid offset above 21" or a secondary eclipse above 3 sigma now blocks a signal from the ranking. These two thresholds were set after the first results were seen; they can only remove candidates.
 
-### Not done
+### Remaining work
 
-- Transit search of the remaining cluster members: 6,523 young stars with 2-minute data beyond the pilot, members with only full-frame-image data, and members of 100 Myr or older.
-- The injection search is a plain TLS run with one fixed detrending window, not the full Quicklook retry chain, and timing was not repeated at the recovered ephemeris.
-- Controls are matched on depth, magnitude and period, not on sector coverage or variability.
-- An independent human check of the two verdicts in `data/inspection_log.csv`.
-- Published mid-time comparisons for TOI-2202 b and WASP-148 b: a brief search found no published times overlapping the 2025 and 2024 data.
-- TOI-6109, AU Mic, DS Tuc, HIP 67522 and V1298 Tau are absent from the UCC 260615 members, so they are not in the discovery sample.
-- Flares and spot crossings are not flagged automatically, and the novelty search covered titles and abstracts only.
+| Task | Verified progress and remaining work |
+| --- | --- |
+| Blind coverage | Complete the two-minute search across 10,200 eligible hosts and the full-frame search across 90,206 Gaia sources. [Two-minute coverage](results/discovery_coverage/stitched_coverage_by_age.csv) · [Full-frame outcomes](results/ffi_search/README.md) |
+| Calibration | Native Quicklook now times the orbit selected by its blind search. Finish the 1,440 seeded trials and the single-sector false-alarm simulations. [Injection results](results/stitched_calibration/README.md) · [False-alarm decisions](results/sector_gp/deep_null/README.md) |
+| Matched controls | Measured sector count and variability enter the matching alongside depth, magnitude and period. Complete the blind fits on the 407 matched control hosts and assess the remaining coverage differences. [Matching quality](results/observed_controls/README.md) · [Search outcomes](benchmarks/matched_controls/README.md) |
+| Published timings | The reference inventory covers 519/550 benchmark planets. Independent timings are still needed for three of five WASP-148 b gallery transits and all five TOI-2202 b gallery transits. [Missing references](results/benchmark_references/README.md) · [WASP-148 b comparisons](results/benchmark_references/wasp148_varastro_comparison.csv) |
+| Human vetting | Independent human verdicts remain pending for both young leads after automated activity checks and literature searches. [CTOI-238611475.01 panels](results/figures/CTOI-238611475.01_transits.pdf) · [TOI-6705.01 panels](results/figures/TOI-6705.01_transits.pdf) · [Activity checks](results/activity_review/README.md) · [Novelty log](data/novelty_log.csv) |
+
+The frozen UCC 260615 membership selection excludes TOI-6109, AU Mic, DS Tuc, HIP 67522 and V1298 Tau from the discovery sample.
 
 ## Run Quicklook on the benchmarks
 
