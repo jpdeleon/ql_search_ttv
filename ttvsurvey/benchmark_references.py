@@ -120,6 +120,14 @@ def write_report(out, table):
                   "published and survey times, their differences, and the observing instruments. "
                   "The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) "
                   "reports detection rates and links to the fits and figures.", "",
+                  'For TOI-125 b and c, the quarter-period matching window pairs 13 and 8 survey timings '
+                  'with the same orbital cycle in [Naponiello et al. Table A.1](https://arxiv.org/pdf/2612.02068#page=12). '
+                  'Only 11 and 6, respectively, fall within half the catalog transit duration of the designated planet. '
+                  'Two sector 68 survey times labeled b fall 5.2 and 7.6 minutes before published transits of c and d. '
+                  'The sector 69 survey time labeled c falls 1.0 minute after a published transit of d. '
+                  'The remaining discrepant sector 95 timing falls 1.41 days from the nearest tabulated event of any '
+                  'of the four planets. The [per-epoch differences](local_published_agol_comparison.csv) retain the '
+                  'survey labels so these discrepancies remain visible.', "",
                   'For TOI-1246 b and c, Turtelboom et al. section 4.1 includes transit midpoints in the '
                   'four-planet fit. Figure 5 shows folded light curves. The event-by-event residuals in '
                   'section 4.2 and Figure 6 cover d and e. We found no tabulated times with individual '
