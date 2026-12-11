@@ -1,0 +1,65 @@
+{
+  "tic_id": "259230140",
+  "original_fit": "trial_04.json",
+  "rotation_source": "no_injection/blind.json",
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "method": "Repeated the full cached injection search with TessQuickLook._rotation_period returning the uninjected vetting rotation period in days.",
+  "compared_fields": [
+    "amplitude_min",
+    "baseline_days",
+    "cadence_s",
+    "depth",
+    "draw",
+    "found_period",
+    "grid_period_count",
+    "grid_period_max",
+    "grid_period_min",
+    "injected_duration_days",
+    "injected_period_power",
+    "injected_t0",
+    "injection_timing",
+    "masked_cadences",
+    "modulation_phase_rad",
+    "n_timed",
+    "period",
+    "period_class",
+    "pipeline",
+    "products",
+    "quicklook_args",
+    "quicklook_revision",
+    "raw_detected",
+    "robust_p",
+    "sde",
+    "sectors",
+    "status",
+    "super_period",
+    "tic_id",
+    "timed_epochs",
+    "timing_period",
+    "timing_period_class",
+    "timing_source",
+    "timing_t0",
+    "tls_duration_days",
+    "tls_t0",
+    "ttv_low_snr",
+    "ttv_period_match",
+    "ttv_rotation_alias",
+    "ttv_spot_crossing",
+    "vetted",
+    "vetting_rotation_period_days"
+  ],
+  "differences": {
+    "vetting_rotation_period_days": {
+      "native": 1.5025716680903525,
+      "replay": 4.829743068819208
+    },
+    "ttv_rotation_alias": {
+      "native": true,
+      "replay": false
+    },
+    "vetted": {
+      "native": false,
+      "replay": true
+    }
+  }
+}
