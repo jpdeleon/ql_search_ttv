@@ -36,6 +36,8 @@ Agol & Fabrycky review transit timing and duration variations ([arXiv:1706.09849
 
 On 2026-12-03, 58 of the 63 systems resolved to 146 transiting planets or candidates (145 in NExScI, one TOI candidate for TOI-5404). GJ 876, KOI-120, KOI-1822, PSR B1257+12 and PTFO 8-8695 have no transiting planet to time in those tables. `python -m ttvsurvey agol` writes the resolved list to `results/agol2025_planets.csv` and times each planet.
 
+The review calls one target TOI-5404b, but the cited timing study measured TOI-4504 c. The frozen run used TOI-5404.01, which has no archive TTV flag. In a separate test on TOI-4504 c, the biweight fit matched 0/9 covered published midpoints with the two-duration search window and 7/9 with eight durations. The seven matches had a median absolute timing difference of 1.83 minutes. The wider window was chosen after examining this planet’s published excursions. [Target identification](results/benchmark_references/README.md) · [Paired fits and timing comparison](benchmarks/toi4504_quicklook/README.md#timing-window-sensitivity)
+
 ## Run the survey pipeline
 
 The `ttvsurvey` package runs the workflow. Install it into a virtual environment that has Quicklook, then run the steps in order. Parallel steps default to 30 workers at niceness 18, with one library thread per process. On a shared server, prefix each command with `scripts/limits.sh N`, which also pins the job to N CPUs (at most 30), and pass `--workers N`. Timing steps first download with at most 4 concurrent requests, backing off on HTTP 429 or 5xx; their worker processes then read only the cache.
