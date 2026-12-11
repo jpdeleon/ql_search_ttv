@@ -1,22 +1,22 @@
 # Matched two-minute SPOC controls
 
-Partial as of 2026-12-11 11:17 UTC. Native Quicklook completed 24/407 control hosts. 0 failed and 383 are pending. The input manifest lists 2,880/2,880 sector products.
+Partial as of 2026-12-11 11:20 UTC. Native Quicklook completed 25/407 control hosts. 0 failed and 382 are pending. The input manifest lists 2,880/2,880 sector products.
 
-Quicklook timed transits on 16/24 completed hosts. Raw TTV flags occurred on 1/24 and vetted flags on 1/24.
+Quicklook timed transits on 17/25 completed hosts. Raw TTV flags occurred on 1/25 and vetted flags on 1/25.
 
-Completed hosts cover 28/474 matched planet rows. 9 match the catalog orbit within 1% and 1 match an orbital alias.
+Completed hosts cover 29/474 matched planet rows. 10 match the catalog orbit within 1% and 1 match an orbital alias.
 
 Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. Each blind search uses `ql run --ttv-search` on all available two-minute SPOC sectors for the control host. [Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) · [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)
 
 Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch controls-report`.
 
-On 4/28 completed planet rows, the blind peak missed the designated orbit and matched a different cataloged planet on the same TIC within 1%. A companion match is recorded separately in the planet outcomes. [Orbits on all control hosts](catalog_orbits.csv) come from the 2026-12-03 NExScI transiting-planet snapshot.
+On 4/29 completed planet rows, the blind peak missed the designated orbit and matched a different cataloged planet on the same TIC within 1%. A companion match is recorded separately in the planet outcomes. [Orbits on all control hosts](catalog_orbits.csv) come from the 2026-12-03 NExScI transiting-planet snapshot.
 
 | Sectors per host | Planned hosts | Completed hosts | Vetted flags on completed hosts |
 | --- | ---: | ---: | ---: |
 | 1 | 5 | 5 | 0 |
 | 2 | 79 | 13 | 1 |
-| 3 or more | 323 | 6 | 0 |
+| 3 or more | 323 | 7 | 0 |
 
 The single-sector subset has 5/5 completed hosts. 3/5 completed planet rows match the catalog period.
 
@@ -30,6 +30,7 @@ The single-sector subset has 5/5 completed hosts. 3/5 completed planet rows matc
 | [173090902](TIC173090902/blind.json) | 4 | [river](TIC173090902/blind_river.png) · [ttv](TIC173090902/blind_ttv.png) · [ttv_transits](TIC173090902/blind_ttv_transits.png) |
 | [173103335](TIC173103335/blind.json) | 7 | [river](TIC173103335/blind_river.png) · [ttv](TIC173103335/blind_ttv.png) · [ttv_transits](TIC173103335/blind_ttv_transits.png) |
 | [175265494](TIC175265494/blind.json) | 0 | [tls](TIC175265494/blind_tls.png) |
+| [18310799](TIC18310799/blind.json) | 4 | [river](TIC18310799/blind_river.png) · [ttv](TIC18310799/blind_ttv.png) · [ttv_transits](TIC18310799/blind_ttv_transits.png) |
 | [195193025](TIC195193025/blind.json) | 0 | [tls](TIC195193025/blind_tls.png) |
 | [291090078](TIC291090078/blind.json) | 3 | [river](TIC291090078/blind_river.png) · [ttv](TIC291090078/blind_ttv.png) · [ttv_transits](TIC291090078/blind_ttv_transits.png) |
 | [308073360](TIC308073360/blind.json) | 5 | [river](TIC308073360/blind_river.png) · [ttv](TIC308073360/blind_ttv.png) · [ttv_transits](TIC308073360/blind_ttv_transits.png) |

@@ -1,0 +1,83 @@
+{
+  "tic_id": "18310799",
+  "sectors": [
+    44,
+    70,
+    71
+  ],
+  "products": [
+    "tess2021284114741-s0044-0000000018310799-0215-s_lc.fits",
+    "tess2023263165758-s0070-0000000018310799-0265-s_lc.fits",
+    "tess2023289093419-s0071-0000000018310799-0266-s_lc.fits"
+  ],
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC18310799",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png",
+    "blind_ttv.png",
+    "blind_ttv_transits.png"
+  ],
+  "grid_period_min": 0.6016122135238592,
+  "grid_period_max": 743.5173573328038,
+  "grid_period_count": 97005,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 6.438160974644686,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": false,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 2508.8054949308557,
+      "tc_err_days": 0.0031179952265098813,
+      "snr": 14.709309019568412
+    },
+    {
+      "epoch": 41,
+      "tc_btjd": 3218.4040839806307,
+      "tc_err_days": 0.0035908877605201157,
+      "snr": 12.248213951843773
+    },
+    {
+      "epoch": 42,
+      "tc_btjd": 3235.7040866414063,
+      "tc_err_days": 0.00271558788553975,
+      "snr": 14.988005235044337
+    },
+    {
+      "epoch": 43,
+      "tc_btjd": 3253.026726934555,
+      "tc_err_days": 0.0026424609686495734,
+      "snr": 19.806584996156037
+    }
+  ],
+  "found_period": 17.307630827972694,
+  "sde": 19.474368146172868,
+  "tls_t0": 2508.792259806582,
+  "tls_duration_days": 0.15130324901079595,
+  "timing_source": "tls",
+  "timing_period": 17.307630827972694,
+  "timing_t0": 2508.792259806582,
+  "n_timed": 4,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": 0.07929181148649367,
+  "status": "ok"
+}
