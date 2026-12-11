@@ -66,6 +66,8 @@ def trial_specs(start: float, rng: np.random.Generator):
         meta = {
             "period": period, "depth": depth, "amplitude_min": minutes,
             "draw": draw, "super_period": spec.super_period,
+            "injected_t0": spec.t0, "injected_duration_days": spec.duration,
+            "modulation_phase_rad": spec.phase,
         }
         yield meta, spec
 

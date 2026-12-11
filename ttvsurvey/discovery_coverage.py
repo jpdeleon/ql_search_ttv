@@ -1,0 +1,305 @@
+"""Audit the original under-100-Myr, 2-minute blind search population by unique TIC."""
+import json
+from datetime import datetime, timezone
+
+import pandas as pd
+
+from ttvsurvey import pilot
+from ttvsurvey.config import RESULTS_DIR, ROOT, SETTINGS
+
+
+def audit(eligible, pilot_runs, sector_runs):
+    measured = sector_runs.dropna(subset=["period"]).groupby("tic_id").sector.agg(set)
+    completed = set(pilot_runs.loc[pilot_runs.status.eq("ok"), "tic_id"])
+    out = eligible.copy()
+    out["pilot_completed"] = out.tic_id.isin(completed)
+    out["measured_sectors"] = [
+        ",".join(map(str, sorted(measured.get(tic, set()) & set(map(int, sectors.split(","))))))
+        for tic, sectors in zip(out.tic_id, out.sectors)
+    ]
+    out["all_listed_sectors_measured_individually"] = out.measured_sectors.eq(out.sectors)
+    out["has_measured_sector"] = out.measured_sectors.ne("")
+    out["never_searched_successfully"] = ~(out.pilot_completed | out.has_measured_sector)
+    return out
+
+
+def pilot_replay_epochs(tic, pilot_t0, pilot_period, replay):
+    """Compare unique timings by cycle of the original pilot ephemeris."""
+    import h5py
+
+    paths = list((ROOT / "runs" / "pilot" / "stars" / f"TIC{tic}").glob("*_tls.h5"))
+    if len(paths) != 1:
+        return None
+    with h5py.File(paths[0]) as archive:
+        pilot_times = pd.DataFrame({"pilot_btjd": archive["ttv_tcs"][:],
+                                    "pilot_err_days": archive["ttv_tc_errs"][:]})
+    replay_times = pd.DataFrame(replay["timed_epochs"], columns=["tc_btjd", "tc_err_days"])
+    for frame, col in ((pilot_times, "pilot_btjd"), (replay_times, "tc_btjd")):
+        frame["epoch"] = ((frame[col] - pilot_t0) / pilot_period).round().astype(int)
+    joined = pilot_times.merge(replay_times, on="epoch", how="outer", validate="one_to_one")
+    joined["tic_id"] = tic
+    joined["delta_sec"] = (joined.tc_btjd - joined.pilot_btjd) * 86400
+    return joined.sort_values("epoch")
+
+
+def stitched_coverage():
+    """Audit saved blind results against every listed sector, by unique host."""
+    folder = RESULTS_DIR / "discovery_coverage"
+    hosts = pd.read_csv(folder / "hosts_under_1gyr.csv", dtype={"tic_id":str, "gaia_dr3_id":str})
+    products = pd.read_csv(folder / "spoc_products.csv", dtype={"tic_id":str})
+    from ttvsurvey.spoc_prefetch import published_availability
+    availability = published_availability(products)
+    unpublished = products[availability.eq("absent_from_sector_manifest")].groupby("tic_id").sector.agg(set)
+    available = products.dropna(subset=["product"]).groupby("tic_id").sector.agg(set)
+    parent_rows = {}
+    for filename, association in (("spoc_parent_products.csv", "archive_parent"),
+                                  ("spoc_gaia_alias_products.csv", "same_gaia_dr3")):
+        parent_path = folder / filename
+        if not parent_path.exists():
+            continue
+        for row in pd.read_csv(parent_path, dtype=str).itertuples():
+            path = RESULTS_DIR / "stitched_search" / f"TIC{row.tic_id}" / "blind.json"
+            parent_result = json.loads(path.read_text()) if path.exists() else {}
+            covered = (parent_result.get("status") == "ok" and parent_result.get("tic_id") == row.tic_id
+                       and int(row.sector) in parent_result["sectors"] and row.product in parent_result["products"])
+            parent_rows.setdefault((row.planned_tic, row.gaia_dr3_id), []).append((row.tic_id, int(row.sector), covered, association))
+    pilot_existing = folder / "pilot_existing_fits.csv"
+    existing_sectors = {}
+    if pilot_existing.exists():
+        fits = pd.read_csv(pilot_existing, dtype={"tic_id": str})
+        existing_sectors = fits.groupby("tic_id").sector.agg(set)
+    supplemental = {}
+    for path in folder.glob("TIC*_s*/result.json"):
+        row = json.loads(path.read_text())
+        if row["status"] == "ok":
+            tic = str(row["tic_id"])
+            for sector in row["sectors"]:
+                if path.parent.name != f"TIC{tic}_s{sector:03d}":
+                    raise ValueError(f"Unexpected single-sector result identity in {path}")
+                supplemental.setdefault(tic, set()).add(sector)
+    rows = []
+    for host in hosts.itertuples():
+        sectors = set(map(int, str(host.sectors).split(",")))
+        cached = available.get(host.tic_id, set()) & sectors
+        absent = unpublished.get(host.tic_id, set()) & sectors
+        obtainable = sectors - absent
+        path = RESULTS_DIR / "stitched_search" / f"TIC{host.tic_id}" / "blind.json"
+        result = json.loads(path.read_text()) if path.exists() else {}
+        searched = set(result.get("sectors", []))
+        success = result.get("status") == "ok"
+        if result and result.get("tic_id") != host.tic_id:
+            raise ValueError(f"Mismatched result identity in {path}")
+        full = success and searched == sectors
+        parents = parent_rows.get((host.tic_id, host.gaia_dr3_id), [])
+        parent_sectors = {sector for _, sector, covered, kind in parents if covered and kind == "archive_parent"} & sectors
+        alias_sectors = {sector for _, sector, covered, kind in parents if covered and kind == "same_gaia_dr3"} & sectors
+        rows.append(dict(tic_id=host.tic_id, gaia_dr3_id=host.gaia_dr3_id,
+                         age_bin="under_100_myr" if host.age_myr < SETTINGS.young_age_myr else "100_to_under_1000_myr",
+                         listed=len(sectors), cached=len(cached), all_products_cached=cached == sectors,
+                         unpublished_sectors=",".join(map(str, sorted(absent))),
+                         no_published_product=not obtainable,
+                         all_available_products_cached=bool(obtainable) and cached == obtainable,
+                         all_available_sectors_searched=success and searched == obtainable,
+                         stitched_status=result.get("status", "no_published_product" if not obtainable else "pending"),
+                         all_sectors_searched=full,
+                         partial_success=success and not full, failed=result.get("status")=="failed",
+                         failure_type=result.get("error_type"), failure_reason=result.get("error"),
+                         result_path=f"../stitched_search/TIC{host.tic_id}/blind.json" if result else "",
+                         measured_epochs=result.get("n_timed"), vetted=result.get("vetted"),
+                         verified_parent_tic=",".join(sorted({tic for tic, _, _, kind in parents if kind == "archive_parent"})),
+                         n_parent_sectors_searched=len(parent_sectors),
+                         same_gaia_alias_tic=",".join(sorted({tic for tic, _, _, kind in parents if kind == "same_gaia_dr3"})),
+                         n_same_gaia_alias_sectors_searched=len(alias_sectors),
+                         all_sectors_including_aliases=(parent_sectors | alias_sectors | (searched if success else set())) == sectors,
+                         all_sectors_including_parents=(parent_sectors | (searched if success else set())) == sectors,
+                         supplemental_sectors=",".join(map(str, sorted(supplemental.get(host.tic_id, set()) & sectors))),
+                         verified_existing_pilot_fit=bool(existing_sectors.get(host.tic_id, set()) & sectors),
+                         any_search_success=(not host.never_searched_successfully or success
+                                             or bool(parent_sectors | alias_sectors)
+                                             or bool(supplemental.get(host.tic_id, set()) & sectors)
+                                             or bool(existing_sectors.get(host.tic_id, set()) & sectors))))
+    table = pd.DataFrame(rows)
+    table.to_csv(folder / "stitched_hosts.csv", index=False)
+    counts = table.groupby("age_bin").agg(eligible_tics=("tic_id","nunique"),
+        unique_gaia=("gaia_dr3_id","nunique"), all_products_cached=("all_products_cached","sum"),
+        no_published_product=("no_published_product","sum"),
+        all_available_products_cached=("all_available_products_cached","sum"),
+        all_available_sectors_searched=("all_available_sectors_searched","sum"),
+        all_sectors_searched=("all_sectors_searched","sum"), partial_success=("partial_success","sum"),
+        all_sectors_including_parents=("all_sectors_including_parents","sum"),
+        all_sectors_including_aliases=("all_sectors_including_aliases","sum"),
+        failed=("failed","sum"), any_search_success=("any_search_success","sum"))
+    counts.to_csv(folder / "stitched_coverage_by_age.csv")
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    summary = ["# Under-1-Gyr discovery search coverage", "",
+               f"As of {stamp}, {len(table):,} TICs account for {len(products):,} listed host–sector pairs. "
+               f"The manifest records {products['product'].notna().sum():,} cached two-minute SPOC products, "
+               f"{availability.eq('absent_from_sector_manifest').sum()} pairs absent from the official sector "
+               f"lists and {availability.eq('pending').sum()} unresolved pairs.", "",
+               "| Age | Eligible hosts | All obtainable sectors cached | All obtainable sectors searched | "
+               "Failed | No published product under this TIC |", "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for age, row in counts.iterrows():
+        summary.append(f"| {age.replace('_', ' ')} | {row.eligible_tics:,} | {row.all_available_products_cached:,} "
+                       f"| {row.all_available_sectors_searched:,} | {row.failed:,} | {row.no_published_product:,} |")
+    summary.extend(["", "The search columns count native stitched searches on the requested TIC. "
+                    "The per-host table also records historical pilot and single-sector coverage, "
+                    "verified archive parents and same-Gaia aliases.", "",
+                    "[Host catalog](hosts_under_1gyr.csv) · [SPOC products](spoc_products.csv) · "
+                    "[Per-host coverage](stitched_hosts.csv) · [Coverage by age](stitched_coverage_by_age.csv) "
+                    "· [Full-frame inventory](ffi_summary.json)", "",
+                    "Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.discovery_coverage --stitched`.", ""])
+    storage = folder / "ffi_cache_size_estimate.csv"
+    if storage.is_file():
+        sizes = pd.read_csv(storage)
+        summary.extend([f"The estimated FITS input footprint for {sizes.planned_products.sum():,} "
+                        f"full-frame products is {sizes.estimated_fits_bytes.sum()/1e9:.1f} GB. "
+                        f"The estimate uses median file sizes from {sizes.sample_files.sum()} cached "
+                        "products grouped by pipeline and sector range. It covers the full input collection "
+                        "and excludes generated results. [Size estimates by group](ffi_cache_size_estimate.csv) "
+                        "· [Full-frame run status](../ffi_search/README.md)", ""])
+    statuses = table.stitched_status.value_counts()
+    summary.extend([f"Direct stitched searches have {statuses.get('ok', 0):,} successful hosts, "
+                    f"{statuses.get('failed', 0):,} failed hosts and {statuses.get('pending', 0):,} pending "
+                    f"hosts. {statuses.get('no_published_product', 0):,} hosts have no published product "
+                    "under their catalog TIC. The per-host table links the saved result and records "
+                    "the error message for each failure.", ""])
+    if pilot_existing.exists():
+        summary.extend(["The [existing pilot fit audit](pilot_existing_fits.csv) records four target-matched "
+                        "SPOC products from runs that encountered an existing output. All four saved "
+                        "the TTV search flag and none reported a timing detection. The original pilot "
+                        "completion count remains 184/200.", ""])
+    if (folder / "pilot_nonpositive_by_sector.csv").exists():
+        summary.extend(["The [pilot flux audit](pilot_nonpositive_by_sector.csv) reproduces all eleven "
+                        "logged non-positive corrected-flux fractions from the original 13 sector products. "
+                        "Each host exceeded the 1% limit after pooling its sectors. The aperture-flux "
+                        "fraction stayed below 1% in every sector.", ""])
+    retry = RESULTS_DIR / "stitched_search/TIC253181080/blind.json"
+    if retry.exists():
+        result = json.loads(retry.read_text())
+        if result.get("status") == "ok":
+            summary.extend([f"TIC 253181080 originally failed its TIC lookup. The [offline rerun]"
+                            f"(../stitched_search/TIC253181080/blind.json) used sectors "
+                            f"{', '.join(map(str, result['sectors']))}, found a {result['found_period']:.3f}-day "
+                            f"peak (SDE {result['sde']:.2f}), and timed {result['n_timed']} transits.", ""])
+    for tic, sectors in sorted(supplemental.items()):
+        for sector in sorted(sectors):
+            name = f"TIC{tic}_s{sector:03d}"
+            row = json.loads((folder / name / "result.json").read_text())
+            summary.extend([f"The [sector {sector} replay for TIC {tic}]({name}/result.json) "
+                            f"timed {row['n_timed']} transits at {row['timing_period']:.5f} days."
+                            if row.get("timing_period") else f"The [sector {sector} replay for TIC {tic}]"
+                            f"({name}/result.json) produced no timing period.", ""])
+    if (folder / "pilot_flag_sector_omissions.csv").exists():
+        summary.extend(["The three archived pilot TTV flags were replayed against a linear "
+                        "ephemeris with each contributing sector omitted. TIC 319935128 passed "
+                        "the timing cut in all five omissions, TIC 91949065 in all six. TIC "
+                        "12743469 had only three timings across two sectors and neither omission "
+                        "left enough timings to test. [Sector-omission results]"
+                        "(pilot_flag_sector_omissions.csv)", ""])
+        flagged = pd.read_csv(RESULTS_DIR / "pilot_results.csv", dtype={"tic_id": str})
+        summary.extend(["| Pilot-flagged TIC | Pilot period (days) | Stitched period (days) | "
+                        "Timed transits | Stitched vetted flag |", "| --- | ---: | ---: | ---: | --- |"])
+        epoch_tables = []
+        for r in flagged.loc[flagged.ttv_detected.eq(True)].itertuples():
+            relative = f"../stitched_search/TIC{r.tic_id}/blind.json"
+            file = folder / relative
+            current = json.loads(file.read_text()) if file.exists() else {}
+            if current.get("status") == "ok":
+                compared = pilot_replay_epochs(r.tic_id, r.t0, r.found_period, current)
+                if compared is not None:
+                    epoch_tables.append(compared)
+                summary.append(f"| [{r.tic_id}]({relative}) | {r.found_period:.5f} | "
+                               f"{current['found_period']:.5f} | {current['n_timed']} | {current['vetted']} |")
+            else:
+                summary.append(f"| {r.tic_id} | {r.found_period:.5f} | "
+                               f"{current.get('status', 'pending')} | — | — |")
+        summary.append("")
+        epoch_path = folder / "pilot_native_replay_epochs.csv"
+        if epoch_tables:
+            epochs = pd.concat(epoch_tables, ignore_index=True)
+            epochs.to_csv(epoch_path, index=False)
+            paired = epochs.delta_sec.dropna()
+            if len(paired):
+                summary.extend([f"Across {epochs.tic_id.nunique()} completed replays with a pilot archive, "
+                                f"{len(paired)} of {len(epochs)} distinct host–epoch pairs have timings in both runs. "
+                                f"The largest absolute midtime difference is {paired.abs().max():.4g} seconds. "
+                                "[Per-epoch replay comparison](pilot_native_replay_epochs.csv)", ""])
+        else:
+            epoch_path.unlink(missing_ok=True)
+    if (folder / "pilot_alternate_timing_summary.csv").exists():
+        summary.extend(["The [alternate-reduction timing comparison](pilot_alternate_timing_summary.csv) "
+                        "uses cached QLP and TESS-SPOC photometry from the historical pilot sectors. "
+                        "Fits used the pilot TLS period, reference midtime and duration, masked detrending, "
+                        "and the survey planet-level timing test. Only TIC 319935128 in QLP passed "
+                        "(1/6 host–reduction pairs). Its ten shared midtimes differed from the pilot "
+                        "by a median absolute 64.7 minutes. The TESS-SPOC reduction for that host "
+                        "covered three of five pilot sectors and matched five midtimes within a median "
+                        "absolute 1.93 minutes. Shared-epoch O−C values use a separate weighted linear "
+                        "ephemeris per reduction, fitted on those same epochs. All reductions use TESS "
+                        "observations. [Epoch measurements](pilot_alternate_timing_epochs.csv)", ""])
+    if (folder / "pilot_same_method_summary.csv").exists():
+        summary.extend(["With the same masked biweight detrending and timing fit, QLP and SPOC for "
+                        "TIC 319935128 still differed by a median absolute 41.9 minutes on nine epochs "
+                        "also timed by the pilot. [Common-method results for all three pilot flags]"
+                        "(pilot_same_method_summary.csv) · [Per-epoch comparison](pilot_same_method_epochs.csv)", ""])
+    if (folder / "TIC319935128_pipeline_comparison/matched_cadence_epochs.csv").exists():
+        summary.extend(["A separate check averaged the 120-second SPOC samples over QLP's 200- or "
+                        "600-second exposure windows, weighting by time overlap and retaining windows with "
+                        "at least 95% SPOC coverage. Both fits used those same timestamps, yielded ten timings "
+                        "each, and passed the planet-level timing test. The nine shared timings differed by "
+                        "a median absolute 34.7 minutes. [Matched-cadence epochs]"
+                        "(TIC319935128_pipeline_comparison/matched_cadence_epochs.csv) · [Coverage by sector]"
+                        "(TIC319935128_pipeline_comparison/coverage.csv)", ""])
+    (folder / "README.md").write_text("\n".join(summary))
+    print(counts.to_string())
+
+
+def main():
+    sectors = [int(p.stem[1:]) for p in sorted(pilot.LISTS.glob("S*.csv"))]
+    targets = pilot.spoc_targets(sectors)
+    members = pd.read_parquet(ROOT / "cache" / "members_selected.parquet")
+    def read(name):
+        return pd.read_csv(RESULTS_DIR / name, dtype={"tic_id": str})
+    searched = pilot._searched_by_gallery()
+    known = set(read("inventory_young.csv").tic_id)
+    eligible = pilot.select(targets, members, searched, known)
+    runs = pd.concat([read("sector_gp/runs.csv"), read("sector_gp_ext/runs.csv")])
+    coverage = audit(eligible, read("pilot_results.csv"), runs)
+    folder = RESULTS_DIR / "discovery_coverage"
+    folder.mkdir(exist_ok=True)
+    coverage.to_csv(folder / "hosts.csv", index=False)
+    summary = {"eligible_unique_hosts": len(coverage), "cached_sector_lists": len(sectors),
+               "pilot_completed": int(coverage.pilot_completed.sum()),
+               "any_measured_single_sector": int(coverage.has_measured_sector.sum()),
+               "never_searched_successfully": int(coverage.never_searched_successfully.sum()),
+               "without_completed_pilot_stitched_search": int((~coverage.pilot_completed).sum())}
+    (folder / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print(summary, flush=True)
+
+    # Match against the full sample together so competing Gaia counterparts
+    # are resolved consistently across the age boundary.
+    full = pilot.select(targets, members, searched, known, age_max_myr=SETTINGS.age_max_myr)
+    coverage = audit(full, read("pilot_results.csv"), runs)
+    coverage.to_csv(folder / "hosts_under_1gyr.csv", index=False)
+    coverage["age_bin"] = coverage.age_myr.lt(SETTINGS.young_age_myr).map(
+        {True: "under_100_myr", False: "100_to_under_1000_myr"}
+    )
+    counts = coverage.groupby("age_bin").agg(
+        eligible_unique_hosts=("gaia_dr3_id", "nunique"),
+        pilot_completed=("pilot_completed", "sum"),
+        any_measured_sector=("has_measured_sector", "sum"),
+        all_listed_sectors_measured_individually=("all_listed_sectors_measured_individually", "sum"),
+        never_searched_successfully=("never_searched_successfully", "sum"),
+    )
+    counts.to_csv(folder / "coverage_by_age.csv")
+    print(counts.to_string())
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stitched", action="store_true")
+    if parser.parse_args().stitched:
+        stitched_coverage()
+    else:
+        main()

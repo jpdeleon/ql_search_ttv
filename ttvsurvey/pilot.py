@@ -73,10 +73,11 @@ def spoc_targets(sectors=SECTORS, cache: Path = LISTS) -> pd.DataFrame:
 
 
 def select(
-    targets: pd.DataFrame, members: pd.DataFrame, searched_gaia: set, known_tics: set
+    targets: pd.DataFrame, members: pd.DataFrame, searched_gaia: set, known_tics: set,
+    *, age_max_myr: float = SETTINGS.young_age_myr,
 ) -> pd.DataFrame:
-    """Members below the young age limit that have 2-minute data and no search yet."""
-    young = members[members.age_myr < SETTINGS.young_age_myr].sort_values(
+    """Crossmatch eligible members below the age ceiling to 2-minute targets."""
+    young = members[members.age_myr < age_max_myr].sort_values(
         "probability", ascending=False
     )
     young = young.drop_duplicates("gaia_dr3_id")
