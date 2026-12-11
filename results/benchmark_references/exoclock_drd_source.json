@@ -1,0 +1,12 @@
+{
+  "release": "https://doi.org/10.17605/OSF.IO/WPJTN",
+  "file": "https://osf.io/download/xag2w/",
+  "sha256": "c108ab9376454ccf23ae4f3df270bf2122f79e850c7a750c5bdfd15bf9bea360",
+  "matched_planets": 61,
+  "published_fits": 4591,
+  "fitted_time_standard": "BJD_TDB",
+  "same_cycle_window": "P/4",
+  "agol_measurement_pairs": 439,
+  "agol_ground_pairs": 10,
+  "gallery_measurement_pairs": 0
+}

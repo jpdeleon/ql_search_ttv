@@ -1,0 +1,11 @@
+planet,epoch,gallery_bjd_tdb,gallery_date,gallery_duration_h,exofop_series_in_catalog,nearby_series,catalog_url,status,telescope,tag,ground_frames,first_ground_bjd,last_ground_bjd,minutes_from_last_frame_to_gallery_ingress,notes_url,photometry_url
+TOI-2202 b,108,2460864.6412329283,2025-07-08,3.676901298170392,53,0,https://exofop.ipac.caltech.edu/tess/target.php?id=358107516&json,no time series listed within one calendar day,,,,,,,,
+TOI-2202 b,109,2460876.564013133,2025-07-20,3.565646682755192,53,0,https://exofop.ipac.caltech.edu/tess/target.php?id=358107516&json,no time series listed within one calendar day,,,,,,,,
+TOI-2202 b,111,2460900.4012162806,2025-08-12,3.469570252996629,53,1,https://exofop.ipac.caltech.edu/tess/target.php?id=358107516&json,observer reports no measured midpoint,LCO-SSO-0m35 (0.35 m),457210,40.0,2460900.15351666,2460900.288054261,58.86620119214058,https://exofop.ipac.caltech.edu/tess/get_file.php?id=1063589,https://exofop.ipac.caltech.edu/tess/get_file.php?id=1063588
+TOI-2202 b,112,2460912.3203383563,2025-08-24,3.541520870927682,53,0,https://exofop.ipac.caltech.edu/tess/target.php?id=358107516&json,no time series listed within one calendar day,,,,,,,,
+TOI-2202 b,113,2460924.235243313,2025-09-05,3.604766358586891,53,0,https://exofop.ipac.caltech.edu/tess/target.php?id=358107516&json,no time series listed within one calendar day,,,,,,,,
+WASP-148 b,282,2460440.1824831823,2024-05-09,2.874648801042744,0,0,https://exofop.ipac.caltech.edu/tess/target.php?id=115524421&json,no time series listed within one calendar day,,,,,,,,
+WASP-148 b,283,2460448.9890958145,2024-05-18,2.9082529310817327,0,0,https://exofop.ipac.caltech.edu/tess/target.php?id=115524421&json,no time series listed within one calendar day,,,,,,,,
+WASP-148 b,284,2460457.7900948026,2024-05-27,2.8973951630742487,0,0,https://exofop.ipac.caltech.edu/tess/target.php?id=115524421&json,no time series listed within one calendar day,,,,,,,,
+WASP-148 b,285,2460466.591194269,2024-06-05,2.8191281460141075,0,0,https://exofop.ipac.caltech.edu/tess/target.php?id=115524421&json,no time series listed within one calendar day,,,,,,,,
+WASP-148 b,286,2460475.391435288,2024-06-13,2.8446797906682546,0,0,https://exofop.ipac.caltech.edu/tess/target.php?id=115524421&json,no time series listed within one calendar day,,,,,,,,
