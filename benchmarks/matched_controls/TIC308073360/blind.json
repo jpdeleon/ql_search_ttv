@@ -1,0 +1,89 @@
+{
+  "tic_id": "308073360",
+  "sectors": [
+    45,
+    46,
+    48
+  ],
+  "products": [
+    "tess2021310001228-s0045-0000000308073360-0216-s_lc.fits",
+    "tess2021336043614-s0046-0000000308073360-0217-s_lc.fits",
+    "tess2022027120115-s0048-0000000308073360-0219-s_lc.fits"
+  ],
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC308073360",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_river.png",
+    "blind_ttv.png",
+    "blind_ttv_transits.png"
+  ],
+  "grid_period_min": 0.6015837807926063,
+  "grid_period_max": 107.43073343079608,
+  "grid_period_count": 12693,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 2.377612856769557,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": false,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 2530.1567574330466,
+      "tc_err_days": 0.0016885098318741155,
+      "snr": 29.200526762262054
+    },
+    {
+      "epoch": 1,
+      "tc_btjd": 2542.052761398329,
+      "tc_err_days": 0.0016108187197458525,
+      "snr": 29.52976106698293
+    },
+    {
+      "epoch": 2,
+      "tc_btjd": 2553.935274978329,
+      "tc_err_days": 0.0019798170617487494,
+      "snr": 25.428320768697798
+    },
+    {
+      "epoch": 4,
+      "tc_btjd": 2577.7182779654404,
+      "tc_err_days": 0.0019169710705310373,
+      "snr": 25.411163772428413
+    },
+    {
+      "epoch": 7,
+      "tc_btjd": 2613.381534170381,
+      "tc_err_days": 0.0019095494806291322,
+      "snr": 25.604823759466917
+    }
+  ],
+  "found_period": 11.886219204981705,
+  "sde": 30.85642794733714,
+  "tls_t0": 2530.1665997550986,
+  "tls_duration_days": 0.1643579155791261,
+  "timing_source": "tls",
+  "timing_period": 11.886219204981705,
+  "timing_t0": 2530.1665997550986,
+  "n_timed": 5,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": 0.13215940501044948,
+  "status": "ok"
+}
