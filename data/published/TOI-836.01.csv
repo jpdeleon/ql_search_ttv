@@ -1,0 +1,27 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,observation_date,time_standard,reference,source_url
+2458608.36005,0.00190,0.00190,0.00190,TESS-S11,2019-05-04,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2458616.95390,0.00180,0.00180,0.00180,TESS-S11,2019-05-13,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2458625.55216,0.00081,0.00081,0.00081,MEarth-South,2019-05-22,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2458952.15748,0.00178,0.00178,0.00178,LCOGT-SSO,2020-04-12,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2458986.54265,0.00590,0.00590,0.00590,LCOGT-SAAO,2020-05-17,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2458995.13636,0.00081,0.00081,0.00081,CHEOPS,2020-05-25,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459029.51660,0.00169,0.00169,0.00169,CHEOPS,2020-06-29,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459313.18741,0.00388,0.00388,0.00388,LCOGT-SSO,2021-04-08,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459321.78080,0.00132,0.00132,0.00132,NGTS,2021-04-17,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459321.78080,0.00132,0.00132,0.00132,LCOGT-CTIO,2021-04-17,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459338.97174,0.00062,0.00062,0.00062,CHEOPS,2021-05-04,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459390.54269,0.00171,0.00171,0.00171,LCOGT-CTIO,2021-06-25,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459338.97174,0.00200,0.00200,0.00200,TESS-S38,2021-05-04,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459347.56672,0.00190,0.00190,0.00190,TESS-S38,2021-05-13,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459356.16520,0.00190,0.00190,0.00190,TESS-S38,2021-05-21,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459682.77913,0.0015,0.0015,0.0015,LCOGT-CTIO,2022-04-13,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459708.56644,0.0038,0.0038,0.0038,LCOGT-TEID,2022-05-08,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459717.16543,0.0046,0.0046,0.0046,LCOGT-SSO,2022-05-17,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459725.75209,0.0016,0.0016,0.0016,LCOGT-CTIO,2022-05-26,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459734.35401,0.0017,0.0017,0.0017,LCOGT-SAAO,2022-06-03,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459777.33559,0.0011,0.0011,0.0011,LCOGT-SAAO,2022-07-16,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2459992.22771,0.00005,0.00005,0.00005,JWST,2023-02-16,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2460000.82497,0.0012,0.0012,0.0012,LCOGT-CTIO,2023-02-25,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2460404.79970,0.0017,0.0017,0.0017,LCOGT-CTIO,2024-04-04,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2460413.40007,0.0018,0.0018,0.0018,LCOGT-SAAO,2024-04-12,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318
+2460430.58745,0.0020,0.0020,0.0020,LCOGT-SAAO,2024-04-29,BJD_TDB,Zhang et al. (2025) observed times for TOI-836 c,https://arxiv.org/html/2409.08318

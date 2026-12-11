@@ -527,7 +527,7 @@ TOI-7510 c,True,False,data/published/TOI-7510_c.csv,,0,,,0,,0,0,0,0,7,0,True
 TOI-7510 d,True,False,data/published/TOI-7510_d.csv,,0,,,0,,0,0,0,0,4,0,True
 TOI-791 b,True,False,data/published/TOI-791_b.csv,,0,,,0,,0,0,0,0,10,0,True
 TOI-791 c,True,False,data/published/TOI-791_c.csv,,0,,,0,,0,0,0,0,5,0,True
-TOI-836.01,True,False,,,0,,,0,,0,0,0,0,0,0,False
+TOI-836.01,True,False,data/published/TOI-836.01.csv,,0,,,0,,0,0,0,0,26,0,True
 TRAPPIST-1 b,True,True,data/published/TRAPPIST-1_b.csv,https://epw.ipac.caltech.edu/results/targets/trappist-1_b.html,2,2459907.63,2459909.152,0,,0,0,0,0,161,0,True
 TRAPPIST-1 c,True,True,data/published/TRAPPIST-1_c.csv,https://epw.ipac.caltech.edu/results/targets/trappist-1_c.html,1,2459910.439,2459910.439,0,,0,0,0,0,107,0,True
 TRAPPIST-1 d,True,True,data/published/TRAPPIST-1_d.csv,,0,,,0,,0,0,0,0,53,0,True
