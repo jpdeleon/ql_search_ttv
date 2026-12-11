@@ -1,0 +1,5 @@
+tic_id,sector,historical_status,failure,product,exposure_seconds,period_days,sde,n_timed,ttv_search,ttv_detected
+159699058,12,failed,FileExistsError,TIC159699058_s12_pdcsap_sc_tls.h5,120,1.2014226399610912,4.984518491723179,0,True,False
+280159561,91,failed,FileExistsError,TIC280159561_s91_pdcsap_sc_tls.h5,120,2.3790668744842978,7.031836107532525,6,True,False
+34377253,107,failed,FileExistsError,TIC34377253_s107_pdcsap_sc_tls.h5,120,0.60900445466813,6.483431985223366,0,True,False
+440295188,100,failed,FileExistsError,TIC440295188_s100_pdcsap_sc_tls.h5,120,14.689006478379211,6.090079401835513,0,True,False
