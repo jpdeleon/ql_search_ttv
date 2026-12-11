@@ -525,6 +525,15 @@ def control_report():
              "[Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) "
              "· [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)", "",
              "Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch controls-report`.", ""]
+    sectors = hosts.control_tic_id.map(manifest.groupby("tic_id").sector.nunique()).fillna(0)
+    lines.extend(["| Sectors per host | Planned hosts | Completed hosts | Vetted flags on completed hosts |",
+                  "| --- | ---: | ---: | ---: |"])
+    for label, selected in (("0", sectors.eq(0)), ("1", sectors.eq(1)), ("2", sectors.eq(2)),
+                            ("3 or more", sectors.ge(3))):
+        if selected.any():
+            done = hosts[selected & hosts.status.eq("ok")]
+            lines.append(f"| {label} | {selected.sum()} | {len(done)} | {done.vetted.eq(True).sum()} |")
+    lines.append("")
     single = hosts[hosts.control_tic_id.isin(product_lists[product_lists.str.len().eq(1)].index)]
     if len(single):
         planets_single = planets[planets.control_tic_id.isin(single.control_tic_id) & planets.status.eq("ok")]
