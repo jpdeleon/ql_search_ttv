@@ -18,7 +18,7 @@ from ttvsurvey.config import BTJD_OFFSET, RESULTS_DIR, RUNS_DIR, SETTINGS
 from ttvsurvey.downloads import MAX_REQUESTS
 from ttvsurvey.limits import init_worker, worker_count
 from ttvsurvey.timing import Ephem, Timing, local_visits, time_planet
-from ttvsurvey.vetting import correlation, drop_tests, duration_pinned, event_flags
+from ttvsurvey.vetting import correlation, drop_tests, duration_pinned, event_flags, transit_activity_flags
 
 LOG = logging.getLogger(__name__)
 AUTHOR_ORDER = ("SPOC", "TESS-SPOC", "QLP")
@@ -65,16 +65,20 @@ def local_slope(time, flux, tc: float, duration: float) -> float:
     return float(np.polyfit(time[near] - tc, flux[near], 1)[0])
 
 
-def vet(lc: lcm.LightCurve, ephem: Ephem, timing: Timing, prot: float) -> dict:
+def _epoch_quality(lc, ephem, times):
+    activity = transit_activity_flags(lc.time, lc.flux, times)
+    pinned = duration_pinned([t.duration for t in times], ephem.duration)
+    return [event_flags(lc.time, t.tc, t.duration, lc.momentum_dumps) + labels
+            + (["duration_pinned"] if pin else []) for t, labels, pin in zip(times, activity, pinned)]
+
+
+def vet(lc: lcm.LightCurve, ephem: Ephem, timing: Timing, prot: float, events=None) -> dict:
     """Automated checks; ``flags`` lists every reason for doubt."""
     times = timing.times
     if len(times) < SETTINGS.min_transits:
         return {"vetting_pass": False, "flags": "too_few_transits"}
-    pinned = duration_pinned([t.duration for t in times], ephem.duration)
-    events = [
-        event_flags(lc.time, t.tc, t.duration, lc.momentum_dumps) + (["duration_pinned"] if p else [])
-        for t, p in zip(times, pinned)
-    ]
+    if events is None:
+        events = _epoch_quality(lc, ephem, times)
     clean = tuple(t for t, f in zip(times, events) if not f)
     drops = drop_tests(times)
     clean_drops = drop_tests(clean)
@@ -136,6 +140,7 @@ def process(row: dict, siblings: list[dict], runs: Path = RUNS_DIR) -> tuple[dic
             visit_summary["n_usable_visits"] >= SETTINGS.min_visits_visit_route
             and visit_summary["local_visit_pvalue"] < SETTINGS.pvalue_max
         )
+        events = _epoch_quality(lc, ephem, timing.times)
         record.update(
             status="timed" if timing.times else "no_usable_transit",
             author=lc.meta["author"],
@@ -150,7 +155,7 @@ def process(row: dict, siblings: list[dict], runs: Path = RUNS_DIR) -> tuple[dic
             **timing.summary,
             **visit_summary,
             visit_route_pass=visit_pass,
-            **vet(lc, ephem, timing, prot),
+            **vet(lc, ephem, timing, prot, events),
         )
         out = runs / slug(row["planet_id"])
         out.mkdir(parents=True, exist_ok=True)
@@ -158,11 +163,7 @@ def process(row: dict, siblings: list[dict], runs: Path = RUNS_DIR) -> tuple[dic
         timing.epochs.to_csv(out / "epochs.csv", index=False)
         visits.to_csv(out / "visits.csv", index=False)
         sector = [int(lc.sector[np.argmin(np.abs(lc.time + BTJD_OFFSET - t))]) for t in timing.epochs.tc_bjd]
-        pinned = duration_pinned([t.duration for t in timing.times], ephem.duration)
-        quality = [
-            ";".join(event_flags(lc.time, t.tc, t.duration, lc.momentum_dumps) + (["duration_pinned"] if p else []))
-            for t, p in zip(timing.times, pinned)
-        ]
+        quality = [";".join(labels) for labels in events]
         epochs = timing.epochs.assign(
             planet_id=row["planet_id"], tic_id=record["tic_id"], sector=sector,
             quality_flags=quality, author=lc.meta["author"],
