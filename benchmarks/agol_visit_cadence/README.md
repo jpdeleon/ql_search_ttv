@@ -1,6 +1,6 @@
 # Cadence comparison for the historical Agol visit test
 
-As of 2026-12-11 09:15 UTC, 64/94 archive-flagged planets completed and 30 remain. Among completed planets, 13/64 passed at the original cadence and 0/64 passed after averaging into 30-minute bins. The native-cadence visit count, p-value and pass decision reproduce the archive for 64/64 planets.
+As of 2026-12-11 09:30 UTC, 94/94 archive-flagged planets completed and 0 remain. Among completed planets, 22/94 passed at the original cadence and 0/94 passed after averaging into 30-minute bins. The native-cadence visit count, p-value and pass decision reproduce the archive for 94/94 planets.
 
 Both fits use the same cached flux, sectors, catalog ephemeris, historical visit test, seed and ten error-calibration injections. A pass here refers to the visit test alone.
 

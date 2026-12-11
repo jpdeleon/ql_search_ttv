@@ -157,6 +157,20 @@ def write_report(folder, changes, table, nulls=None):
                   f"They shared {(routes.historical_planet & native_planet).sum()} planet-route recoveries. "
                   "The latter count combines three methods and the cadences differ. "
                   "[Decisions by planet, method and timing route](historical_route_comparison.csv)"])
+    cadence_path = folder.parent / "agol_visit_cadence" / "visit_cadence.csv"
+    if cadence_path.is_file():
+        cadence = pd.read_csv(cadence_path).set_index("planet_id", verify_integrity=True)
+        if set(cadence.index) == set(routes.index):
+            cadence = cadence.loc[routes.index]
+            if not cadence.native_pass.eq(routes.historical_visit).all():
+                raise ValueError("Native visit replay differs from the historical decisions")
+            lines.extend(["", f"Replaying the same historical visit test on the same flux recovered "
+                          f"{cadence.native_pass.sum()}/{len(cadence)} at native cadence and "
+                          f"{cadence.binned_pass.sum()}/{len(cadence)} after 30-minute binning. "
+                          f"Of the historical recoveries, {visit_only.sum()} depended on the visit route alone. "
+                          "This paired experiment isolates the effect of binning on that route. "
+                          "[Paired visit fits](../agol_visit_cadence/README.md) · "
+                          "[Transit-window sampling](../agol_visit_cadence/window_coverage.md)"])
     lines.extend(["", "## What survey issue #15 measured", "",
                   "The archived Agol result was 23/94 (24.5%) both before the issue work "
                   "(`9cb1b87`) and when PR #20 completed it (`7f06876`). The catalog, measured epochs, "
