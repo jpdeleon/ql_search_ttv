@@ -1,0 +1,294 @@
+{
+  "tic_id": "422923265",
+  "sectors": [
+    18,
+    58,
+    85
+  ],
+  "products": [
+    "tess2019306063752-s0018-0000000422923265-0162-s_lc.fits",
+    "tess2022302161335-s0058-0000000422923265-0247-s_lc.fits",
+    "tess2024300212641-s0085-0000000422923265-0282-s_lc.fits"
+  ],
+  "masked_cadences": 3317,
+  "baseline_days": 1845.3875680265203,
+  "period": 3.0,
+  "depth": 0.001,
+  "amplitude_min": 30.0,
+  "draw": 3,
+  "super_period": 343.80944450220954,
+  "injected_t0": 1793.504495425624,
+  "injected_duration_days": 0.09524406311809197,
+  "modulation_phase_rad": 4.990552140548496,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC422923265",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "grid_period_min": 0.6016208372281149,
+  "grid_period_max": 1808.2168370424963,
+  "grid_period_count": 242120,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 4.414222637552268,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": true,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 1793.4846258740276,
+      "tc_err_days": 0.0046517814794704085,
+      "snr": 9.128339650216382
+    },
+    {
+      "epoch": 1,
+      "tc_btjd": 1796.4826786738995,
+      "tc_err_days": 0.005549823197471933,
+      "snr": 7.581504930857707
+    },
+    {
+      "epoch": 2,
+      "tc_btjd": 1799.4828230266949,
+      "tc_err_days": 0.005444611515110025,
+      "snr": 7.160892791314304
+    },
+    {
+      "epoch": 4,
+      "tc_btjd": 1805.490075666609,
+      "tc_err_days": 0.0047175376047688174,
+      "snr": 9.419453355883089
+    },
+    {
+      "epoch": 6,
+      "tc_btjd": 1811.4858067090056,
+      "tc_err_days": 0.008153052279417703,
+      "snr": 5.7800241219404835
+    },
+    {
+      "epoch": 364,
+      "tc_btjd": 2885.501963024579,
+      "tc_err_days": 0.004372042797522158,
+      "snr": 10.83354254702469
+    },
+    {
+      "epoch": 365,
+      "tc_btjd": 2888.5077222100144,
+      "tc_err_days": 0.004562402834880144,
+      "snr": 10.435121129386962
+    },
+    {
+      "epoch": 366,
+      "tc_btjd": 2891.5018467351106,
+      "tc_err_days": 0.006206706855374346,
+      "snr": 6.845277408066926
+    },
+    {
+      "epoch": 369,
+      "tc_btjd": 2900.5056272524703,
+      "tc_err_days": 0.003762101176302518,
+      "snr": 11.938846120260845
+    },
+    {
+      "epoch": 371,
+      "tc_btjd": 2906.5093680235836,
+      "tc_err_days": 0.005154909775396997,
+      "snr": 8.409400906344809
+    },
+    {
+      "epoch": 372,
+      "tc_btjd": 2909.5067937288195,
+      "tc_err_days": 0.004262442756632441,
+      "snr": 9.41508291044166
+    },
+    {
+      "epoch": 607,
+      "tc_btjd": 3614.515511783333,
+      "tc_err_days": 0.007092557605073161,
+      "snr": 5.683408953387256
+    },
+    {
+      "epoch": 608,
+      "tc_btjd": 3617.51332672837,
+      "tc_err_days": 0.004882791156724338,
+      "snr": 8.56983843533107
+    },
+    {
+      "epoch": 609,
+      "tc_btjd": 3620.5171049120177,
+      "tc_err_days": 0.004703188761311739,
+      "snr": 9.749598426276453
+    },
+    {
+      "epoch": 612,
+      "tc_btjd": 3629.5206056880284,
+      "tc_err_days": 0.005208092665131428,
+      "snr": 8.940705452597516
+    },
+    {
+      "epoch": 613,
+      "tc_btjd": 3632.517256101216,
+      "tc_err_days": 0.004155230750287189,
+      "snr": 10.232377266761182
+    },
+    {
+      "epoch": 614,
+      "tc_btjd": 3635.522174528873,
+      "tc_err_days": 0.0042892752192178,
+      "snr": 9.76327225490126
+    }
+  ],
+  "found_period": 3.0000271397797595,
+  "sde": 17.351212944337316,
+  "tls_t0": 1793.4937870432452,
+  "tls_duration_days": 0.08902830817307396,
+  "timing_source": "tls",
+  "timing_period": 3.0000271397797595,
+  "timing_t0": 1793.4937870432452,
+  "n_timed": 17,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": 0.9934183267398295,
+  "status": "ok",
+  "period_class": "P",
+  "timing_period_class": "P",
+  "injection_timing": {
+    "sampled_injected_epochs": 22,
+    "matched_epochs": 17,
+    "pairs": [
+      {
+        "injected_epoch": 0,
+        "measured_epoch": 0,
+        "injected_tc_btjd": 1793.48446289567,
+        "difference_min": 0.23468883493478643,
+        "measured_err_min": 6.698565330437388
+      },
+      {
+        "injected_epoch": 1,
+        "measured_epoch": 1,
+        "injected_tc_btjd": 1796.4848064748796,
+        "difference_min": -3.064033411392302,
+        "measured_err_min": 7.991745404359583
+      },
+      {
+        "injected_epoch": 2,
+        "measured_epoch": 2,
+        "injected_tc_btjd": 1799.4852092212088,
+        "difference_min": -3.4361201001229347,
+        "measured_err_min": 7.840240581758437
+      },
+      {
+        "injected_epoch": 4,
+        "measured_epoch": 4,
+        "injected_tc_btjd": 1805.4861871998994,
+        "difference_min": 5.599392061922117,
+        "measured_err_min": 6.793254150867097
+      },
+      {
+        "injected_epoch": 6,
+        "measured_epoch": 6,
+        "injected_tc_btjd": 1811.4873850849076,
+        "difference_min": -2.272861298879434,
+        "measured_err_min": 11.740395282361494
+      },
+      {
+        "injected_epoch": 364,
+        "measured_epoch": 364,
+        "injected_tc_btjd": 2885.5006494043155,
+        "difference_min": 1.8916131791775115,
+        "measured_err_min": 6.295741628431908
+      },
+      {
+        "injected_epoch": 365,
+        "measured_epoch": 365,
+        "injected_tc_btjd": 2888.501777188573,
+        "difference_min": 8.560830875358079,
+        "measured_err_min": 6.569860082227407
+      },
+      {
+        "injected_epoch": 366,
+        "measured_epoch": 366,
+        "injected_tc_btjd": 2891.5029131413844,
+        "difference_min": -1.5356250343029387,
+        "measured_err_min": 8.93765787173906
+      },
+      {
+        "injected_epoch": 369,
+        "measured_epoch": 369,
+        "injected_tc_btjd": 2900.506335813566,
+        "difference_min": -1.0203279775305418,
+        "measured_err_min": 5.417425693875626
+      },
+      {
+        "injected_epoch": 371,
+        "measured_epoch": 371,
+        "injected_tc_btjd": 2906.5085956725,
+        "difference_min": 1.1121855601959396,
+        "measured_err_min": 7.423070076571675
+      },
+      {
+        "injected_epoch": 372,
+        "measured_epoch": 372,
+        "injected_tc_btjd": 2909.509708810591,
+        "difference_min": -4.197717750721495,
+        "measured_err_min": 6.137917569550715
+      },
+      {
+        "injected_epoch": 607,
+        "measured_epoch": 607,
+        "injected_tc_btjd": 3614.515747824455,
+        "difference_min": -0.33989921597822104,
+        "measured_err_min": 10.213282951305352
+      },
+      {
+        "injected_epoch": 608,
+        "measured_epoch": 608,
+        "injected_tc_btjd": 3617.5166917009365,
+        "difference_min": -4.845560495741665,
+        "measured_err_min": 7.031219265683047
+      },
+      {
+        "injected_epoch": 609,
+        "measured_epoch": 609,
+        "injected_tc_btjd": 3620.517598926482,
+        "difference_min": -0.7113808288704604,
+        "measured_err_min": 6.772591816288904
+      },
+      {
+        "injected_epoch": 612,
+        "measured_epoch": 612,
+        "injected_tc_btjd": 3629.520074034033,
+        "difference_min": 0.7655817535123788,
+        "measured_err_min": 7.499653437789257
+      },
+      {
+        "injected_epoch": 613,
+        "measured_epoch": 613,
+        "injected_tc_btjd": 3632.520808614995,
+        "difference_min": -5.115619841963053,
+        "measured_err_min": 5.983532280413552
+      },
+      {
+        "injected_epoch": 614,
+        "measured_epoch": 614,
+        "injected_tc_btjd": 3635.521494173314,
+        "difference_min": 0.979712005428155,
+        "measured_err_min": 6.176556315673632
+      }
+    ],
+    "median_absolute_difference_min": 1.8916131791775115,
+    "injected_oc_peak_to_peak_after_linear_fit_min": 12.404137439509359
+  }
+}

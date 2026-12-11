@@ -1,0 +1,50 @@
+{
+  "tic_id": "42524156",
+  "sectors": [
+    66
+  ],
+  "products": [
+    "tess2023153011303-s0066-0000000042524156-0260-s_lc.fits"
+  ],
+  "masked_cadences": 730,
+  "period": 3.0,
+  "depth": 0.001,
+  "amplitude_min": 0.0,
+  "draw": 0,
+  "super_period": 330.3113787886935,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC42524156",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "66",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "grid_period_min": 0.6013334093926406,
+  "grid_period_max": 24.288047386841914,
+  "grid_period_count": 2464,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "found_period": 1.0081411329616496,
+  "sde": 5.629379989776468,
+  "tls_t0": 3098.4183555449326,
+  "tls_duration_days": 0.12325609654158597,
+  "timing_source": "",
+  "timing_period": null,
+  "timing_t0": null,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok",
+  "period_class": "alias x0.333",
+  "timing_period_class": "mismatch"
+}

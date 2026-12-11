@@ -1,0 +1,12 @@
+{
+  "injected_period_days": 3.0,
+  "relative_tolerance": 0.01,
+  "grid_points_in_window": 249,
+  "finite_grid_points": 56811,
+  "best_period_days": 2.9996033185210575,
+  "best_power": 7.098454624126206,
+  "grid_points_with_higher_power": 12,
+  "found_period": 20.730127827173252,
+  "blind_sde": 8.14621814169335,
+  "source_trial": "trial_03.json"
+}

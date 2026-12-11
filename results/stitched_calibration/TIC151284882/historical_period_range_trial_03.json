@@ -1,0 +1,24 @@
+{
+  "historical_min_days": 1.0,
+  "historical_max_days": 20.0,
+  "restricted_grid_points": 34058,
+  "restricted_best_days": 19.742568101807176,
+  "restricted_best_power": 7.536046407285249,
+  "restricted_points_above_injected_window": 1,
+  "full_best_days": 20.730127827173252,
+  "full_best_power": 8.14621814169335,
+  "injected_window_best_days": 2.9996033185210575,
+  "injected_window_max_power": 7.098454624126206,
+  "control_best_days": 20.726960031553947,
+  "control_best_power": 8.307124143514127,
+  "control_window_3d": {
+    "relative_tolerance": 0.01,
+    "grid_points_in_window": 249,
+    "finite_grid_points": 56811,
+    "best_period_days": 3.0119109127902646,
+    "best_power": 1.2756286103412167,
+    "grid_points_with_higher_power": 4133,
+    "reference_period_days": 3.0
+  },
+  "method": "Restrict the existing native TLS spectrum to [1,20] days after the blind search. Powers retain full-grid normalization."
+}

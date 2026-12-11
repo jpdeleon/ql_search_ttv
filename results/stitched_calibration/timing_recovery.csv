@@ -1,0 +1,168 @@
+tic_id,trial_index,period,depth,amplitude_min,recovery_stage,low_snr,blind_sde,injected_window_max_power,injected_window_best_period_days,injected_window_grid_points,blind_period_recovered,timing_period_class,n_timed,matched_epochs,median_absolute_difference_min,matched_oc_peak_to_peak_min,fitted_amplitude_min,fitted_amplitude_err_min,raw_detected,rotation_alias,vetting_rotation_period_days,vetted
+115451738,0,3.0,0.001,0.0,different orbital period,,6.702844839336243,,,,False,mismatch,0,0.0,,,,,False,,,False
+115451738,1,3.0,0.001,0.0,different orbital period,,6.871332160582805,,,,False,mismatch,0,0.0,,,,,False,,,False
+115451738,2,3.0,0.001,10.0,different orbital period,,6.700571584769565,,,,False,mismatch,0,0.0,,,,,False,,3.7810135758102796,False
+115451738,3,3.0,0.001,30.0,different orbital period,,6.681833887094421,,,,False,mismatch,0,0.0,,,,,False,,3.7810135758102796,False
+115451738,4,3.0,0.003,0.0,different orbital period,,6.721514402319106,3.01206008870026,2.982480374708328,221.0,False,mismatch,0,0.0,,,,,False,,3.7810135758102796,False
+13416465,0,3.0,0.001,0.0,different orbital period,,43.26620471671574,,,,False,mismatch,13,,,,,,True,,,True
+13416465,1,3.0,0.001,0.0,different orbital period,,43.54663933019817,,,,False,mismatch,13,,,,,,True,,,True
+13416465,2,3.0,0.001,10.0,different orbital period,False,43.50877656766066,,,,False,mismatch,13,0.0,,,,,True,False,0.42751318428707524,True
+13416465,3,3.0,0.001,30.0,different orbital period,False,43.240147210972744,,,,False,mismatch,13,0.0,,,,,True,False,0.42751318428707524,True
+13416465,4,3.0,0.003,0.0,different orbital period,False,43.6355620144074,3.888012313246764,2.992487703699705,121.0,False,mismatch,13,0.0,,,,,True,False,0.42751318428707524,True
+144995073,0,3.0,0.001,0.0,different orbital period,,7.508849475150941,,,,False,mismatch,2,,,,,,False,,,False
+144995073,1,3.0,0.001,0.0,different orbital period,,7.538372717391535,,,,False,mismatch,2,,,,,,False,,,False
+144995073,2,3.0,0.001,10.0,different orbital period,True,7.5385669563216275,,,,False,mismatch,2,0.0,,,,,False,,6.68968328200014,False
+144995073,3,3.0,0.001,30.0,different orbital period,True,8.05028368530029,,,,False,mismatch,2,1.0,18.709899722089176,,,,False,,6.68968328200014,False
+144995073,4,3.0,0.003,0.0,different orbital period,True,7.474621513331452,6.0063943016469805,2.9962451307898013,28.0,False,mismatch,3,2.0,36.26097854634281,,,,False,False,6.68968328200014,False
+147069011,0,3.0,0.001,0.0,different orbital period,,4.697164550842388,,,,False,mismatch,0,0.0,,,,,False,,,False
+147069011,1,3.0,0.001,0.0,different orbital period,,4.818028456337751,,,,False,mismatch,0,0.0,,,,,False,,,False
+147069011,2,3.0,0.001,10.0,different orbital period,,4.8152974812441185,,,,False,mismatch,0,0.0,,,,,False,,6.3948814802590315,False
+147069011,3,3.0,0.001,30.0,different orbital period,,4.903546507335928,,,,False,mismatch,0,0.0,,,,,False,,6.3948814802590315,False
+147069011,4,3.0,0.003,0.0,different orbital period,,5.82435067140586,4.195034612254894,2.998330463190661,14.0,False,mismatch,0,0.0,,,,,False,,6.3948814802590315,False
+147069011,10,3.0,0.01,10.0,raw timing test failed,,15.80647214822434,,,,True,P,7,7.0,4.131858501132228,0.11066368479847277,8.342268303300221,422.9541922820736,False,,,False
+150424946,0,3.0,0.001,0.0,different orbital period,,4.55749484679089,,,,False,mismatch,0,0.0,,,,,False,,,False
+150424946,1,3.0,0.001,0.0,different orbital period,,4.554145787810671,,,,False,mismatch,0,0.0,,,,,False,,,False
+150424946,2,3.0,0.001,10.0,different orbital period,,4.864129882680409,,,,False,mismatch,0,0.0,,,,,False,,7.217145875009548,False
+150424946,3,3.0,0.001,30.0,different orbital period,,4.849540436425366,,,,False,mismatch,0,0.0,,,,,False,,7.217145875009548,False
+150424946,4,3.0,0.003,0.0,different orbital period,,4.40628296352671,2.216741922013497,3.0149918707251913,13.0,False,mismatch,0,0.0,,,,,False,,7.217145875009548,False
+151284882,0,3.0,0.001,0.0,raw timing test failed,,8.81824039016976,,,,True,P,15,,,,,,False,,,False
+151284882,1,3.0,0.001,0.0,raw timing test failed,,9.01457251685328,,,,True,P,15,,,,,,False,,,False
+151284882,2,3.0,0.001,10.0,raw timing test failed,True,8.320217500593113,,,,True,P,14,14.0,7.809645321467542,4.265209456227032,9.754049527309423,18.15268611297236,False,False,7.860207355762338,False
+151284882,3,3.0,0.001,30.0,different orbital period,,8.14621814169335,7.098454624126206,2.9996033185210575,249.0,False,mismatch,0,0.0,,,,,False,,7.860207355762338,False
+154304816,0,3.0,0.001,0.0,raw timing test failed,,8.662100585266222,,,,True,P,1,,,,,,False,,,False
+154304816,1,3.0,0.001,0.0,raw timing test failed,,17.27392391453714,,,,True,P,6,,,,,,False,,,False
+154304816,2,3.0,0.001,10.0,raw timing test failed,True,17.940824394432806,,,,True,P,5,5.0,5.388474150822731,12.280860010561224,-14.466829316104059,9.336479912490736,False,False,3.894561049423816,False
+154304816,3,3.0,0.001,30.0,raw timing test failed,True,16.823110729085894,,,,True,P,5,5.0,29.553754305961775,48.164182647160075,-13.847158115750519,8.647204507132273,False,False,3.894561049423816,False
+166053959,0,3.0,0.001,0.0,raw timing test failed,,150.8076637681757,,,,True,P,48,,,,,,False,,,False
+166053959,1,3.0,0.001,0.0,raw timing test failed,,152.08794861073324,,,,True,P,42,,,,,,False,,,False
+166053959,2,3.0,0.001,10.0,raw timing test failed,False,147.10435882744895,,,,True,P,46,46.0,1.2664974191284273,11.692379142982649,8.351142623387455,1.2174684765362498,False,True,1.5002225111767253,False
+166053959,3,3.0,0.001,30.0,vetted at injected period,False,131.05192497477827,,,,True,P,48,48.0,1.3066840194005636,56.117957484710466,29.483375660010477,0.6519456067328837,True,False,0.8794760537171166,True
+18310799,0,3.0,0.001,0.0,raw timing test failed,,48.320974762396766,,,,True,P,18,,,,,,False,,,False
+18310799,1,3.0,0.001,0.0,raw timing test failed,,47.22088824108288,,,,True,P,19,,,,,,False,,,False
+18310799,2,3.0,0.001,10.0,raw timing test failed,True,50.194363973200254,,,,True,P,18,18.0,2.1266194603595068,6.383024101119284,4.737494925329794,9.281067565598148,False,False,6.438143795340112,False
+18310799,3,3.0,0.001,30.0,raw timing test failed,True,43.25148879363815,,,,True,P,17,17.0,4.636279943588306,5.896349967084863,53.36989465995356,25.555205618879263,False,False,6.438143795340112,False
+185779182,0,3.0,0.001,0.0,different orbital period,,5.609288374655302,,,,False,mismatch,0,0.0,,,,,False,,,False
+185779182,1,3.0,0.001,0.0,different orbital period,,5.604955559263737,,,,False,mismatch,0,0.0,,,,,False,,,False
+185779182,2,3.0,0.001,10.0,different orbital period,,5.61569241278249,,,,False,mismatch,0,0.0,,,,,False,,2.6005105580311114,False
+185779182,3,3.0,0.001,30.0,different orbital period,,5.6136460467759655,,,,False,mismatch,0,0.0,,,,,False,,2.6005105580311114,False
+1961935435,0,3.0,0.001,0.0,different orbital period,,67.82701666433775,,,,False,mismatch,0,0.0,,,,,False,,,False
+1961935435,1,3.0,0.001,0.0,different orbital period,,67.83715707083773,,,,False,mismatch,0,0.0,,,,,False,,,False
+1961935435,2,3.0,0.001,10.0,different orbital period,,67.8409330304201,,,,False,mismatch,0,0.0,,,,,False,,2.77162754085149,False
+1961935435,3,3.0,0.001,30.0,different orbital period,,67.83329571227617,,,,False,mismatch,0,0.0,,,,,False,,2.77162754085149,False
+21223786,0,3.0,0.001,0.0,different orbital period,,32.93337235670983,,,,False,mismatch,0,0.0,,,,,False,,,False
+21223786,1,3.0,0.001,0.0,different orbital period,,31.133530646886207,,,,False,mismatch,0,0.0,,,,,False,,,False
+21223786,2,3.0,0.001,10.0,different orbital period,,32.05347732523432,,,,False,mismatch,0,0.0,,,,,False,,10.226282131577145,False
+21223786,3,3.0,0.001,30.0,different orbital period,,32.35822906683706,,,,False,mismatch,0,0.0,,,,,False,,10.226282131577145,False
+238235254,0,3.0,0.001,0.0,different orbital period,,9.048175899969936,,,,False,mismatch,47,,,,,,True,,,True
+238235254,1,3.0,0.001,0.0,different orbital period,,9.029403160772926,,,,False,mismatch,47,,,,,,True,,,True
+238235254,2,3.0,0.001,10.0,different orbital period,False,8.925202849641655,,,,False,mismatch,47,0.0,,,,,True,False,2.456119024736494,True
+238235254,3,3.0,0.001,30.0,different orbital period,False,8.612345903906597,,,,False,mismatch,48,3.0,20.89106166145939,3.1115420976154056,,,True,False,2.456119024736494,True
+238611475,0,3.0,0.001,0.0,different orbital period,,13.604410546875368,,,,False,mismatch,18,,,,,,True,,,False
+238611475,1,3.0,0.001,0.0,different orbital period,,13.658749559634186,,,,False,mismatch,18,,,,,,True,,,False
+238611475,2,3.0,0.001,10.0,different orbital period,False,13.650386950253386,,,,False,mismatch,18,1.0,24.54882732447004,,,,True,True,0.94701763002476,False
+238611475,3,3.0,0.001,30.0,different orbital period,False,13.624597136577119,,,,False,mismatch,18,1.0,57.883671835879795,,,,True,True,0.94701763002476,False
+259230140,0,3.0,0.001,0.0,rejected by vetting,,95.73724194068008,,,,True,P,52,,,,,,True,,,False
+259230140,1,3.0,0.001,0.0,rejected by vetting,,89.91774376050105,,,,True,P,50,,,,,,True,,,False
+259230140,2,3.0,0.001,10.0,rejected by vetting,True,103.09516941776214,,,,True,P,49,49.0,7.588301517243963,19.088242239305934,7.692980154146925,1.5983331760538602,True,True,2.9891480320588024,False
+259230140,3,3.0,0.001,30.0,rejected by vetting,True,85.92165453950845,,,,True,P,49,49.0,6.979439514907426,48.54653689876152,30.90644754009459,1.5310456475270275,True,True,2.9891480320588024,False
+260120451,0,3.0,0.001,0.0,different orbital period,,11.190006824117045,,,,False,mismatch,28,,,,,,True,,,False
+260120451,1,3.0,0.001,0.0,different orbital period,,11.075544266689779,,,,False,mismatch,28,,,,,,True,,,False
+260120451,2,3.0,0.001,10.0,different orbital period,True,10.629988195238615,,,,False,mismatch,27,2.0,16.801422449716483,,,,True,False,5.855433247043226,False
+260120451,3,3.0,0.001,30.0,different orbital period,True,10.981341956357715,,,,False,mismatch,27,0.0,,,,,True,False,5.855433247043226,False
+269519402,0,3.0,0.001,0.0,different orbital period,,8.137122624586544,,,,False,mismatch,2,,,,,,False,,,False
+269519402,1,3.0,0.001,0.0,different orbital period,,7.7889659201033945,,,,False,mismatch,1,,,,,,False,,,False
+269519402,2,3.0,0.001,10.0,different orbital period,True,7.924077171140022,,,,False,mismatch,1,0.0,,,,,False,,1.6817875210964708,False
+269519402,3,3.0,0.001,30.0,different orbital period,True,8.099451242104491,,,,False,mismatch,2,1.0,55.03844593258691,,,,False,,1.6817875210964708,False
+270022396,0,3.0,0.001,0.0,different orbital period,,7.080998571312976,,,,False,mismatch,0,0.0,,,,,False,,,False
+270022396,1,3.0,0.001,0.0,different orbital period,,7.233032345879301,,,,False,mismatch,0,0.0,,,,,False,,,False
+270022396,2,3.0,0.001,10.0,different orbital period,,7.267484914347283,,,,False,mismatch,0,0.0,,,,,False,,3.7743818834895073,False
+270022396,3,3.0,0.001,30.0,different orbital period,,7.234534768654998,,,,False,mismatch,0,0.0,,,,,False,,3.7743818834895073,False
+271443321,0,3.0,0.001,0.0,different orbital period,,31.32184895371118,,,,False,mismatch,16,,,,,,True,,,False
+271443321,1,3.0,0.001,0.0,different orbital period,,31.149019447385523,,,,False,mismatch,16,,,,,,True,,,False
+271443321,2,3.0,0.001,10.0,different orbital period,True,31.08528429445961,,,,False,mismatch,16,1.0,57.789092871244065,,,,True,False,6.03584700956278,False
+271443321,3,3.0,0.001,30.0,different orbital period,True,31.10821897812056,,,,False,mismatch,16,1.0,54.48682138987351,,,,True,False,6.03584700956278,False
+278341415,0,3.0,0.001,0.0,different orbital period,,14.541753407269438,,,,False,mismatch,0,0.0,,,,,False,,,False
+278341415,1,3.0,0.001,0.0,different orbital period,,14.644700243383014,,,,False,mismatch,0,0.0,,,,,False,,,False
+278341415,2,3.0,0.001,10.0,different orbital period,,14.561802605279434,,,,False,mismatch,0,0.0,,,,,False,,2.4950547344288254,False
+278341415,3,3.0,0.001,30.0,different orbital period,,14.645166634154448,,,,False,mismatch,0,0.0,,,,,False,,2.4950547344288254,False
+312353807,0,3.0,0.001,0.0,different orbital period,,261.11277597898265,,,,False,mismatch,27,,,,,,False,,,False
+312353807,1,3.0,0.001,0.0,different orbital period,,261.06749159007916,,,,False,mismatch,27,,,,,,False,,,False
+312353807,2,3.0,0.001,10.0,different orbital period,False,261.1664344964728,,,,False,mismatch,27,0.0,,,,,False,False,0.9929505060475015,False
+312353807,3,3.0,0.001,30.0,different orbital period,False,261.0690285218808,,,,False,mismatch,27,1.0,37.785376215178985,,,,False,False,0.9929505060475015,False
+323717669,0,3.0,0.001,0.0,different orbital period,,45.682333862889784,,,,False,mismatch,14,,,,,,True,,,False
+323717669,1,3.0,0.001,0.0,different orbital period,,45.74971728848644,,,,False,mismatch,14,,,,,,True,,,False
+323717669,2,3.0,0.001,10.0,different orbital period,True,45.38334048461279,,,,False,mismatch,14,1.0,3.1313174892420648,,,,True,True,4.344714880259749,False
+323717669,3,3.0,0.001,30.0,different orbital period,True,45.75350827032727,,,,False,mismatch,14,0.0,,,,,True,True,4.344714880259749,False
+356451765,0,3.0,0.001,0.0,raw timing test failed,,8.696397992126961,,,,True,P,3,,,,,,False,,,False
+356451765,1,3.0,0.001,0.0,raw timing test failed,,15.882085561603033,,,,True,P,3,,,,,,False,,,False
+356451765,2,3.0,0.001,10.0,raw timing test failed,True,14.242091514416776,,,,True,P,5,5.0,12.234380028094165,0.9338881242884809,50.32974323090568,110.57762559606601,False,True,5.978190021489177,False
+356451765,3,3.0,0.001,30.0,rejected by vetting,True,17.336774564473284,,,,True,P,5,5.0,16.42122982084402,1.9486942899329165,544.6208401910749,133.32540056191525,True,True,5.978190021489177,False
+356451765,11,3.0,0.01,30.0,rejected by vetting,False,28.347990878795322,,,,True,P,21,21.0,2.2430435640126234,37.53232538986129,31.514558710650952,1.329277046813396,True,True,3.002873947039137,False
+356973763,0,3.0,0.001,0.0,different orbital period,,8.35622400981239,,,,False,mismatch,2,,,,,,False,,,False
+356973763,1,3.0,0.001,0.0,different orbital period,,6.993814529247372,,,,False,mismatch,0,0.0,,,,,False,,,False
+356973763,2,3.0,0.001,10.0,different orbital period,True,7.438680627241617,,,,False,mismatch,2,0.0,,,,,False,,0.35623460292205067,False
+356973763,3,3.0,0.001,30.0,different orbital period,True,7.417255542930283,,,,False,mismatch,2,0.0,,,,,False,,0.35623460292205067,False
+359357695,0,3.0,0.001,0.0,different orbital period,,13.609138774127564,,,,False,mismatch,5,,,,,,False,,,False
+359357695,1,3.0,0.001,0.0,different orbital period,,13.590845679144127,,,,False,mismatch,5,,,,,,False,,,False
+359357695,2,3.0,0.001,10.0,different orbital period,True,13.717462529200287,,,,False,mismatch,5,0.0,,,,,False,True,3.4387823322742608,False
+359357695,3,3.0,0.001,30.0,different orbital period,True,13.443467047815442,,,,False,mismatch,9,1.0,48.87469677567424,,,,True,True,3.4387823322742608,False
+374732772,0,3.0,0.001,0.0,different orbital period,,18.681875598372994,,,,False,mismatch,2,,,,,,False,,,False
+374732772,1,3.0,0.001,0.0,different orbital period,,18.439901307169137,,,,False,mismatch,2,,,,,,False,,,False
+374732772,2,3.0,0.001,10.0,different orbital period,False,18.308052234699492,,,,False,mismatch,2,0.0,,,,,False,,6.104130514172025,False
+374732772,3,3.0,0.001,30.0,different orbital period,False,18.48825057568799,,,,False,mismatch,2,0.0,,,,,False,,6.104130514172025,False
+419091401,0,3.0,0.001,0.0,different orbital period,,8.636129059940798,,,,False,mismatch,2,,,,,,False,,,False
+419091401,1,3.0,0.001,0.0,different orbital period,,8.698184129063229,,,,False,mismatch,2,,,,,,False,,,False
+419091401,2,3.0,0.001,10.0,different orbital period,True,8.651441243872291,,,,False,mismatch,2,0.0,,,,,False,,0.5504136000381752,False
+419091401,3,3.0,0.001,30.0,different orbital period,True,8.694888333943402,,,,False,mismatch,2,0.0,,,,,False,,0.5504136000381752,False
+4206066,0,3.0,0.001,0.0,raw timing test failed,,14.99508396230509,,,,True,P,6,,,,,,False,,,False
+4206066,1,3.0,0.001,0.0,raw timing test failed,,15.203685228295557,,,,True,P,7,,,,,,False,,,False
+4206066,2,3.0,0.001,10.0,raw timing test failed,True,14.725480582248597,,,,True,P,7,7.0,4.214736694993917,0.06227558219684326,1424.385338731024,967.2192163426442,False,False,8.01495037259931,False
+4206066,3,3.0,0.001,30.0,raw timing test failed,True,15.066529352924164,,,,True,P,7,7.0,3.6870225663733436,0.013126427716005029,-12994.264003596823,11258.302754683657,False,False,8.01495037259931,False
+422923265,0,3.0,0.001,0.0,different orbital period,,15.880163530825468,,,,False,mismatch,0,0.0,,,,,False,,,False
+422923265,1,3.0,0.001,0.0,raw timing test failed,,17.258669834763477,,,,True,P,18,,,,,,False,,,False
+422923265,2,3.0,0.001,10.0,different orbital period,,15.160032760077334,,,,False,mismatch,0,0.0,,,,,False,,4.414222637552268,False
+422923265,3,3.0,0.001,30.0,raw timing test failed,True,17.351212944337316,,,,True,P,17,17.0,1.8916131791775115,12.404137439509359,18.390244500656287,14.649888946585163,False,False,4.414222637552268,False
+42524156,0,3.0,0.001,0.0,orbital alias,,5.629379989776468,,,,False,mismatch,0,0.0,,,,,False,,,False
+42524156,1,3.0,0.001,0.0,orbital alias,,5.912009033587562,,,,False,mismatch,0,0.0,,,,,False,,,False
+42524156,2,3.0,0.001,10.0,orbital alias,,5.746597175450285,,,,False,mismatch,0,0.0,,,,,False,,1.0053477754862936,False
+42524156,3,3.0,0.001,30.0,orbital alias,,5.9313776892926215,,,,False,mismatch,0,0.0,,,,,False,,1.0053477754862936,False
+427943483,0,3.0,0.001,0.0,different orbital period,,10.585317804399695,,,,False,mismatch,5,,,,,,True,,,False
+427943483,1,3.0,0.001,0.0,different orbital period,,10.933281809220741,,,,False,mismatch,5,,,,,,True,,,False
+427943483,2,3.0,0.001,10.0,different orbital period,True,10.648021639811988,,,,False,mismatch,5,0.0,,,,,True,False,6.23738062182525,False
+427943483,3,3.0,0.001,30.0,different orbital period,True,10.860288616455623,,,,False,mismatch,5,0.0,,,,,True,False,6.23738062182525,False
+434226736,0,3.0,0.001,0.0,different orbital period,,14.344230623031187,,,,False,mismatch,0,0.0,,,,,False,,,False
+434226736,1,3.0,0.001,0.0,different orbital period,,14.392040005002498,,,,False,mismatch,0,0.0,,,,,False,,,False
+434226736,2,3.0,0.001,10.0,different orbital period,,14.366236265067707,,,,False,mismatch,0,0.0,,,,,False,,1.885821353909179,False
+434226736,3,3.0,0.001,30.0,different orbital period,,14.364470444310156,,,,False,mismatch,0,0.0,,,,,False,,1.885821353909179,False
+460205581,0,3.0,0.001,0.0,rejected by vetting,,23.707855198767625,,,,True,P,45,,,,,,True,,,False
+460205581,1,3.0,0.001,0.0,rejected by vetting,,23.17230531024607,,,,True,P,45,5.0,45.34996587775822,0.0,,,True,,,False
+460205581,2,3.0,0.001,10.0,rejected by vetting,False,23.45709942866335,,,,True,P,45,5.0,38.965639028465375,0.9638776905687418,-584.3717731396933,873.8507178272778,True,True,2.9787449517704783,False
+460205581,3,3.0,0.001,30.0,rejected by vetting,False,23.31607542144989,,,,True,P,45,7.0,46.672290846727265,23.36530785176572,163.31427121842222,168.80129366341308,True,True,2.9787449517704783,False
+49040478,0,3.0,0.001,0.0,different orbital period,,5.788089178278859,,,,False,mismatch,0,0.0,,,,,False,,,False
+49040478,1,3.0,0.001,0.0,different orbital period,,5.402963582049281,,,,False,mismatch,0,0.0,,,,,False,,6.208584706958621,False
+49040478,2,3.0,0.001,10.0,different orbital period,,6.992866186470142,,,,False,mismatch,0,0.0,,,,,False,,6.208584706958621,False
+49040478,3,3.0,0.001,30.0,different orbital period,,6.136821946935311,,,,False,mismatch,0,0.0,,,,,False,,6.208584706958621,False
+645713782,0,3.0,0.001,0.0,different orbital period,,12.941820223020178,,,,False,mismatch,0,0.0,,,,,False,,,False
+645713782,1,3.0,0.001,0.0,different orbital period,,12.87416145205303,,,,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
+645713782,2,3.0,0.001,10.0,different orbital period,,12.924211113307814,,,,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
+645713782,3,3.0,0.001,30.0,different orbital period,,12.946634966153258,,,,False,mismatch,0,0.0,,,,,False,,3.517155279780393,False
+77951245,0,3.0,0.001,0.0,different orbital period,,16.971840143942188,,,,False,mismatch,2,,,,,,False,,,False
+77951245,1,3.0,0.001,0.0,different orbital period,True,16.86573932164178,,,,False,mismatch,2,0.0,,,,,False,,5.75108923149827,False
+77951245,2,3.0,0.001,10.0,different orbital period,True,17.490771146328917,,,,False,mismatch,2,0.0,,,,,False,,5.75108923149827,False
+77951245,23,6.0,0.01,30.0,vetted at injected period,False,115.03489731298681,,,,True,P,22,22.0,1.2047964813064027,66.69991726384708,29.313449931645856,1.1297666782809153,True,False,5.75108923149827,True
+83377800,0,3.0,0.001,0.0,different orbital period,,30.640895726477787,,,,False,mismatch,0,0.0,,,,,False,,,False
+83377800,1,3.0,0.001,0.0,different orbital period,,30.945829471331997,,,,False,mismatch,0,0.0,,,,,False,,5.789141828149649,False
+83377800,2,3.0,0.001,10.0,different orbital period,True,31.81273825425013,,,,False,mismatch,3,0.0,,,,,False,True,5.789141828149649,False
+83377800,3,3.0,0.001,30.0,different orbital period,,31.39428435731591,2.4998911693505788,3.0238775919306797,447.0,False,mismatch,0,0.0,,,,,False,,5.789141828149649,False
+853388144,0,3.0,0.001,0.0,different orbital period,,15.091203535973948,,,,False,mismatch,17,,,,,,True,,,False
+853388144,1,3.0,0.001,0.0,different orbital period,True,15.085737168469743,,,,False,mismatch,17,0.0,,,,,True,False,1.5286036686731903,False
+853388144,2,3.0,0.001,10.0,different orbital period,True,15.093688733238535,,,,False,mismatch,17,1.0,5.937055683534709,,,,True,False,1.5286036686731903,False
+853388144,3,3.0,0.001,30.0,different orbital period,True,15.094097818309088,1.112750769900379,3.013368690872278,15.0,False,mismatch,17,0.0,,,,,True,False,1.5286036686731903,False
+93275779,0,3.0,0.001,0.0,different orbital period,,23.89123876311996,,,,False,mismatch,62,,,,,,True,,,False
+93275779,1,3.0,0.001,0.0,different orbital period,True,23.88303090116722,,,,False,mismatch,62,2.0,29.602186333358986,,,,True,True,0.9152279318953706,False
+93275779,2,3.0,0.001,10.0,different orbital period,True,23.88526850891845,,,,False,mismatch,62,1.0,66.83006997031043,,,,True,True,0.9152279318953706,False
+93275779,3,3.0,0.001,30.0,different orbital period,True,23.89309951227953,0.1684242081451842,2.974019777198282,42.0,False,mismatch,62,1.0,33.18123022720101,,,,True,True,0.9152279318953706,False
+97921547,0,3.0,0.001,0.0,different orbital period,,7.3242060614999,,,,False,mismatch,33,,,,,,True,,,False
+97921547,1,3.0,0.001,0.0,different orbital period,,6.709477055558053,,,,False,mismatch,0,0.0,,,,,False,,0.6644621163599725,False
+97921547,2,3.0,0.001,10.0,different orbital period,,6.854563229093238,,,,False,mismatch,0,0.0,,,,,False,,0.6644621163599725,False
+97921547,3,3.0,0.001,30.0,different orbital period,True,7.195431166599705,0.7803209909840904,3.0292816823562685,29.0,False,mismatch,31,2.0,28.00612050195923,,,,True,False,0.6644621163599725,False

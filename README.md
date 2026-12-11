@@ -176,6 +176,8 @@ diagram and O−C panel for each method under `benchmarks/agol_quicklook/TOI-113
 - Rows with no injected TTV are false alarms. They are far more frequent than the p < 0.001 cut implies.
 - The discovery sample ran 94 timing tests (67 planet-level, 27 visit-level), so about 3 passes are expected by chance (`results/trial_accounting.json`).
 
+The native Quicklook calibration uses the same 40 hosts and seeded draws. For 3-day, 1,000 ppm transits with a 10-minute timing semi-amplitude, it recovered the injected orbit on 8/40 hosts and the timing variation on 0/40. The historical workflow recovered 10/40 orbits and 1/40 timing variations. The native run is ongoing across the remaining conditions. [Calibration checkpoint and per-trial measurements](results/stitched_calibration/README.md)
+
 ### Blend checks
 
 `results/blend_checks.csv` covers the 16 reviewed signals. CTOI-238235254.01, CTOI-238611475.01 and CTOI-298292983.01 have difference-image centroids more than one TESS pixel (21") from the target. The images cannot separate the 3.6" neighbor of TOI-6705.01. Odd/even errors assume white noise and overstate the significance on variable stars (the confirmed planet TOI-1227 b scores 7.6 sigma). A centroid offset above 21" or a secondary eclipse above 3 sigma now blocks a signal from the ranking. These two thresholds were set after the first results were seen; they can only remove candidates.

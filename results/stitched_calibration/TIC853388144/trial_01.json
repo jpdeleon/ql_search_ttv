@@ -1,0 +1,168 @@
+{
+  "tic_id": "853388144",
+  "sectors": [
+    90
+  ],
+  "products": [
+    "tess2025071122000-s0090-0000000853388144-0287-s_lc.fits"
+  ],
+  "masked_cadences": 4714,
+  "baseline_days": 27.546062029355653,
+  "period": 3.0,
+  "depth": 0.001,
+  "amplitude_min": 0.0,
+  "draw": 1,
+  "super_period": 332.6903445062138,
+  "injected_t0": 3748.4355084421422,
+  "injected_duration_days": 0.09524406311809197,
+  "modulation_phase_rad": 3.547369164271315,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC853388144",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "90",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "grid_period_min": 0.6011712727242708,
+  "grid_period_max": 26.968479210184086,
+  "grid_period_count": 2772,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "vetting_rotation_period_days": 1.5286036686731903,
+  "ttv_rotation_alias": false,
+  "ttv_low_snr": true,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [
+    {
+      "epoch": 0,
+      "tc_btjd": 3748.3169070025892,
+      "tc_err_days": 0.004256253223654513,
+      "snr": 5.64380269856861
+    },
+    {
+      "epoch": 1,
+      "tc_btjd": 3749.925960120824,
+      "tc_err_days": 0.005122586025531827,
+      "snr": 4.22643492847594
+    },
+    {
+      "epoch": 2,
+      "tc_btjd": 3751.5926803555585,
+      "tc_err_days": 0.003168141025125385,
+      "snr": 4.988575298878733
+    },
+    {
+      "epoch": 3,
+      "tc_btjd": 3753.238426868253,
+      "tc_err_days": 0.004222805686428403,
+      "snr": 5.655465237086784
+    },
+    {
+      "epoch": 4,
+      "tc_btjd": 3754.8844874331626,
+      "tc_err_days": 0.00627712579244716,
+      "snr": 3.3300522217987067
+    },
+    {
+      "epoch": 5,
+      "tc_btjd": 3756.518904327419,
+      "tc_err_days": 0.0034109655477028407,
+      "snr": 4.72488167063734
+    },
+    {
+      "epoch": 6,
+      "tc_btjd": 3758.1750779229615,
+      "tc_err_days": 0.006057341684597219,
+      "snr": 3.434761481433514
+    },
+    {
+      "epoch": 7,
+      "tc_btjd": 3759.820451316736,
+      "tc_err_days": 0.004739191309863631,
+      "snr": 5.4397462912956165
+    },
+    {
+      "epoch": 8,
+      "tc_btjd": 3761.4606716351204,
+      "tc_err_days": 0.00437327546197106,
+      "snr": 5.370474066302041
+    },
+    {
+      "epoch": 9,
+      "tc_btjd": 3763.0970467842317,
+      "tc_err_days": 0.004496003725559013,
+      "snr": 5.1976663758878905
+    },
+    {
+      "epoch": 10,
+      "tc_btjd": 3764.7655599609498,
+      "tc_err_days": 0.006895980681090033,
+      "snr": 3.9912135729355858
+    },
+    {
+      "epoch": 11,
+      "tc_btjd": 3766.374443437151,
+      "tc_err_days": 0.004589666193783797,
+      "snr": 4.629552932368644
+    },
+    {
+      "epoch": 12,
+      "tc_btjd": 3768.0415065181924,
+      "tc_err_days": 0.004295213650515923,
+      "snr": 3.8625999661410733
+    },
+    {
+      "epoch": 13,
+      "tc_btjd": 3769.6916917970793,
+      "tc_err_days": 0.004262609653198141,
+      "snr": 5.380959889037585
+    },
+    {
+      "epoch": 14,
+      "tc_btjd": 3771.327361483825,
+      "tc_err_days": 0.003975956956707675,
+      "snr": 7.233747436697572
+    },
+    {
+      "epoch": 15,
+      "tc_btjd": 3772.9641504398883,
+      "tc_err_days": 0.005725941461727621,
+      "snr": 4.325170784216954
+    },
+    {
+      "epoch": 16,
+      "tc_btjd": 3774.6410772972527,
+      "tc_err_days": 0.005208105980279756,
+      "snr": 4.638468201979538
+    }
+  ],
+  "found_period": 1.644590761283898,
+  "sde": 15.085737168469743,
+  "tls_t0": 3748.3008531165246,
+  "tls_duration_days": 0.09677395717561921,
+  "timing_source": "tls",
+  "timing_period": 1.644590761283898,
+  "timing_t0": 3748.3008531165246,
+  "n_timed": 17,
+  "raw_detected": true,
+  "vetted": false,
+  "robust_p": 1.2434508407245004e-08,
+  "status": "ok",
+  "period_class": "mismatch",
+  "timing_period_class": "mismatch",
+  "injection_timing": {
+    "sampled_injected_epochs": 7,
+    "matched_epochs": 0,
+    "pairs": []
+  }
+}

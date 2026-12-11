@@ -1,0 +1,88 @@
+{
+  "tic_id": "151284882",
+  "sectors": [
+    71,
+    72,
+    87
+  ],
+  "products": [
+    "tess2023289093419-s0071-0000000151284882-0266-s_lc.fits",
+    "tess2023315124025-s0072-0000000151284882-0267-s_lc.fits",
+    "tess2024353092137-s0087-0000000151284882-0284-s_lc.fits"
+  ],
+  "masked_cadences": 3729,
+  "baseline_days": 453.2634487078021,
+  "injection": null,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC151284882",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_tls.png"
+  ],
+  "grid_period_min": 0.601605971524986,
+  "grid_period_max": 444.08394495094177,
+  "grid_period_count": 56811,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "control_period_windows": [
+    {
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 249,
+      "finite_grid_points": 56811,
+      "best_period_days": 3.0119109127902646,
+      "best_power": 1.2756286103412167,
+      "grid_points_with_higher_power": 4133,
+      "reference_period_days": 3.0
+    },
+    {
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 198,
+      "finite_grid_points": 56811,
+      "best_period_days": 5.999959936209355,
+      "best_power": 2.4540755361202713,
+      "grid_points_with_higher_power": 1882,
+      "reference_period_days": 6.0
+    },
+    {
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 157,
+      "finite_grid_points": 56811,
+      "best_period_days": 11.998150919740167,
+      "best_power": 4.375733896287561,
+      "grid_points_with_higher_power": 273,
+      "reference_period_days": 12.0
+    }
+  ],
+  "vetting_rotation_period_days": 7.860207355762338,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 20.726960031553947,
+  "sde": 8.307124143514127,
+  "tls_t0": 3248.571888836542,
+  "tls_duration_days": 0.1438199913514361,
+  "timing_source": "",
+  "timing_period": null,
+  "timing_t0": null,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok"
+}
