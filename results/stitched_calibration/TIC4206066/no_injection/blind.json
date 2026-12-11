@@ -1,0 +1,84 @@
+{
+  "tic_id": "4206066",
+  "sectors": [
+    32
+  ],
+  "products": [
+    "tess2020324010417-s0032-0000000004206066-0200-s_lc.fits"
+  ],
+  "masked_cadences": 1388,
+  "baseline_days": 25.81141160808511,
+  "injection": null,
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC4206066",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "32",
+    "--exptime",
+    "120",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": true,
+  "figures": [
+    "blind_tls.png"
+  ],
+  "grid_period_min": 0.6015529106746167,
+  "grid_period_max": 12.805010211486652,
+  "grid_period_count": 2309,
+  "pipeline": "spoc",
+  "cadence_s": 120,
+  "control_period_windows": [
+    {
+      "reference_period_days": 3.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 14,
+      "finite_grid_points": 2309,
+      "best_period_days": 3.01960007455933,
+      "best_power": 3.3888671166970683,
+      "grid_points_with_higher_power": 14
+    },
+    {
+      "reference_period_days": 6.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 11,
+      "finite_grid_points": 2309,
+      "best_period_days": 6.038472498460235,
+      "best_power": 2.897915063314267,
+      "grid_points_with_higher_power": 35
+    },
+    {
+      "reference_period_days": 12.0,
+      "relative_tolerance": 0.01,
+      "grid_points_in_window": 8,
+      "finite_grid_points": 2309,
+      "best_period_days": 11.959712099781402,
+      "best_power": 3.7990139558205906,
+      "grid_points_with_higher_power": 4
+    }
+  ],
+  "vetting_rotation_period_days": 8.01495037259931,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 7.5921285582378655,
+  "sde": 4.217347793698754,
+  "tls_t0": 2178.1685749521785,
+  "tls_duration_days": 0.12543556784252013,
+  "timing_source": "",
+  "timing_period": null,
+  "timing_t0": null,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok"
+}
