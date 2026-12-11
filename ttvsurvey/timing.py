@@ -101,6 +101,7 @@ def local_visits(
             "visit": [v.visit for v in usable],
             "t_mid_bjd": [v.t_mid + BTJD_OFFSET for v in usable],
             "n_epochs": [len(v.epochs) for v in usable],
+            "fitted_epochs": [",".join(map(str, v.epochs)) for v in usable],
             "offset_min": [v.fit.offset * MINUTES_PER_DAY for v in usable],
             "err_min": [v.err * MINUTES_PER_DAY for v in usable],
             "snr": [v.fit.snr for v in usable],

@@ -1,0 +1,3 @@
+tc_bjd,published_bjd,diff_min,diff_err_min,reference,shared_photometry,published_epoch
+2458796.72763017,2458796.7289,-1.828555092215538,,Dattilo et al. 2025 Table 6,TESS,1
+2460634.801465731,2460634.7904,15.93465305864811,,Dattilo et al. 2025 Table 6,TESS,324

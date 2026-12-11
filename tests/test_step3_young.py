@@ -25,6 +25,9 @@ def test_young_recovery_tables(fake_fetch, tmp_path, monkeypatch):
         {"tc_bjd": [T0 + 2457000.0], "tc_err": [0.001], "reference": "r",
          "shared_photometry": "TESS"}
     ).to_csv(published / "AU_Mic_b.csv", index=False)
+    pd.DataFrame({"tc_bjd": [T0 + 2457000.0 + 0.01, T0 + 2457000.0 - PERIOD + 0.04], "tc_err": 0.001,
+                  "reference": "test", "shared_photometry": "TESS", "published_epoch": [42, 41]}).to_csv(
+        published / "TOI-6109_b.csv", index=False)
     catalog = tmp_path / "catalog"
     catalog.mkdir()
     names = ["TOI-6109 b", "TOI-6109 c", "AU Mic b"]
@@ -36,8 +39,10 @@ def test_young_recovery_tables(fake_fetch, tmp_path, monkeypatch):
             "pl_trandep": 1.0, "sy_tmag": 10.0, "ttv_flag": 1,
         }
     ).to_csv(catalog / "nexsci_transiting_all.csv", index=False)
+    monkeypatch.setattr(step_recovery, "RESULTS_DIR", tmp_path)
     monkeypatch.setattr(step_recovery, "BENCH", bench)
     monkeypatch.setattr(step_recovery, "PUBLISHED", published)
+    monkeypatch.setattr(step_recovery_young, "TOI6109_BENCHMARK", tmp_path / "benchmark")
     monkeypatch.setattr(step_recovery_young, "CATALOG_DIR", catalog)
     monkeypatch.setattr(step_recovery_young, "RESULTS_DIR", tmp_path)
     monkeypatch.setattr(step_timing, "RUNS_DIR", tmp_path / "runs")
@@ -49,3 +54,10 @@ def test_young_recovery_tables(fake_fetch, tmp_path, monkeypatch):
     assert young.loc["AU Mic b", "raw_local_n_matched"] == 1
     visits = pd.read_csv(tmp_path / "recovery_toi6109_visits.csv")
     assert set(visits.planet) == set(names[:2])
+    comparison = pd.read_csv(tmp_path / "benchmark/visit_comparison.csv")
+    assert set(comparison.planet) == {"TOI-6109 b"}
+    assert (tmp_path / "runs/TOI-6109_b/epochs.csv").is_file()
+    assert (tmp_path / "midtimes_AU_Mic_b.csv").is_file()
+    assert comparison.n_reference.tolist() == [1]
+    assert (tmp_path / "benchmark/visit_timing.png").is_file()
+    assert comparison.published_median_offset_min.iloc[0] == pytest.approx(14.4, abs=1e-5)

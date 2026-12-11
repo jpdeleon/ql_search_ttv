@@ -121,7 +121,7 @@ def covered_count(time: np.ndarray, ephem: Ephem) -> int:
     return int(np.unique(epochs[near]).size)
 
 
-def process(row: dict, siblings: list[dict], runs: Path = RUNS_DIR) -> tuple[dict, pd.DataFrame]:
+def process(row: dict, siblings: list[dict], runs: Path | None = None) -> tuple[dict, pd.DataFrame]:
     """One planet: fetch, detrend, time, test visits and vet. Never raises."""
     record = {"planet_id": row["planet_id"], "tic_id": str(row["tic_id"])}
     try:
@@ -157,7 +157,7 @@ def process(row: dict, siblings: list[dict], runs: Path = RUNS_DIR) -> tuple[dic
             visit_route_pass=visit_pass,
             **vet(lc, ephem, timing, prot, events),
         )
-        out = runs / slug(row["planet_id"])
+        out = (RUNS_DIR if runs is None else runs) / slug(row["planet_id"])
         out.mkdir(parents=True, exist_ok=True)
         (out / "summary.json").write_text(json.dumps(record, indent=2, default=str) + "\n")
         timing.epochs.to_csv(out / "epochs.csv", index=False)
