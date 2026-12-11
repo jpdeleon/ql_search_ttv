@@ -27,7 +27,7 @@ def compare_local_tables(table, out):
         reference = pd.read_csv(ROOT / row.published_table)
         times.append(reference.assign(planet=row.planet, published_table=row.published_table))
     published = pd.concat(times, ignore_index=True).rename(
-        columns={"tc_bjd":"published_bjd", "tc_err":"published_err_days"})
+        columns={"tc_bjd": "published_bjd", "tc_err": "published_err_days", "sector": "published_sector"})
     epochs = pd.read_csv(RESULTS_DIR / "agol2025_epochs.csv").rename(columns={"planet_id":"planet"})
     planets = pd.read_csv(RESULTS_DIR / "agol2025_planets.csv").dropna(subset=["planet_id"])
     comparable = comparable_photometric_times(published)
