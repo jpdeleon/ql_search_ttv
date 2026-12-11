@@ -1,0 +1,10 @@
+benchmark,tic_id,sector,pipeline,cadence_s,flux_column,usable_points,range_ppt,product
+Kepler-478 b,63289259,14,qlp,1800,SAP_FLUX,1126,62.0853453874588,hlsp_qlp_tess_ffi_s0014-0000000063289259_tess_v01_llc.fits
+Kepler-478 b,63289259,15,qlp,1800,SAP_FLUX,228,1777.9074274003506,hlsp_qlp_tess_ffi_s0015-0000000063289259_tess_v01_llc.fits
+Kepler-478 b,63289259,40,qlp,600,SAP_FLUX,3602,24.09982383251197,hlsp_qlp_tess_ffi_s0040-0000000063289259_tess_v01_llc.fits
+Kepler-478 b,63289259,41,qlp,600,SAP_FLUX,3442,43.773552775382974,hlsp_qlp_tess_ffi_s0041-0000000063289259_tess_v01_llc.fits
+Kepler-478 b,63289259,54,qlp,600,SAP_FLUX,3397,119.8062419891357,hlsp_qlp_tess_ffi_s0054-0000000063289259_tess_v01_llc.fits
+Kepler-478 b,63289259,55,qlp,600,SAP_FLUX,2214,2185.029646381736,hlsp_qlp_tess_ffi_s0055-0000000063289259_tess_v01_llc.fits
+Kepler-478 b,63289259,74,qlp,200,SAP_FLUX,10875,50.44258832931514,hlsp_qlp_tess_ffi_s0074-0000000063289259_tess_v02_llc.fits
+Kepler-478 b,63289259,75,qlp,200,SAP_FLUX,6959,2743.135826289654,hlsp_qlp_tess_ffi_s0075-0000000063289259_tess_v02_llc.fits
+Kepler-478 b,63289259,81,qlp,200,SAP_FLUX,10219,40.01492857933042,hlsp_qlp_tess_ffi_s0081-0000000063289259_tess_v01_llc.fits

@@ -1,0 +1,7 @@
+planet,role,tic_id,cadence_s,sectors,status,catalog_period,found_period,period_class,other_planets_at_found_period,timed,raw,vetted,product
+Kepler-320 c,control,275575525,1800,"14,15",ok,17.934937,2.40516083244908,mismatch,,20,False,False,TIC275575525/qlp/1800s/blind.json
+Kepler-320 c,control,275575525,200,"74,75,81",ok,17.934937,2.4045606647665427,mismatch,,27,False,False,TIC275575525/qlp/200s/blind.json
+Kepler-320 c,control,275575525,600,"40,41,54,55",ok,17.934937,2.404462081510801,mismatch,,41,True,False,TIC275575525/qlp/600s/blind.json
+Kepler-478 b,benchmark,63289259,1800,"14,15",ok,13.2217576,15.89336774129863,mismatch,,0,False,False,TIC63289259/qlp/1800s/blind.json
+Kepler-478 b,benchmark,63289259,200,"74,75,81",ok,13.2217576,43.313855755009655,mismatch,,0,False,False,TIC63289259/qlp/200s/blind.json
+Kepler-478 b,benchmark,63289259,600,"40,41,54,55",ok,13.2217576,391.30006758220185,mismatch,,0,False,False,TIC63289259/qlp/600s/blind.json

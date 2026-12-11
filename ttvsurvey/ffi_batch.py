@@ -153,6 +153,8 @@ def summarize(catalog, results, output, manifest=None):
                  f"Quicklook revision `{SEARCH_REVISION}`. Each pipeline is searched separately at each measured cadence. "
                  "Target fits and figures are stored in `TIC<id>/<pipeline>/<cadence>s/`. "
                  "[Host outcomes and errors](host_pipeline_results.csv) · [Machine-readable summary](summary.json)", ""]
+        if (output / "cadence_results.md").is_file():
+            lines.extend(["[Benchmark and control periods, transit counts and figures](cadence_results.md)", ""])
         inventory = Path(manifest).with_name("ffi_summary.json")
         if Path(manifest).name == "ffi_host_sectors.csv" and inventory.is_file():
             stats = json.loads(inventory.read_text())

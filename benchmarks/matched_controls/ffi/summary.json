@@ -1,0 +1,11 @@
+{
+  "planned_unique_hosts": 2,
+  "all_pipelines_successful": 2,
+  "planned_pipeline_groups": 2,
+  "groups_pending": 0,
+  "groups_successful": 2,
+  "groups_failed": 0,
+  "ambiguous_pipeline_groups": 0,
+  "quicklook_vetted_groups": 0,
+  "vetted_groups": 0
+}

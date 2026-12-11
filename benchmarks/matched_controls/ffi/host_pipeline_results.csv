@@ -1,0 +1,3 @@
+tic_id,pipeline,gaia_dr3_id,tic,gaia,sectors,status,error,cadence_groups,vetted,raw_flags_on_disk,eligible_vetted_groups,identity_exclusions
+63289259,qlp,2128256492468364160,63289259,2128256492468364160,"[14, 15, 40, 41, 54, 55, 74, 75, 81]",ok,,3,0,0,0,
+275575525,qlp,2128079230577866880,275575525,2128079230577866880,"[14, 15, 40, 41, 54, 55, 74, 75, 81]",ok,,3,0,0,0,
