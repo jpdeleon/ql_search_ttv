@@ -1,0 +1,9 @@
+planet,sector,reported_tjd,bjd,tc_err_days,source_url,source_location
+HD 110067 d,23,1948.98,2458948.98,,https://doi.org/10.1038/s41586-023-06692-3,TESS photometry and Extended Data Fig. 1
+HD 110067 d,49,2646.6,2459646.6,,https://doi.org/10.1038/s41586-023-06692-3,Extended Data Fig. 1
+HD 110067 e,23,1937.851,2458937.851,,https://doi.org/10.1038/s41586-023-06692-3,Continuing the resonant chain
+HD 110067 e,49,2646.088,2459646.088,,https://doi.org/10.1038/s41586-023-06692-3,Continuing the resonant chain
+HD 110067 f,23,1943.6,2458943.6,,https://doi.org/10.1038/s41586-023-06692-3,Extended Data Fig. 1 and recovery of scattered-light cadences
+HD 110067 f,49,2641.5778,2459641.5778,,https://doi.org/10.1038/s41586-023-06692-3,Continuing the resonant chain
+HD 110067 g,23,1944.1,2458944.1,,https://doi.org/10.1038/s41586-023-06692-3,Extended Data Fig. 1 and recovery of scattered-light cadences
+HD 110067 g,49,2656.0944,2459656.0944,,https://doi.org/10.1038/s41586-023-06692-3,Continuing the resonant chain

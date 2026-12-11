@@ -68,6 +68,14 @@ def write_report(out, table):
     missing = table.loc[~has_times, "planet"].sort_values()
     lines.extend(["", "## Planets without a published timing reference", "",
                   ", ".join(missing) if len(missing) else "All planets have a reference.", "",
+                  "Luque et al. identify eight HD 110067 d–g transits in TESS sectors 23 and 49. "
+                  "The event labels lack per-transit uncertainties and are used for cycle identification. "
+                  "The native-cadence survey timed five of these events. The 30-minute biweight, GP and "
+                  "GP-joint fits timed four, three and two, respectively. All use the same TESS observations. "
+                  "[Published event labels](hd110067_observed_events.csv) · "
+                  "[Native-cadence matches](hd110067_survey_epoch_matches.csv) · "
+                  "[30-minute matches](hd110067_quicklook_post112_epoch_matches.csv) · "
+                  "[Discovery paper](https://doi.org/10.1038/s41586-023-06692-3)", "",
                   "## Measurements and reproduction", "",
                   "The [planet table](planets.csv) lists timing counts by source and paths to the "
                   "[individual published tables](../../data/published/). A planet counts once if "
