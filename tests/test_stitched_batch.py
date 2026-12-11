@@ -146,3 +146,33 @@ def test_control_summary_uses_current_catalog_and_available_figures(tmp_path, mo
     assert pd.isna(table.loc[20, "other_catalog_period_matches"])
     assert table.loc[20, "status"] == "pending"
     assert "figures" in table.loc[20, "reason"]
+
+
+def test_resumed_calibration_counts_valid_later_draw_before_first_worker(tmp_path, monkeypatch):
+    from ttvsurvey import step_injection
+
+    monkeypatch.setitem(stitched_batch.RUN_OUTPUTS, "calibration", tmp_path)
+    monkeypatch.setattr(step_injection, "select_hosts", lambda: (["42"], None))
+    monkeypatch.setattr(stitched_batch, "calibration_bins", lambda *args: None)
+    manifest = tmp_path / "products.csv"
+    manifest.write_text("tic_id,sector,product\n42,1,sector1.fits\n")
+    folder = tmp_path / "TIC42"
+    folder.mkdir()
+    saved = dict(status="ok", products=["sector1.fits"], quicklook_revision=stitched_batch.SEARCH_REVISION,
+                 raw_detected=True, quicklook_args=[], vetted=True)
+    (folder / "trial_35.json").write_text(json.dumps(saved))
+    (folder / "trial_34.json").write_text(json.dumps(dict(saved, products=["obsolete.fits"])))
+    seen = []
+
+    def worker(job):
+        if not seen:
+            initial = json.loads((tmp_path / "summary.json").read_text())
+            assert (initial["results_available"], initial["successful"], initial["vetted"]) == (1, 1, 1)
+        seen.append(job[2])
+        return {"status": "ok"}
+
+    monkeypatch.setattr(stitched_batch, "run_one", worker)
+    stitched_batch.run("calibration", 1, 60, manifest)
+    assert seen == list(range(35))
+    final = json.loads((tmp_path / "summary.json").read_text())
+    assert (final["results_available"], final["successful"], final["vetted"]) == (36, 36, 1)

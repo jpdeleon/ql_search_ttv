@@ -14,20 +14,27 @@ from ttvsurvey.config import RESULTS_DIR
 from ttvsurvey.stitched_search import CONTROL_OUTPUT, OUTPUT, RUN_OUTPUTS, SEARCH_REVISION, control_hosts
 
 
-def run_one(job):
-    kind, tic, index, table, products, timeout = job
-    calibration = kind == "calibration"
-    folder = RUN_OUTPUTS[kind] / f"TIC{tic}"
-    filename = f"trial_{index:02}" if calibration else "blind"
-    path = folder / (filename + ".json")
+def cached_result(path, kind, products):
     if path.exists():
         prior = json.loads(path.read_text())
         if (prior["status"] == "ok" and prior.get("products") == products
                 and prior.get("quicklook_revision") == SEARCH_REVISION
                 and "raw_detected" in prior and "quicklook_args" in prior
                 and (kind != "controls" or (prior.get("all_figures_requested") and prior.get("figures")))
-                and all((folder / name).is_file() for name in prior.get("figures", []))):
+                and all((path.parent / name).is_file() for name in prior.get("figures", []))):
             return prior
+    return None
+
+
+def run_one(job):
+    kind, tic, index, table, products, timeout = job
+    calibration = kind == "calibration"
+    folder = RUN_OUTPUTS[kind] / f"TIC{tic}"
+    filename = f"trial_{index:02}" if calibration else "blind"
+    path = folder / (filename + ".json")
+    prior = cached_result(path, kind, products)
+    if prior is not None:
+        return prior
     folder.mkdir(parents=True, exist_ok=True)
     command = [sys.executable, "-m", "ttvsurvey.stitched_search", "run", tic, "--products", str(table)]
     if kind == "controls":
@@ -635,6 +642,19 @@ def run(kind, workers, timeout, manifest):
     summary = dict(planned_hosts=len(intended), hosts_with_all_products=len(tics),
                    planned_trials=len(intended)*n_trials, results_available=0,
                    successful=0, failed=0, vetted=0)
+    if kind == "calibration":
+        pending = []
+        for job in jobs:
+            _, tic, index, _, products, _ = job
+            prior = cached_result(folder / f"TIC{tic}" / f"trial_{index:02}.json", kind, products)
+            if prior is None:
+                pending.append(job)
+                continue
+            summary["results_available"] += 1
+            summary["successful"] += 1
+            summary["vetted"] += bool(prior.get("vetted", False))
+        jobs = pending
+
     def save():
         path = folder / ("batch_progress.json" if kind in ("controls", "discovery") else "summary.json")
         tmp = path.with_suffix(".tmp")
@@ -653,6 +673,8 @@ def run(kind, workers, timeout, manifest):
                 control_report()
             if kind == "calibration" and summary["results_available"] % len(tics) == 0:
                 calibration_bins(folder, intended)
+    if kind == "calibration" and not jobs:
+        calibration_bins(folder, intended)
     if kind == "controls":
         summary = control_report()
     if kind == "discovery":
