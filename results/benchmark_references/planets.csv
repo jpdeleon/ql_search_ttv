@@ -543,9 +543,9 @@ V1298 Tau e,True,False,data/published/V1298_Tau_e.csv,,0,,,0,,0,0,0,0,6,0,True
 WASP-12 b,False,True,,https://epw.ipac.caltech.edu/results/targets/wasp-12_b.html,196,2456690.7086,2460226.9201,0,,0,147,0,229,0,0,True
 WASP-148 b,True,True,data/published/WASP-148_b.csv,https://epw.ipac.caltech.edu/results/targets/wasp-148_b.html,12,2458961.119,2459779.8554,0,,0,15,0,25,12,3,True
 WASP-18 b,True,False,,https://epw.ipac.caltech.edu/results/targets/wasp-18_b.html,94,2458354.45779,2460210.984,0,,0,104,0,118,0,0,True
-WASP-39 b,False,True,,https://epw.ipac.caltech.edu/results/targets/wasp-39_b.html,46,2455630.8902,2460099.8183,0,,0,7,0,30,0,0,True
+WASP-39 b,False,True,data/published/WASP-39_b.csv,https://epw.ipac.caltech.edu/results/targets/wasp-39_b.html,46,2455630.8902,2460099.8183,0,,0,7,0,30,5,0,True
 WASP-4 b,True,False,,https://epw.ipac.caltech.edu/results/targets/wasp-4_b.html,2,2459919.576,2460224.6956,0,,0,122,0,92,0,0,True
-WASP-43 b,True,False,,https://epw.ipac.caltech.edu/results/targets/wasp-43_b.html,314,2455977.9033,2460082.717,0,,0,167,0,178,0,0,True
+WASP-43 b,True,False,data/published/WASP-43_b.csv,https://epw.ipac.caltech.edu/results/targets/wasp-43_b.html,314,2455977.9033,2460082.717,0,,0,167,0,178,2,0,True
 WASP-47 b,True,True,data/published/WASP-47_b.csv,https://epw.ipac.caltech.edu/results/targets/wasp-47_b.html,1,2460193.8389,2460193.8389,0,,0,21,0,21,42,5,True
 WASP-47 d,True,True,data/published/WASP-47_d.csv,,0,,,0,,0,0,0,0,2,0,True
 WASP-47 e,False,True,data/published/WASP-47_e.csv,,0,,,0,,0,0,0,0,85,0,True

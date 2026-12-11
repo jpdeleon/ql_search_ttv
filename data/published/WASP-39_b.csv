@@ -1,0 +1,6 @@
+tc_bjd,tc_err,published_event_label,measurement_source,time_standard,reference,source_url
+2459771.3356398,0.0000197,1366o4-NIRSpec,JWST/NIRSpec,BJD_TDB,Wu et al. (2026) Table 3,https://content.cld.iop.org/journals/0067-0049/287/1/9/revision1/apjsaea075t3_mrt.txt
+2459783.5016002,0.0000354,1366o2-NIRCam,JWST/NIRCam,BJD_TDB,Wu et al. (2026) Table 3,https://content.cld.iop.org/journals/0067-0049/287/1/9/revision1/apjsaea075t3_mrt.txt
+2459787.5567543,0.0000128,1366o1-NIRISS,JWST/NIRISS,BJD_TDB,Wu et al. (2026) Table 3,https://content.cld.iop.org/journals/0067-0049/287/1/9/revision1/apjsaea075t3_mrt.txt
+2459791.6121998,0.0000876,1366o3-NIRSpec,JWST/NIRSpec,BJD_TDB,Wu et al. (2026) Table 3,https://content.cld.iop.org/journals/0067-0049/287/1/9/revision1/apjsaea075t3_mrt.txt
+2459990.3208355,0.0000324,2783o1-MIRI,JWST/MIRI,BJD_TDB,Wu et al. (2026) Table 3,https://content.cld.iop.org/journals/0067-0049/287/1/9/revision1/apjsaea075t3_mrt.txt

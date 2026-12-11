@@ -1,6 +1,6 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `e49b7ec-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `4732b32-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
@@ -10,6 +10,8 @@ The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [
 | Agol list only | 37/52 | 15 |
 | In both lists | 91/94 | 3 |
 | All planets | 525/550 | 25 |
+
+Wu et al. report five JWST transit times for [WASP-39 b](../../data/published/WASP-39_b.csv) and two for [WASP-43 b](../../data/published/WASP-43_b.csv). Both planets already have timing references. None of the five WASP-39 b observations shares an orbital cycle with a measured Agol survey transit. WASP-43 b belongs to the archive-only sample. [JWST timing catalog, Table 3](https://doi.org/10.3847/1538-4365/aea075)
 
 ## Planets without a published timing reference
 

@@ -11,7 +11,7 @@
   "archive_measurements": 1764,
   "with_ivshina_midtimes": 12,
   "with_holczer_midtimes": 346,
-  "with_local_published_table": 113,
+  "with_local_published_table": 115,
   "matching": "Exoplanet Watch uses normalized planet names. Kepler timing catalogs use NASA KOI identifiers and the Kepler planet crosswalk.",
   "time_standard": "Archive Tc and fit uncertainty retained as supplied; verify reduction time standard before BJD(TDB) comparisons."
 }

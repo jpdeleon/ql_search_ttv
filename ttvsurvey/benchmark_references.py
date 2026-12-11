@@ -69,6 +69,11 @@ def write_report(out, table):
         total = int(selected.sum())
         count = int((selected & has_times).sum())
         lines.append(f"| {label} | {count}/{total} | {total - count} |")
+    lines.extend(["", "Wu et al. report five JWST transit times for [WASP-39 b](../../data/published/WASP-39_b.csv) "
+                  "and two for [WASP-43 b](../../data/published/WASP-43_b.csv). Both planets already have timing "
+                  "references. None of the five WASP-39 b observations shares an orbital cycle with a measured "
+                  "Agol survey transit. WASP-43 b belongs to the archive-only sample. "
+                  "[JWST timing catalog, Table 3](https://doi.org/10.3847/1538-4365/aea075)"])
     missing = table.loc[~has_times, "planet"].sort_values()
     lines.extend(["", "## Planets without a published timing reference", "",
                   ", ".join(missing) if len(missing) else "All planets have a reference.", "",
