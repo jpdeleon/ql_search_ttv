@@ -40,6 +40,9 @@ def compare_local_tables(table, out):
     pairs.loc[pairs.catalog_half_duration_min.isna() | pairs.diff_min.isna(), "within_half_duration"] = pd.NA
     pairs.to_csv(out / "local_published_agol_comparison.csv", index=False)
     table["published_table_rows"] = table.planet.map(published.groupby("planet").size()).fillna(0).astype(int)
+    errors = pd.to_numeric(published.published_err_days, errors="raise")
+    with_error = published.loc[np.isfinite(errors) & errors.gt(0)].groupby("planet").size()
+    table["published_table_rows_with_uncertainty"] = table.planet.map(with_error).fillna(0).astype(int)
     table["agol_pairs_with_local_tables"] = table.planet.map(pairs.groupby("planet").size()).fillna(0).astype(int)
 
 
@@ -125,6 +128,9 @@ def write_report(out, table):
                   "[K2-184 b analysis](https://arxiv.org/pdf/2109.03346#page=18) · "
                   "[K2-342 b analysis](https://doi.org/10.1093/mnras/stab2305)", "",
                   "## Measurements and reproduction", "",
+                  f"Of {table.published_table_rows.sum():,} entries in the individual published tables, "
+                  f"{table.published_table_rows_with_uncertainty.sum():,} have a finite positive timing uncertainty. "
+                  "The per-planet counts include repeated observations or fits when supplied by the source. "
                   "The [planet table](planets.csv) lists timing counts by source and paths to the "
                   "[individual published tables](../../data/published/). A planet counts once if "
                   "it has a published table or a matching catalog timing. The separate "

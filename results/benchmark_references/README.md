@@ -1,6 +1,6 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `c13f2ce-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `db86755-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
@@ -35,7 +35,7 @@ Two K2 targets have published detections with timing residuals plotted against t
 
 ## Measurements and reproduction
 
-The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.
+Of 2,229 entries in the individual published tables, 2,182 have a finite positive timing uncertainty. The per-planet counts include repeated observations or fits when supplied by the source. The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.
 
 The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list published and survey times, their differences, and the observing instruments. The within_half_duration flag compares the absolute timing difference with half the catalog transit duration. A blank flag means the comparison could not be evaluated. The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) reports detection rates and links to the fits and figures.
 
