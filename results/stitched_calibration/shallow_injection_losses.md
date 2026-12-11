@@ -25,11 +25,16 @@ Of the 29 hosts with a rotation estimate, seven had a pre-injection peak within 
 
 ### Depth comparison across the same 40 hosts
 
-All 40 hosts completed the first constant-period draw at both 1,000 and 3,000 ppm. The blind search recovered the injected 3-day orbit with SDE ≥ 7 on 8/40 hosts at 1,000 ppm and 13/40 at 3,000 ppm. Eight hosts recovered it at both depths, five only at 3,000 ppm, and 27 at neither. At both depths the same two hosts had vetted timing signals at other periods. Neither depth produced a vetted timing signal at the injected orbit.
+All 40 hosts completed two constant-period draws at each depth. Each of the 80 pairs uses the same host and draw index. An orbit counts as recovered under the corresponding pipeline's published orbital criterion.
 
-Each pair uses identical cached products, sectors, transit masks and Quicklook settings. The seeded injection epoch differs between depths for every host, so the five additional recoveries measure the difference between these two sets of draws. They cannot be attributed to depth alone. The second draw is outside this comparison.
+| Pipeline | Both depths | Only 1,000 ppm | Only 3,000 ppm | Neither depth |
+| --- | ---: | ---: | ---: | ---: |
+| Native Quicklook | 17 | 0 | 12 | 51 |
+| Historical search | 18 | 0 | 17 | 45 |
 
-[Paired measurements for all 40 hosts](constant_3d_depth_comparison_draw0.csv) · [Seeded injection plan](injection_plan.csv). To reproduce, pair trial 00 and trial 04 by TIC, classify orbital recovery with `period_class == "P"` and `sde >= 7`, and compare timing decisions using `vetted` and `timing_period_class`.
+Native Quicklook recovered the orbit in at least one draw on 9/40 hosts at 1,000 ppm and 16/40 at 3,000 ppm. The historical counts were 10/40 and 19/40 hosts respectively. Every host recovered at the shallower depth was also recovered at the greater depth in each pipeline. These are orbital detections. The TOI-837 comparison below shows why a period match can have a pre-injection counterpart.
+
+The saved native fits agree on products, sectors, Quicklook revision and arguments for all 80 pairs. The mask counts agree for every pair in the seeded plan and in all 73 pairs with the counts recorded in both fit files. Each pair has the same injected duration and different injection epochs, so the comparison includes differences in phase coverage. [Decisions for both draws](historical_recovery_by_trial.csv) · [First-draw measurements](constant_3d_depth_comparison_draw0.csv) · [Seeded injection plan](injection_plan.csv).
 
 ### TOI-837 already has a peak within the three-day orbital recovery window
 
