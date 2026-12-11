@@ -1,0 +1,5 @@
+tic_id,sector,pipeline,cadence_s,period_days,timed_transits,quicklook_vetted,status,result
+301300706,39,qlp,600,14.469643626058357,0,False,ok,TIC301300706/qlp/600s/blind.json
+301300706,39,tess-spoc,600,0.8551811548204333,30,True,ok,TIC301300706/tess-spoc/600s/blind.json
+69883377,39,qlp,600,14.469187340156196,0,False,ok,TIC69883377/qlp/600s/blind.json
+69883377,39,tess-spoc,600,3.4636102093591075,0,False,ok,TIC69883377/tess-spoc/600s/blind.json

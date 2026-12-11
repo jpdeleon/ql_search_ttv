@@ -1,0 +1,5 @@
+tic_id,gaia_dr3_id,sep_arcsec,n_competing,pipeline,sector,planned_tic,conflicting_gaia,tic_match,source
+69883377,5996941824729995392,0.0079449222735702,0,qlp,39,1247277024,False,verified_parent,https://archive.stsci.edu/missions/tess/catalogs/targetinfo/tess_sector_39_drn56_artdupnolc_v01.txt
+301300706,5814281332380506240,0.0034775940335664,0,qlp,39,1310815606,True,verified_parent,https://archive.stsci.edu/missions/tess/catalogs/targetinfo/tess_sector_39_drn56_artdupnolc_v01.txt
+69883377,5996941824729995392,0.0079449222735702,0,tess-spoc,39,1247277024,False,verified_parent,https://archive.stsci.edu/missions/tess/catalogs/targetinfo/tess_sector_39_drn56_artdupnolc_v01.txt
+301300706,5814281332380506240,0.0034775940335664,0,tess-spoc,39,1310815606,True,verified_parent,https://archive.stsci.edu/missions/tess/catalogs/targetinfo/tess_sector_39_drn56_artdupnolc_v01.txt

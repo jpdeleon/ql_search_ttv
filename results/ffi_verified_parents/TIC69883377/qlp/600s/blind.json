@@ -1,0 +1,46 @@
+{
+  "tic_id": "69883377",
+  "gaia_dr3_id": "5996941824729995392",
+  "pipeline": "qlp",
+  "sectors": [
+    39
+  ],
+  "products": [
+    "hlsp_qlp_tess_ffi_s0039-0000000069883377_tess_v01_llc.fits"
+  ],
+  "cadence_s": 600,
+  "manifest": "results/discovery_coverage/ffi_verified_parent_sectors.csv",
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC69883377",
+    "--pipeline",
+    "QLP",
+    "--sector",
+    "39",
+    "--exptime",
+    "600",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": false,
+  "grid_period_min": 0.6011990826082302,
+  "grid_period_max": 27.350665075144853,
+  "grid_period_count": 2816,
+  "timed_epochs": [],
+  "found_period": 14.469187340156196,
+  "sde": 27.802574126781465,
+  "tls_t0": 2368.3153311518154,
+  "tls_duration_days": 0.047356377555490645,
+  "timing_source": "",
+  "timing_period": null,
+  "timing_t0": null,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok"
+}
