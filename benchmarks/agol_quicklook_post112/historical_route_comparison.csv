@@ -1,0 +1,95 @@
+planet_id,historical_planet,historical_visit,biweight_planet,biweight_visit,gp_planet,gp_visit,gp-joint_planet,gp-joint_visit
+K2-146 b,False,False,False,False,False,False,False,False
+K2-146 c,False,False,False,False,False,False,False,False
+K2-24 b,False,False,False,False,False,False,False,False
+K2-24 c,False,False,False,False,False,False,False,False
+TRAPPIST-1 b,False,False,False,False,False,False,False,False
+TRAPPIST-1 c,False,False,False,False,False,False,False,False
+TRAPPIST-1 d,False,False,False,False,False,False,False,False
+TRAPPIST-1 e,False,False,False,False,False,False,False,False
+TRAPPIST-1 f,False,False,False,False,False,False,False,False
+TRAPPIST-1 g,False,False,False,False,False,False,False,False
+TRAPPIST-1 h,False,False,False,False,False,False,False,False
+TOI-1803 b,False,False,False,False,False,False,False,False
+TOI-1803 c,False,False,False,False,False,False,False,False
+WASP-47 b,False,False,False,False,False,False,False,False
+WASP-47 d,False,False,False,False,False,False,False,False
+AU Mic b,False,True,False,False,False,False,False,False
+AU Mic c,False,False,False,False,False,False,False,False
+Kepler-9 b,False,False,False,False,False,False,False,False
+Kepler-9 c,False,False,False,False,False,False,False,False
+TOI-2015 b,False,True,False,False,False,False,False,False
+Kepler-108 b,False,False,False,False,False,False,False,False
+Kepler-108 c,False,False,False,False,False,False,False,False
+Kepler-223 b,False,False,False,False,False,False,False,False
+Kepler-223 c,False,False,False,False,False,False,False,False
+Kepler-223 d,False,False,False,False,False,False,False,False
+Kepler-223 e,False,False,False,False,False,False,False,False
+Kepler-46 b,False,False,False,False,False,False,False,False
+Kepler-46 d,False,False,False,False,False,False,False,False
+TOI-1130 b,False,False,False,False,False,False,False,False
+TOI-1130 c,False,True,False,False,False,False,True,False
+TOI-2076 b,False,True,False,False,False,False,False,False
+TOI-2076 c,False,False,False,False,False,False,False,False
+TOI-2076 d,False,False,False,False,False,False,False,False
+WASP-148 b,True,False,False,False,False,False,False,False
+Kepler-117 b,False,False,False,False,False,False,False,False
+Kepler-117 c,False,False,False,False,False,False,False,False
+Kepler-30 b,False,False,False,False,False,False,False,False
+Kepler-30 c,False,False,False,False,False,False,False,False
+Kepler-30 d,False,False,False,False,False,False,False,False
+LP 791-18 c,False,False,False,False,False,False,False,False
+LP 791-18 d,False,True,False,False,False,False,False,False
+TOI-178 d,False,True,False,False,False,False,False,False
+TOI-178 e,False,True,False,False,False,False,False,False
+TOI-178 f,False,False,False,False,False,False,False,False
+TOI-178 g,False,False,False,False,False,False,False,False
+Kepler-11 b,False,False,False,False,False,False,False,False
+Kepler-11 c,False,False,False,False,False,False,False,False
+Kepler-11 d,False,False,False,False,False,False,False,False
+Kepler-11 e,False,False,False,False,False,False,False,False
+Kepler-11 f,False,False,False,False,False,False,False,False
+Kepler-11 g,False,False,False,False,False,False,False,False
+Kepler-18 b,False,False,False,False,False,False,False,False
+Kepler-18 c,False,False,False,False,False,False,False,False
+Kepler-18 d,False,False,False,False,False,False,False,False
+Kepler-19 b,False,False,False,False,False,False,False,False
+Kepler-419 b,False,False,False,False,False,False,False,False
+TOI-1136 b,False,False,False,False,False,False,False,False
+TOI-1136 c,False,True,False,False,False,False,False,False
+TOI-1136 d,True,True,True,False,False,False,False,False
+TOI-1136 e,False,False,True,False,False,False,False,False
+TOI-1136 f,False,False,False,False,False,False,False,False
+TOI-1136 g,False,True,False,False,False,False,False,False
+TOI-270 c,True,True,True,False,False,False,True,False
+TOI-270 d,False,False,False,False,False,False,False,False
+HIP 41378 b,False,True,False,False,False,False,False,False
+HIP 41378 c,False,True,False,False,False,False,False,False
+KOI-142 b,False,False,False,False,False,False,False,False
+KOI-94 c,False,False,False,False,False,False,False,False
+KOI-94 d,False,False,False,False,False,False,False,False
+KOI-94 e,False,True,False,False,False,False,False,False
+Kepler-51 b,False,False,False,False,False,False,False,False
+Kepler-51 c,False,False,False,False,False,False,False,False
+Kepler-51 d,False,False,False,False,False,False,False,False
+TOI-1266 b,True,True,True,False,False,False,False,False
+TOI-1266 c,False,False,False,False,False,False,False,False
+Kepler-35 b,False,False,False,False,False,False,False,False
+Kepler-47 b,False,False,False,False,False,False,False,False
+Kepler-47 c,False,False,False,False,False,False,False,False
+Kepler-47 d,False,False,False,False,False,False,False,False
+Kepler-36 b,False,False,False,False,False,False,False,False
+Kepler-36 c,False,False,False,False,False,False,False,False
+KOI-13 b,False,False,True,False,True,False,False,False
+Kepler-16 b,False,False,False,False,False,False,False,False
+TOI-1408 b,True,True,True,False,True,False,True,False
+TOI-1408 c,False,False,False,False,False,False,False,False
+TOI-2202 b,True,True,True,False,True,False,True,False
+TOI-2525 b,False,False,True,False,True,False,False,False
+TOI-2525 c,False,True,True,False,False,False,False,False
+TOI-4562 b,False,False,False,False,False,False,False,False
+TOI-1246 d,False,True,False,False,False,False,False,False
+TOI-1246 e,False,True,False,False,False,False,False,False
+TOI-199 b,True,True,True,False,False,False,True,False
+TOI-216.01,True,True,True,False,True,False,True,False
+TOI-216.02,False,False,False,False,False,False,False,False

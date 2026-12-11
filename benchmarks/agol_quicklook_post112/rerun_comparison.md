@@ -21,6 +21,12 @@ The historical native-cadence reduction recovered 23/94 (24.5%). At 30-minute ca
 
 [Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)
 
+## Recovery by timing route
+
+Of 14 historical-only recoveries, 13 passed only the historical visit test. The historical planet route alone recovered the following among those losses: WASP-148 b. The 30-minute methods recovered 0/94 through the visit route.
+
+Using only the planet route on both reductions, the historical run recovered 8/94, and at least one of the three 30-minute methods recovered 12/94. They shared 7 planet-route recoveries. The latter count combines three methods and the cadences differ. [Decisions by planet, method and timing route](historical_route_comparison.csv)
+
 ## Empirical false-alarm probability
 
 | Method | Sample | Planets | Finite before | Finite after | Changed among paired finite values |

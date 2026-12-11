@@ -119,6 +119,34 @@ def write_report(folder, changes, table, nulls=None):
                   f"Both missed {(~historical & ~current).sum()}. The cadence and reduction changed together, "
                   "so this comparison cannot isolate a software-revision effect.", "",
                   "[Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)"])
+    original = pd.read_csv(ROOT / "results/agol2025_timing.csv").set_index("planet_id", verify_integrity=True)
+    sample = flagged.set_index("planet_id", verify_integrity=True)
+    routes = original.loc[sample.index, ["planet_route_pass", "visit_route_pass"]].eq(True)
+    if not routes.any(axis=1).equals(sample.original_pass):
+        raise ValueError("Historical route decisions disagree with the frozen benchmark")
+    routes.columns = ["historical_planet", "historical_visit"]
+    for method in METHODS:
+        routes[f"{method}_planet"] = sample[f"{method}_planet_route"].eq(True)
+        routes[f"{method}_visit"] = sample[f"{method}_visit_route"].eq(True)
+    native_planet = routes[[f"{m}_planet" for m in METHODS]].any(axis=1)
+    native_visit = routes[[f"{m}_visit" for m in METHODS]].any(axis=1)
+    native = native_planet | native_visit
+    if not native.equals(sample[[f"{m}_benchmark_pass" for m in METHODS]].any(axis=1)):
+        raise ValueError("Native route decisions disagree with the frozen benchmark")
+    lost = sample.original_pass & ~native
+    visit_only = routes.historical_visit & ~routes.historical_planet
+    routes.to_csv(folder / "historical_route_comparison.csv")
+    lines.extend(["", "## Recovery by timing route", "",
+                  f"Of {lost.sum()} historical-only recoveries, {(lost & visit_only).sum()} passed only the "
+                  "historical visit test. The historical planet route alone recovered the following among those losses: "
+                  f"{', '.join(routes.index[lost & routes.historical_planet]) or 'none'}. "
+                  f"The 30-minute methods recovered {native_visit.sum()}/{len(routes)} through the visit route.", "",
+                  f"Using only the planet route on both reductions, the historical run recovered "
+                  f"{routes.historical_planet.sum()}/{len(routes)}, and at least one of the three "
+                  f"30-minute methods recovered {native_planet.sum()}/{len(routes)}. "
+                  f"They shared {(routes.historical_planet & native_planet).sum()} planet-route recoveries. "
+                  "The latter count combines three methods and the cadences differ. "
+                  "[Decisions by planet, method and timing route](historical_route_comparison.csv)"])
     if nulls is not None:
         lines.extend(["", "## Empirical false-alarm probability", "",
                       "| Method | Sample | Planets | Finite before | Finite after | Changed among paired finite values |",
