@@ -552,6 +552,10 @@ def control_report():
                       "within 1%. A companion match is recorded separately in the planet outcomes. "
                       "[Orbits on all control hosts](catalog_orbits.csv) come from the 2026-12-03 "
                       "NExScI transiting-planet snapshot.", ""])
+    if (CONTROL_OUTPUT / "transit_mask_comparison.csv").is_file():
+        lines.extend(["Four control hosts also appear in the injection calibration. Their "
+                      "[paired blind fits](transit_mask_comparison.csv) compare the original photometry "
+                      "with the same sector products after masking known transits, before any injection.", ""])
     sectors = hosts.control_tic_id.map(manifest.groupby("tic_id").sector.nunique()).fillna(0)
     lines.extend(["| Sectors per host | Planned hosts | Completed hosts | Vetted flags on completed hosts |",
                   "| --- | ---: | ---: | ---: |"])
