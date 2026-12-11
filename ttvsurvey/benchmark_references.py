@@ -99,6 +99,11 @@ def write_report(out, table):
                   "These rounded photodynamical times identify observed cycles. The figure gives no "
                   "per-event uncertainty for a precision timing comparison. "
                   "[Eberhardt, Fig. 4.6](https://archiv.ub.uni-heidelberg.de/volltextserver/36957/1/Dissertation_Jan_Eberhardt.pdf#page=76)", "",
+                  "TOI-2076 e is the innermost planet, on a 3.02-day orbit. Barber et al. attempted "
+                  "to fit its individual transit times, but the shallow transits frequently gave "
+                  "unconverged fits and the TTV amplitude remained unconstrained. The inventory "
+                  "has timing references for b, c and d. "
+                  "[Barber et al., §5.1](https://ui.adsabs.harvard.edu/abs/2025AJ....170...32B) · [Released data](https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/AJ/170/32)", "",
                   "## Measurements and reproduction", "",
                   "The [planet table](planets.csv) lists timing counts by source and paths to the "
                   "[individual published tables](../../data/published/). A planet counts once if "
