@@ -1,0 +1,3 @@
+model,train_through_sector,train_epochs,test_epochs,test_median_abs_residual_min,test_rms_residual_min,training_sinusoid_semiamplitude_min
+linear,76,63,27,4.265443289028278,5.048196001560681,
+linear_plus_138d,76,63,27,1.8629803209681262,2.868664440934932,7.435413565900389
