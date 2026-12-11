@@ -199,6 +199,8 @@ def stitched_coverage():
                             f"timed {row['n_timed']} transits at {row['timing_period']:.5f} days."
                             if row.get("timing_period") else f"The [sector {sector} replay for TIC {tic}]"
                             f"({name}/result.json) produced no timing period.", ""])
+            if (folder / name / "README.md").is_file():
+                summary.extend([f"[Sector {sector} timing comparison for TIC {tic}]({name}/README.md)", ""])
     if (folder / "pilot_flag_sector_omissions.csv").exists():
         summary.extend(["The three archived pilot TTV flags were replayed against a linear "
                         "ephemeris with each contributing sector omitted. TIC 319935128 passed "

@@ -25,6 +25,8 @@ TIC 253181080 originally failed its TIC lookup. The [offline rerun](../stitched_
 
 The [sector 92 replay for TIC 323671287](TIC323671287_s092/result.json) timed 24 transits at 0.78838 days.
 
+[Sector 92 timing comparison for TIC 323671287](TIC323671287_s092/README.md)
+
 The three archived pilot TTV flags were replayed against a linear ephemeris with each contributing sector omitted. TIC 319935128 passed the timing cut in all five omissions, TIC 91949065 in all six. TIC 12743469 had only three timings across two sectors and neither omission left enough timings to test. [Sector-omission results](pilot_flag_sector_omissions.csv)
 
 | Pilot-flagged TIC | Pilot period (days) | Stitched period (days) | Timed transits | Stitched vetted flag |
