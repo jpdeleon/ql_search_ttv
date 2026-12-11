@@ -99,6 +99,7 @@ def write_report(out, table):
                   "TOI-5404.01 has no archive TTV flag and contributes zero planets to the 94-planet recovery denominator. "
                   "[Review, p. 21](https://britastro.org/wp-content/uploads/2022/11/Fabrycky_Agol_TTVs_2025.pdf#page=22) · "
                   "[Vítková et al.](https://arxiv.org/abs/2412.05609)", "",
+                  "Only 2/14 published TOI-4504 c midpoints fall inside the frozen two-duration timing window (±14.99 hours around the 82.819093-day catalog ephemeris at BJD 2458400.937291). Those two are in sectors 3 and 6. All nine published events with cached two-minute SPOC photometry at the midpoint fall outside the window. This measures search-window coverage before fitting. [Per-event window comparison](toi4504_c_benchmark_window.csv)", "",
                   "For TOI-561 b, Patel et al. Table 2 gives a single reference epoch from a joint fit to CHEOPS and TESS. "
                   "Their separate fits to individual CHEOPS transits held the timing fixed and varied only the planet-to-star radius ratio. "
                   "Those fits supply no independent per-event timing uncertainties for the benchmark. "
