@@ -30,3 +30,11 @@ All 40 hosts completed the first constant-period draw at both 1,000 and 3,000 pp
 Each pair uses identical cached products, sectors, transit masks and Quicklook settings. The seeded injection epoch differs between depths for every host, so the five additional recoveries measure the difference between these two sets of draws. They cannot be attributed to depth alone. The second draw is outside this comparison.
 
 [Paired measurements for all 40 hosts](constant_3d_depth_comparison_draw0.csv) · [Seeded injection plan](injection_plan.csv). To reproduce, pair trial 00 and trial 04 by TIC, classify orbital recovery with `period_class == "P"` and `sde >= 7`, and compare timing decisions using `vetted` and `timing_period_class`.
+
+### TOI-837 already has a peak within the three-day orbital recovery window
+
+After masking the cataloged 8.3249113-day transit of TOI-837 b, the uninjected search selected 2.994525 days (SDE 22.89) and timed 45 events. The two three-day, 3,000 ppm constant-period draws selected 2.994229 and 2.994574 days (SDE 23.53 and 22.57) and timed 46 events apiece. All three fits used the same seven SPOC sectors and excluded the same 3,767 cadences. All three triggered the raw timing test and were rejected by the rotation-alias veto at an estimated rotation period of 2.978745 days.
+
+Of the 46 measured mid-times per injected draw, 30 in the first draw and 35 in the second coincided with events timed in the uninjected light curve. The median absolute offsets for those pairs were 4.76 and 4.52 minutes. Matching used half the injected transit duration and every pair was unique within its draw. Against the known injected centers, only 9/56 and 2/60 sampled transits matched. The two draws count toward orbital recovery under the published period and SDE criterion, but the uninjected comparison shows that a qualifying peak already existed.
+
+[Uninjected fit](TIC460205581/no_injection/blind.json) · [Uninjected timing diagram](TIC460205581/no_injection/blind_ttv.png) · [First draw](TIC460205581/trial_04.json) · [Second draw](TIC460205581/trial_05.json)
