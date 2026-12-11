@@ -7,8 +7,8 @@ TOI-1130 b,blind,mismatch,8.345575458792968,3,False,0.7757100687740603,0.0085846
 TOI-1130 b,targeted,P,4.074554,0,False,,,,no published table on disk,0,TOI-1130,signal,TIC254113311_s104_pdcsap_sc_tls.h5,,,
 TOI-1130 c,blind,P,8.345575458792968,3,False,0.7757100687740603,0.008584630203222157,0.008584630203222157,no published table on disk,0,TOI-1130,signal,TIC254113311_s104_pdcsap_sc_tls.h5,,,
 TOI-1130 c,targeted,P,8.35019,0,False,,,,no published table on disk,0,TOI-1130,signal,TIC254113311_s104_pdcsap_sc_tls.h5,,,
-WASP-148 b,blind,P,8.80531661542983,5,False,3.2393740378392977,0.11047196375994005,0.22568815338143808,no published table on disk,0,WASP-148,signal,TIC115524421_s78-79_pdcsap_sc_tls.h5,,,
-WASP-148 b,targeted,P,8.803809,5,False,3.2193834571080515,0.09129207583233236,0.20785724266571692,no published table on disk,0,WASP-148,signal,TIC115524421_s78-79_pdcsap_sc_tls.h5,,,
+WASP-148 b,blind,P,8.80531661542983,5,False,3.2393740378392977,0.11047196375994005,0.22568815338143808,"compared (VarAstro 12158 (DQ 5 (poor)), VarAstro 12159 (DQ 5 (poor)), ExoClock PWS Trevinca 2024-06-05 (reconstructed from O-C))",2,WASP-148,signal,TIC115524421_s78-79_pdcsap_sc_tls.h5,6.7950258404016495,19.855407342488444,independent ground
+WASP-148 b,targeted,P,8.803809,5,False,3.2193834571080515,0.09129207583233236,0.20785724266571692,"compared (VarAstro 12158 (DQ 5 (poor)), VarAstro 12159 (DQ 5 (poor)), ExoClock PWS Trevinca 2024-06-05 (reconstructed from O-C))",2,WASP-148,signal,TIC115524421_s78-79_pdcsap_sc_tls.h5,6.7857420444488525,19.890369245951337,independent ground
 TOI-2202 b,blind,P,11.9196450702546,5,False,3.1802953062287997,0.00030879202731208804,0.13320170860721603,no published table on disk,0,TOI-2202,signal,TIC358107516_s94-96_pdcsap_sc_tls.h5,,,
 TOI-2202 b,targeted,P,11.912608,5,False,3.1291224590313504,0.016401280090395893,0.1783385119568339,no published table on disk,0,TOI-2202,signal,TIC358107516_s94-96_pdcsap_sc_tls.h5,,,
 TOI-6109 b,blind,mismatch,36.79176687249071,0,False,,,,no published table on disk,0,TOI-6109,signal,TIC384984325_s18+58+85_pdcsap_sc_tls.h5,,,
