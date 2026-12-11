@@ -17,6 +17,8 @@ HD 110067 d, HD 110067 e, HD 110067 f, HD 110067 g, HR 858 c, K2-138 b, K2-184 b
 
 Luque et al. identify eight HD 110067 d–g transits in TESS sectors 23 and 49. The event labels lack per-transit uncertainties and are used for cycle identification. The native-cadence survey timed five of these events. The 30-minute biweight, GP and GP-joint fits timed four, three and two, respectively. All use the same TESS observations. [Published event labels](hd110067_observed_events.csv) · [Native-cadence matches](hd110067_survey_epoch_matches.csv) · [30-minute matches](hd110067_quicklook_post112_epoch_matches.csv) · [Discovery paper](https://doi.org/10.1038/s41586-023-06692-3)
 
+For K2-138 b, Vivien et al. list three literature epochs in Table C.1, two at the same cycle. Christiansen et al. report insufficient signal to time individual K2 transits of b, and Vivien et al. report no confirmed b transit in their CHEOPS visits. The three entries therefore supply no verified event-by-event timing series for this comparison. [K2 discovery analysis](https://exoplanetarchive.ipac.caltech.edu/docs/aj_155_2_57.pdf#page=7) · [CHEOPS analysis and Table C.1](https://www.aanda.org/articles/aa/pdf/2024/08/aa48013-23.pdf#page=12)
+
 ## Measurements and reproduction
 
 The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.
