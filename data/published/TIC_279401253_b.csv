@@ -1,0 +1,2 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,time_standard,reference,source_url
+2459151.054,0.001,0.001,0.001,TESS Sector 31,BJD (scale unspecified),Bozhilov et al. (2023) single-transit photometric fit section 3.2.1,https://arxiv.org/pdf/2302.10838#page=5

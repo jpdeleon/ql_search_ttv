@@ -443,7 +443,7 @@ LP 791-18 c,True,True,data/published/LP_791-18_c.csv,,0,,,0,,0,0,0,14,29,0,True
 LP 791-18 d,True,True,data/published/LP_791-18_d.csv,,0,,,0,,0,0,0,0,43,0,True
 PH1 b,False,True,data/published/PH1_b.csv,,0,,,0,,0,0,0,0,7,0,True
 Qatar-1 b,True,False,,https://epw.ipac.caltech.edu/results/targets/qatar-1_b.html,498,2455668.9223,2460225.7894,0,,0,179,0,347,0,0,True
-TIC 279401253 b,False,True,,,0,,,0,,0,0,0,0,0,0,False
+TIC 279401253 b,False,True,data/published/TIC_279401253_b.csv,,0,,,0,,0,0,0,0,1,0,True
 TOI-1130 b,True,True,data/published/TOI-1130_b.csv,https://epw.ipac.caltech.edu/results/targets/toi-1130_b.html,1,2459033.62,2459033.62,0,,0,0,16,10,39,0,True
 TOI-1130 c,True,True,data/published/TOI-1130_c.csv,,0,,,0,,0,0,9,10,31,2,True
 TOI-1136 b,True,True,data/published/TOI-1136_b.csv,,0,,,0,,0,0,0,0,34,5,True
