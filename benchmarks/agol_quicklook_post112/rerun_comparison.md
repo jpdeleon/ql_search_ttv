@@ -23,6 +23,16 @@ The historical native-cadence reduction recovered 23/94 (24.5%). At 30-minute ca
 
 [Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)
 
+## Timing coverage at 30-minute cadence
+
+All 94 archive-flagged planets had usable photometry. For 33/94, all three methods returned zero timed transits.
+
+| Method | Zero timed transits | 1–2 timed transits | 3+ timed transits |
+| --- | ---: | ---: | ---: |
+| biweight | 39 | 23 | 32 |
+| gp | 51 | 19 | 24 |
+| gp-joint | 45 | 16 | 33 |
+
 ## Where the two GP methods disagree
 
 Both methods recovered 3 planets. Wōtan GP alone recovered 2, GP-joint alone recovered 3, and 86 passed neither. Their union recovered 8/94. The table lists survey decisions with the number of timed transits, the timing p-value after dropping the worst transit, and median transit signal-to-noise.

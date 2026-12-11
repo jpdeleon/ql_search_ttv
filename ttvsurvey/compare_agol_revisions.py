@@ -129,6 +129,19 @@ def write_report(folder, changes, table, nulls=None):
                   f"Both missed {(~historical & ~current).sum()}. The cadence and reduction changed together, "
                   "so this comparison cannot isolate a software-revision effect.", "",
                   "[Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)"])
+    timed = flagged[[f"{method}_n_timed" for method in METHODS]]
+    if not timed.ge(0).all().all():
+        raise ValueError("Missing or negative transit count for a flagged planet")
+    zero_all = timed.eq(0).all(axis=1).sum()
+    lines.extend(["", "## Timing coverage at 30-minute cadence", "",
+                  f"All {len(flagged)} archive-flagged planets had usable photometry. "
+                  f"For {zero_all}/{len(flagged)}, all three methods returned zero timed transits.", "",
+                  "| Method | Zero timed transits | 1–2 timed transits | 3+ timed transits |",
+                  "| --- | ---: | ---: | ---: |"])
+    for method in METHODS:
+        counts = timed[f"{method}_n_timed"]
+        lines.append(f"| {method} | {counts.eq(0).sum()} | {counts.between(1, 2).sum()} | "
+                     f"{counts.ge(3).sum()} |")
     gp = flagged.gp_benchmark_pass.eq(True)
     joint = flagged["gp-joint_benchmark_pass"].eq(True)
     lines.extend(["", "## Where the two GP methods disagree", "",
