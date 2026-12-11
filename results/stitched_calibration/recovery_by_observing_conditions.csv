@@ -2,17 +2,17 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 0.0,"[0.0, 30.0)",162,9,36,126,0,0,0,baseline_days_bin
 0.0,"[30.0, 365.0)",126,7,28,98,0,4,0,baseline_days_bin
 0.0,"[365.0, inf)",432,24,96,336,0,5,1,baseline_days_bin
-10.0,"[0.0, 30.0)",81,9,17,64,0,0,0,baseline_days_bin
+10.0,"[0.0, 30.0)",81,9,18,63,0,0,0,baseline_days_bin
 10.0,"[30.0, 365.0)",63,7,12,51,0,2,0,baseline_days_bin
-10.0,"[365.0, inf)",216,24,43,173,0,3,2,baseline_days_bin
+10.0,"[365.0, inf)",216,24,46,170,0,3,2,baseline_days_bin
 30.0,"[0.0, 30.0)",81,9,9,72,0,0,0,baseline_days_bin
 30.0,"[30.0, 365.0)",63,7,8,55,0,1,0,baseline_days_bin
 30.0,"[365.0, inf)",216,24,25,191,0,3,2,baseline_days_bin
 0.0,"[0.0, 200.0)",172,40,41,131,0,3,1,modulation_days_bin
 0.0,"[200.0, 400.0)",265,40,63,202,0,3,0,modulation_days_bin
 0.0,"[400.0, inf)",283,40,56,227,0,3,0,modulation_days_bin
-10.0,"[0.0, 200.0)",82,34,16,66,0,2,0,modulation_days_bin
-10.0,"[200.0, 400.0)",125,40,27,98,0,2,1,modulation_days_bin
+10.0,"[0.0, 200.0)",82,34,18,64,0,2,0,modulation_days_bin
+10.0,"[200.0, 400.0)",125,40,29,96,0,2,1,modulation_days_bin
 10.0,"[400.0, inf)",153,39,29,124,0,1,1,modulation_days_bin
 30.0,"[0.0, 200.0)",73,36,10,63,0,1,0,modulation_days_bin
 30.0,"[200.0, 400.0)",150,40,16,134,0,1,0,modulation_days_bin
@@ -21,24 +21,24 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 0.0,"[0.25, 0.5)",187,40,40,147,0,4,0,rotation_phase_bin
 0.0,"[0.5, 0.75)",165,39,41,124,0,3,1,rotation_phase_bin
 0.0,"[0.75, 1.0)",181,38,36,145,0,1,0,rotation_phase_bin
-10.0,"[0.0, 0.25)",88,36,15,73,0,3,1,rotation_phase_bin
-10.0,"[0.25, 0.5)",94,39,21,73,0,0,0,rotation_phase_bin
+10.0,"[0.0, 0.25)",88,36,16,72,0,3,1,rotation_phase_bin
+10.0,"[0.25, 0.5)",94,39,22,72,0,0,0,rotation_phase_bin
 10.0,"[0.5, 0.75)",91,35,17,74,0,1,1,rotation_phase_bin
-10.0,"[0.75, 1.0)",87,35,19,68,0,1,0,rotation_phase_bin
+10.0,"[0.75, 1.0)",87,35,21,66,0,1,0,rotation_phase_bin
 30.0,"[0.0, 0.25)",92,39,10,82,0,1,0,rotation_phase_bin
 30.0,"[0.25, 0.5)",93,37,9,84,0,1,1,rotation_phase_bin
 30.0,"[0.5, 0.75)",86,37,12,74,0,0,0,rotation_phase_bin
 30.0,"[0.75, 1.0)",88,39,11,77,0,2,1,rotation_phase_bin
 30.0,unknown,1,1,0,1,0,0,0,rotation_phase_bin
 0.0,120,720,40,160,560,0,9,1,cadence_s
-10.0,120,360,40,72,288,0,5,2,cadence_s
+10.0,120,360,40,76,284,0,5,2,cadence_s
 30.0,120,360,40,42,318,0,4,2,cadence_s
 0.0,"[0.0, 1.0)",666,40,160,506,0,9,1,sampled_oc_range_min_bin
 0.0,unknown,54,11,0,54,0,0,0,sampled_oc_range_min_bin
-10.0,"[0.0, 1.0)",88,15,20,68,0,0,0,sampled_oc_range_min_bin
+10.0,"[0.0, 1.0)",88,15,21,67,0,0,0,sampled_oc_range_min_bin
 10.0,"[1.0, 5.0)",67,25,14,53,0,0,0,sampled_oc_range_min_bin
-10.0,"[15.0, inf)",70,18,16,54,0,2,0,sampled_oc_range_min_bin
-10.0,"[5.0, 15.0)",109,28,22,87,0,3,2,sampled_oc_range_min_bin
+10.0,"[15.0, inf)",70,18,17,53,0,2,0,sampled_oc_range_min_bin
+10.0,"[5.0, 15.0)",109,28,24,85,0,3,2,sampled_oc_range_min_bin
 10.0,unknown,26,12,0,26,0,0,0,sampled_oc_range_min_bin
 30.0,"[0.0, 1.0)",51,13,9,42,0,0,0,sampled_oc_range_min_bin
 30.0,"[1.0, 5.0)",50,20,5,45,0,0,0,sampled_oc_range_min_bin

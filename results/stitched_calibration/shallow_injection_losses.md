@@ -42,6 +42,8 @@ After masking the cataloged 8.3249113-day transit of TOI-837 b, the uninjected s
 
 Of the 46 measured mid-times per injected draw, 30 in the first draw and 35 in the second coincided with events timed in the uninjected light curve. The median absolute offsets for those pairs were 4.76 and 4.52 minutes. Matching used half the injected transit duration and every pair was unique within its draw. Against the known injected centers, only 9/56 and 2/60 sampled transits matched. The two draws count toward orbital recovery under the published period and SDE criterion, but the uninjected comparison shows that a qualifying peak already existed.
 
+The 3,000 ppm draw with 10-minute timing variations also selected 2.994574 days. Of its 44 measured mid-times, 41 coincided with uninjected events within half the injected duration (median difference 5.25 minutes), while only four matched the 56 sampled injected transits. The raw timing test passed and the rotation veto rejected it. [Variable-timing draw](TIC460205581/trial_06.json)
+
 [Uninjected fit](TIC460205581/no_injection/blind.json) · [Uninjected timing diagram](TIC460205581/no_injection/blind_ttv.png) · [First draw](TIC460205581/trial_04.json) · [Second draw](TIC460205581/trial_05.json)
 
 ### Matched blind searches before injection on all 40 hosts
