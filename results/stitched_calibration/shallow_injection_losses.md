@@ -67,4 +67,6 @@ Quicklook recovered the three-day orbit and flagged timing variation in the 3,00
 
 The final timing decision was negative. The estimated rotation period changed from 0.879476 days on the uninjected data to 0.999951 days on the injected data. Three times the latter estimate lies within the 3% rotation-alias tolerance of the 2.999996-day timing orbit. Applying the same harmonic check to the uninjected rotation estimate would clear this particular veto. Both constant-period draws at this depth also gave the 0.999951-day estimate and neither triggered the raw timing test. These measurements establish a missed injected TTV on this host. The effect of changing the veto across the survey requires a separate comparison.
 
+A full replay using the uninjected rotation estimate passed final Quicklook vetting. The period search, all 51 measured mid-times and uncertainties, and the raw timing statistic reproduced exactly. Across the two fit records, only the rotation estimate, rotation-alias flag and final decision changed. This replay is separate from the survey count. [Verified field comparison](TIC166053959/rotation_replay_draw_2.json)
+
 [Variable-timing injection](TIC166053959/trial_06.json) · [Uninjected fit](TIC166053959/no_injection/blind.json) · [Constant-period draw 0](TIC166053959/trial_04.json) · [Constant-period draw 1](TIC166053959/trial_05.json)
