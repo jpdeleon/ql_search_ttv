@@ -288,6 +288,24 @@ def direct_search_report(table, catalog_dir, stamp, revision):
              "[Input catalog](../discovery_coverage/hosts_under_1gyr.csv) · "
              "[Sector products](../discovery_coverage/spoc_products.csv) · "
              "[Host outcomes and errors](../discovery_coverage/stitched_hosts.csv) · [Counts](summary.json)", ""]
+    flags = table[table.stitched_status.eq("ok") & table.vetted.eq(True)]
+    if not flags.empty:
+        lines.extend(["### Automated flags on direct catalog hosts", "",
+                      "| TIC | Timed epochs | Review figures |", "| --- | ---: | --- |"])
+        figure_names = {"blind_river.png": "River plot", "blind_ttv.png": "Timing residuals",
+                        "blind_ttv_transits.png": "Individual transits"}
+        for row in flags.sort_values("tic_id").itertuples():
+            host = f"TIC{row.tic_id}"
+            saved = json.loads((run_dir / host / "blind.json").read_text())
+            links = [f"[{figure_names.get(name, name)}]({host}/{name})"
+                     for name in saved.get("figures", []) if (run_dir / host / name).is_file()]
+            lines.append(f"| {row.tic_id} | {int(row.measured_epochs)} | {' · '.join(links)} |")
+        lines.append("")
+    parent_check = run_dir / "TIC301300706/README.md"
+    if parent_check.is_file():
+        lines.extend(["Sector 39 also produced an automated flag in the archive parent aperture "
+                      "for planned TIC 1310815606. Its host association remains unresolved. "
+                      "[Parent aperture and blend checks](TIC301300706/README.md)", ""])
     sample_path = catalog_dir / "older_single_sector_sample.csv"
     if sample_path.exists():
         sample = pd.read_csv(sample_path, dtype={"tic_id": str, "gaia_dr3_id": str})

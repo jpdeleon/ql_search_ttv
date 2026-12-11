@@ -1,0 +1,19 @@
+{
+  "tic_id": 301300706,
+  "sector": 39,
+  "pixel_file": "tess2021146024351-s0039-0000000301300706-0210-s_tp.fits",
+  "lc_file": "tess2021146024351-s0039-0000000301300706-0210-s_lc.fits",
+  "fit_period_days": 0.8545944427562127,
+  "fit_t0_btjd": 2362.606955540565,
+  "fit_duration_days": 0.1040420584040828,
+  "target_ra": 255.52201936184,
+  "target_dec": -68.1990338819946,
+  "pixel_cadences_in": 1871,
+  "pixel_cadences_out": 9445,
+  "centroid_offset_arcsec": 6.354985056401227,
+  "depth_odd": 0.014521742747352961,
+  "depth_even": 0.01355458138897403,
+  "odd_even_sigma": 3.4893787199821897,
+  "secondary_depth": 0.00021624191811242532,
+  "secondary_sigma": 1.688484506993726
+}

@@ -1,10 +1,20 @@
 # Blind discovery search on two-minute SPOC light curves
 
-As of 2026-12-11 09:44 UTC, 15/10,200 catalog hosts have successful direct fits from native Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. 12 failed, 10,170 are pending and 3 have no published product under the catalog TIC.
+As of 2026-12-11 09:46 UTC, 15/10,200 catalog hosts have successful direct fits from native Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. 12 failed, 10,170 are pending and 3 have no published product under the catalog TIC.
 
 Quicklook returned a vetted TTV flag for 3/15 completed hosts. These automated flags require inspection of the light curves.
 
 The search runs `ql run --ttv-search` on the cached SPOC sectors for each TIC. [Input catalog](../discovery_coverage/hosts_under_1gyr.csv) · [Sector products](../discovery_coverage/spoc_products.csv) · [Host outcomes and errors](../discovery_coverage/stitched_hosts.csv) · [Counts](summary.json)
+
+### Automated flags on direct catalog hosts
+
+| TIC | Timed epochs | Review figures |
+| --- | ---: | --- |
+| 12743469 | 3 | [River plot](TIC12743469/blind_river.png) · [Timing residuals](TIC12743469/blind_ttv.png) · [Individual transits](TIC12743469/blind_ttv_transits.png) |
+| 319935128 | 19 | [River plot](TIC319935128/blind_river.png) · [Timing residuals](TIC319935128/blind_ttv.png) · [Individual transits](TIC319935128/blind_ttv_transits.png) |
+| 91949065 | 17 | [River plot](TIC91949065/blind_river.png) · [Timing residuals](TIC91949065/blind_ttv.png) · [Individual transits](TIC91949065/blind_ttv_transits.png) |
+
+Sector 39 also produced an automated flag in the archive parent aperture for planned TIC 1310815606. Its host association remains unresolved. [Parent aperture and blend checks](TIC301300706/README.md)
 
 ### Single-sector sample aged 100 to under 1,000 Myr
 

@@ -1,0 +1,12 @@
+{
+  "archive": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "source_table": "gaiadr3.gaia_source",
+  "classification_table": "gaiadr3.vari_classifier_result",
+  "target_ra_deg": 255.52201936184,
+  "target_dec_deg": -68.1990338819946,
+  "radius_deg": 0.012,
+  "coordinate_epoch": "Gaia DR3 catalog positions (J2016.0)",
+  "rows": 37,
+  "row_limit": 100,
+  "source_id_order": "angular separation from the SPOC FITS target coordinates"
+}
