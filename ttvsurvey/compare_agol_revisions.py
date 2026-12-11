@@ -1,0 +1,173 @@
+"""Compare completed Agol runs at fixed photometry, cadence and planet denominator."""
+import json
+from itertools import combinations
+
+import numpy as np
+import pandas as pd
+
+from ttvsurvey.config import ROOT
+
+METHODS = ("biweight", "gp", "gp-joint")
+
+
+def compare(before, after):
+    before, after = (t.set_index("planet_id", verify_integrity=True).sort_index() for t in (before, after))
+    cols = ["system", "tic_id", "author", "sectors", "ttv_flag"]
+    pd.testing.assert_frame_equal(before[cols], after[cols])
+    flagged = before.ttv_flag.eq(1)
+    rows = []
+    for method in METHODS:
+        cols = [method + "_" + field for field in ("status", "n_native", "n_input")]
+        pd.testing.assert_frame_equal(before[cols], after[cols], check_dtype=False)
+        if not after.loc[flagged, method + "_status"].eq("ok").all():
+            raise ValueError("Flagged planets have incomplete results")
+        for metric in ("benchmark_pass", "vetted"):
+            column = method + "_" + metric
+            left, right = before.loc[flagged, column], after.loc[flagged, column]
+            if not (left.isin([True, False]).all() and right.isin([True, False]).all()):
+                raise ValueError(f"Missing or invalid decision in {column}")
+            gains, losses = right.index[right & ~left], left.index[left & ~right]
+            rows.append(dict(method=method, decision=metric, flagged=len(left),
+                             before=int(left.sum()), after=int(right.sum()),
+                             change_percentage_points=100*(int(right.sum())-int(left.sum()))/len(left),
+                             gained="; ".join(gains), lost="; ".join(losses)))
+    return pd.DataFrame(rows)
+
+
+def compare_methods(table):
+    """Pair decisions on flagged planets, then on hosts with any flagged planet recovered."""
+    planets = table.loc[table.ttv_flag.eq(1)].set_index("planet_id", verify_integrity=True)
+    if planets.tic_id.isna().any():
+        raise ValueError("Cannot pair benchmark hosts without TIC IDs")
+    rows = []
+    for metric in ("benchmark_pass", "vetted"):
+        flags = planets[[f"{m}_{metric}" for m in METHODS]].copy()
+        flags.columns = METHODS
+        if not flags.isin([True, False]).all().all():
+            raise ValueError(f"Incomplete benchmark decisions for {metric}")
+        hosts = flags.groupby(planets.tic_id).any()
+        for unit, pairs in (("planet", flags), ("host", hosts)):
+            for first, second in combinations(METHODS, 2):
+                a, b = pairs[first], pairs[second]
+                rows.append(dict(decision=metric, unit=unit, first=first, second=second,
+                                 total=len(pairs), both=int((a & b).sum()), neither=int((~a & ~b).sum()),
+                                 first_only=int((a & ~b).sum()), second_only=int((~a & b).sum()),
+                                 first_only_ids="; ".join(map(str, pairs.index[a & ~b])),
+                                 second_only_ids="; ".join(map(str, pairs.index[~a & b]))))
+    return pd.DataFrame(rows)
+
+
+def compare_empirical_null(before, after):
+    """Measure coverage, paired changes, and losses of the reported empirical FAP."""
+    left = before.set_index("planet_id", verify_integrity=True).sort_index()
+    right = after.set_index("planet_id", verify_integrity=True).reindex(left.index)
+    rows = []
+    for method in METHODS:
+        column = method + "_null_fap"
+        for name, use in [("all observed",left[method+"_status"].eq("ok")),
+                          ("archive flagged",left.ttv_flag.eq(1))]:
+            a, b = left.loc[use,column], right.loc[use,column]
+            finite_a, finite_b = np.isfinite(a), np.isfinite(b)
+            if not a[finite_a].between(0,1).all() or not b[finite_b].between(0,1).all():
+                raise ValueError(f"Invalid empirical FAP in {column}")
+            paired = finite_a & finite_b
+            delta = (a[paired]-b[paired]).abs()
+            rows.append(dict(method=method,sample=name,planets=int(use.sum()),
+                             finite_before=int(finite_a.sum()),finite_after=int(finite_b.sum()),
+                             gained="; ".join(a.index[finite_b & ~finite_a]),
+                             lost="; ".join(a.index[finite_a & ~finite_b]),
+                             changed="; ".join(delta.index[delta.gt(1e-12)]),
+                             max_absolute_change=delta.max()))
+    return pd.DataFrame(rows)
+
+
+def write_report(folder, changes, table, nulls=None):
+    """Describe the matched sample and every change of verdict after validation."""
+    lines = ["# Agol recovery after Quicklook #112", "",
+             "Both revisions used the same frozen observations, 30-minute bins, catalog "
+             "ephemerides, and 20 null injections. The pre-merge revision was "
+             "`d497f2635ce1`. The post-merge revision was `64fbc0814b43`.", "",
+             "The [archived runtime patch](benchmark_runtime.patch) reduces the GLS frequency batch size "
+             "and makes the river plot draw its O−C panel when timing residuals exist. "
+             "To reproduce the post-merge figures, apply that patch to the clean post-merge checkout "
+             "under `runs/post112/quicklook/`, then run "
+             "`PYTHONPATH=runs/post112/quicklook MPLBACKEND=Agg MEMORY_PER_CPU_GB=6 scripts/limits.sh 1 "
+             ".venv-null/bin/python -m ttvsurvey.agol_rebenchmark --post112 --figures --workers 1`.", "",
+             "The table covers all 94 archive-flagged planets. Survey recovery uses the "
+             "planet or visit route. Native vetting uses Quicklook’s final detection flag.", "",
+             "| Method | Decision | Before | After | Change (percentage points) | Gained | Lost |",
+             "|---|---|---|---|---:|---|---|"]
+    labels = {"benchmark_pass": "Survey recovery", "vetted": "Native vetting"}
+    for r in changes.itertuples():
+        before = f"{r.before}/{r.flagged} ({100*r.before/r.flagged:.1f}%)"
+        after = f"{r.after}/{r.flagged} ({100*r.after/r.flagged:.1f}%)"
+        lines.append(f"| {r.method} | {labels[r.decision]} | {before} | {after} | "
+                     f"{r.change_percentage_points:+.1f} | {r.gained or 'None'} | {r.lost or 'None'} |")
+    missing = table.loc[table.biweight_status.eq("no_light_curve"), "planet_id"].tolist()
+    lines.extend(["", f"Of {len(table)} planets, {len(table)-len(missing)} had usable photometry "
+                  f"for all three methods. The frozen cache had no light curve for {', '.join(missing)}.",
+                  "", "The historical native-cadence result was 23/94 (24.5%). Its reduction "
+                  "and sampling differ from this paired comparison.", "",
+                  "[Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)"])
+    if nulls is not None:
+        lines.extend(["", "## Empirical false-alarm probability", "",
+                      "| Method | Sample | Planets | Finite before | Finite after | Changed among paired finite values |",
+                      "|---|---|---:|---:|---:|---:|"])
+        for r in nulls.itertuples():
+            changed = len(r.changed.split("; ")) if r.changed else 0
+            lines.append(f"| {r.method} | {r.sample} | {r.planets} | {r.finite_before} | {r.finite_after} | {changed} |")
+        lines.extend(["", "Each run requested 20 constant-period injections. The aggregate stores the "
+                      "empirical FAP and final vetting decision. Individual off-phase control scores and "
+                      "usability counts were outside the saved benchmark fields. "
+                      "[Paired FAP coverage and changes](paired_null.csv)"])
+    from ttvsurvey.step_timing import slug
+
+    lines.extend(["", "## Figures for planets passing native vetting", "",
+                  "Each linked PNG has a river diagram on the left and the measured timing residuals "
+                  "with uncertainties on the right. The archive flag identifies membership in the "
+                  "94-planet recovery denominator. Each method link gives its number of timed transits.", "",
+                  "| Planet | Archive flagged | Biweight | GP | GP-joint |",
+                  "| --- | --- | --- | --- | --- |"])
+    for _, row in table.sort_values("planet_id").iterrows():
+        if not any(row[f"{method}_vetted"] for method in METHODS):
+            continue
+        links = []
+        for method in METHODS:
+            if not row[f"{method}_vetted"]:
+                links.append("—")
+                continue
+            path = folder / slug(row.planet_id) / f"{method}_river.png"
+            n = int(row[f"{method}_n_timed"])
+            links.append(f"[{n}]({path.relative_to(folder)})" if path.is_file() else f"{n} (figure missing)")
+        lines.append(f"| {row.planet_id} | {'Yes' if row.ttv_flag == 1 else 'No'} | "
+                     + " | ".join(links) + " |")
+    path = folder / "rerun_comparison.md"
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text("\n".join(lines)+"\n")
+    tmp.replace(path)
+
+
+def run():
+    folders = [ROOT / "benchmarks" / name for name in ("agol_quicklook", "agol_quicklook_post112")]
+    for folder in folders:
+        summary = json.loads((folder / "summary.json").read_text())
+        if summary["failures"] or summary["targets"] != 146 or summary["flagged_targets"] != 94:
+            raise ValueError(f"Incomplete frozen benchmark in {folder}")
+        for method in METHODS:
+            for key, expected in (("completed", 145), ("no_light_curve", 1)):
+                if summary["methods"][method][key] != expected:
+                    raise ValueError(f"Unexpected {key} count for {method} in {folder}")
+    frames = [pd.read_csv(folder / "agol2025_quicklook.csv", dtype={"tic_id": str}) for folder in folders]
+    if any(len(t) != 146 or t.ttv_flag.eq(1).sum() != 94 for t in frames):
+        raise ValueError("Aggregate table does not cover the frozen benchmark")
+    changes = compare(*frames)
+    compare_methods(frames[1]).to_csv(folders[1] / "paired_methods.csv", index=False)
+    changes.to_csv(folders[1] / "paired_recovery.csv", index=False)
+    nulls = compare_empirical_null(*frames)
+    nulls.to_csv(folders[1] / "paired_null.csv", index=False)
+    write_report(folders[1], changes, frames[1], nulls)
+    print(changes.to_string(index=False))
+
+
+if __name__ == "__main__":
+    run()

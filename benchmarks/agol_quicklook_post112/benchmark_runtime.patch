@@ -1,0 +1,26 @@
+diff --git a/quicklook/gls.py b/quicklook/gls.py
+index df3dde5..037e7fc 100755
+--- a/quicklook/gls.py
++++ b/quicklook/gls.py
+@@ -287,7 +287,7 @@ class Gls:
+         nf = self.nf
+ 
+         # Vectorized: process frequencies in chunks to balance speed vs memory
+-        chunk = max(1, min(nf, int(5e7) // max(self.N, 1)))
++        chunk = max(1, min(nf, int(5e5) // max(self.N, 1)))
+         C = np.empty(nf)
+         S = np.empty(nf)
+         YC = np.empty(nf)
+diff --git a/quicklook/plot_river.py b/quicklook/plot_river.py
+index 51d85e2..30d0dd9 100644
+--- a/quicklook/plot_river.py
++++ b/quicklook/plot_river.py
+@@ -101,7 +101,7 @@ def plot_river_figure(
+         1, 2, figsize=(11, 6), sharey=True, gridspec_kw={"width_ratios": [3, 1]}
+     )
+     plot_river(time, flux, period, t0, duration, times, event_t0s, ax=ax_river)
+-    if stats is not None and getattr(stats, "n", 0):
++    if stats is not None and len(getattr(stats, "oc", ())):  # none below three transits
+         ax_oc.errorbar(
+             stats.oc * MINUTES_PER_DAY,
+             stats.epochs,

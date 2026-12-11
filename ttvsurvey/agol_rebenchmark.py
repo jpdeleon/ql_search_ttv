@@ -8,8 +8,9 @@ import faulthandler
 import json
 import os
 import sys
+import subprocess
 from tempfile import TemporaryDirectory
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from multiprocessing import get_context
 from contextlib import ExitStack, redirect_stderr, redirect_stdout
 from importlib.util import find_spec
 from pathlib import Path
@@ -72,13 +73,14 @@ def flags(row, method, baseline):
             "--ttv-search", "--ttv-window", "2", "--ttv-null", "20", "--save"]
 
 
-def run_arm(row, method, figure_prefix=None):
+def run_arm(row, method, figure_prefix=None, *, lc=None, save_times=False):
     from joblib import Memory
     from quicklook import tql
     from quicklook.cli.app import app
 
     ephem = step_timing.ephemeris(row)
-    lc = lightcurves.fetch(int(row.tic_id), row.author)
+    if lc is None:
+        lc = lightcurves.fetch(int(row.tic_id), row.author)
     if list(map(int, row.sectors.split())) != lc.meta["sectors"]:
         raise ValueError(f"Sector mismatch for {row.planet_id}")
     curve = binned_curve(lc)
@@ -106,6 +108,10 @@ def run_arm(row, method, figure_prefix=None):
         res = ql.tls_results
         if ql._custom_ephemeris() is None or ql.ttv_source != "custom":
             raise RuntimeError("Quicklook did not use the catalog ephemeris")
+        if save_times:
+            result["epochs"] = [dict(tc_bjd=float(t.tc)+step_timing.BTJD_OFFSET,
+                                     tc_err=float(t.tc_err), epoch=int(t.epoch))
+                                for t in ql.ttv_times]
         stats = ql.ttv_stats
         visits = len(ql.ttv_local.usable_visits()) if ql.ttv_local else 0
         visit_p = res.get("ttv_local_visit_pvalue", np.nan)
@@ -136,7 +142,7 @@ def run_arm(row, method, figure_prefix=None):
     return result
 
 
-def run_one(row, method, figures=False):
+def run_one(row, method, figures=False, require_epochs=False):
     folder = BENCHMARKS / step_timing.slug(row.planet_id)
     folder.mkdir(parents=True, exist_ok=True)
     saved = folder / f"{method}.json"
@@ -144,7 +150,10 @@ def run_one(row, method, figures=False):
     products = [folder / f"{method}{suffix}" for suffix in ("_river.png", "_ttv.png", "_ttv_transits.png")]
     if saved.exists() and not missing:
         cached = json.loads(saved.read_text())
-        if cached["status"] == "ok" and (not figures or products[0].is_file()):
+        epochs = cached.get("epochs")
+        has_epochs = isinstance(epochs, list) and len(epochs) == cached.get("n_timed")
+        has_figures = not figures or products[0].is_file()
+        if cached["status"] == "ok" and has_figures and (has_epochs or not require_epochs):
             return cached
     if missing:
         for path in [*products, folder / f"{method}.log"]:
@@ -155,8 +164,8 @@ def run_one(row, method, figures=False):
             faulthandler.dump_traceback_later(90, repeat=True, file=log)
             try:
                 with TemporaryDirectory(dir=folder) as temp:
-                    prefix = Path(temp) / method if figures else None
-                    result = {"status": "ok", **run_arm(row, method, prefix)}
+                    prefix = Path(temp) / method if figures or any(p.is_file() for p in products) else None
+                    result = {"status": "ok", **run_arm(row, method, prefix, save_times=True)}
                     for product in products:
                         fresh = Path(temp) / product.name
                         if fresh.exists():
@@ -174,6 +183,15 @@ def run_one(row, method, figures=False):
     tmp.write_text(json.dumps(result, default=lambda x: x.item()) + "\n")
     tmp.replace(saved)
     return result
+
+
+def run_job(job):
+    row, method, figures, require_epochs = job
+    key = (row.planet_id, method)
+    try:
+        return key, run_one(row, method, figures, require_epochs), None
+    except Exception as error:
+        return key, None, str(error)
 
 
 def offline_worker():
@@ -198,16 +216,29 @@ def offline_worker():
 
 
 def main():
+    global BENCHMARKS, FLATTEN_CACHE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--planet")
+    parser.add_argument("--require-epochs", action="store_true",
+                        help="Refresh cached fits that lack individual mid-times and timing errors")
     parser.add_argument("--figures", action="store_true", help="Save Quicklook TTV figures in each target folder")
+    parser.add_argument("--post112", action="store_true",
+                        help="Benchmark the Quicklook #112 merge checkout in runs/post112/quicklook")
     args = parser.parse_args()
     if not 1 <= args.workers <= min(30, len(os.sched_getaffinity(0))):
         parser.error("workers must fit CPU affinity and the shared-server ceiling")
-    sector_gp_null.check_null_revision()
+    if args.post112:
+        clone = (ROOT / "runs" / "post112" / "quicklook").resolve()
+        revision = subprocess.check_output(["git", "-C", str(clone), "rev-parse", "HEAD"], text=True).strip()
+        if revision != "64fbc0814b4335a11a664748659a52cfcad32a9c":
+            parser.error("expected the pinned Quicklook #112 merge")
+        BENCHMARKS = ROOT / "benchmarks" / "agol_quicklook_post112"
+        FLATTEN_CACHE = ROOT / "runs" / "post112" / "wotan_cache"
+    else:
+        sector_gp_null.check_null_revision()
+        clone = sector_gp_null.CLONES["null"].resolve()
     quicklook = find_spec("quicklook")
-    clone = sector_gp_null.CLONES["null"].resolve()
     if quicklook is None or not Path(quicklook.origin).resolve().is_relative_to(clone):
         parser.error("use .venv-null with the pinned Quicklook checkout")
     planets = pd.read_csv(RESULTS_DIR / "agol2025_planets.csv", dtype={"tic_id": str})
@@ -222,16 +253,21 @@ def main():
         table = table[table.planet_id == args.planet]
         if table.empty:
             parser.error("unknown planet")
-    with ProcessPoolExecutor(max_workers=args.workers, initializer=offline_worker) as pool:
-        futures = {pool.submit(run_one, row, m, args.figures): (row.planet_id, m)
-                   for _, row in table.iterrows() for m in ("gp", "biweight", "gp-joint")}
-        results, failures = [], []
-        for i, future in enumerate(as_completed(futures), 1):
-            try:
-                results.append(future.result())
-            except Exception as exc:
-                failures.append((futures[future], str(exc)))
-            print(i, "/", len(futures), futures[future], flush=True)
+    # Finish short observations first so an interrupted run retains the largest
+    # possible number of complete target comparisons.
+    table = table.assign(_n_sectors=table.sectors.fillna("").str.split().str.len()).sort_values(
+        "_n_sectors", kind="stable"
+    )
+    jobs = [(row, method, args.figures, args.require_epochs) for _, row in table.iterrows()
+            for method in ("gp", "biweight", "gp-joint")]
+    results, failures = [], []
+    with get_context("fork").Pool(args.workers, initializer=offline_worker, maxtasksperchild=6) as pool:
+        for i, (key, result, error) in enumerate(pool.imap_unordered(run_job, jobs), 1):
+            if error is None:
+                results.append(result)
+            else:
+                failures.append((key, error))
+            print(i, "/", len(jobs), key, flush=True)
     report_dir = BENCHMARKS / step_timing.slug(args.planet) if args.planet else BENCHMARKS
     flagged_ids = set(table.loc[table.ttv_flag.eq(1), "planet_id"])
     summary = {"targets": len(table), "flagged_targets": len(flagged_ids), "methods": {},
@@ -256,7 +292,7 @@ def main():
     out = table[["system", "planet_id", "tic_id", "author", "sectors", "ttv_flag"]].copy()
     out["original_pass"] = table.status_original.eq("timed") & (
         table.planet_route_pass.eq(True) | table.visit_route_pass.eq(True))
-    arms = pd.DataFrame(results).drop(columns="args")
+    arms = pd.DataFrame(results).drop(columns=["args", "epochs"], errors="ignore")
     for method, group in arms.groupby("method"):
         out = out.merge(group.drop(columns="method").set_index("planet_id").add_prefix(f"{method}_"),
                         on="planet_id", validate="one_to_one")

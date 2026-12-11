@@ -1,0 +1,49 @@
+# Agol recovery after Quicklook #112
+
+Both revisions used the same frozen observations, 30-minute bins, catalog ephemerides, and 20 null injections. The pre-merge revision was `d497f2635ce1`. The post-merge revision was `64fbc0814b43`.
+
+The [archived runtime patch](benchmark_runtime.patch) reduces the GLS frequency batch size and makes the river plot draw its O−C panel when timing residuals exist. To reproduce the post-merge figures, apply that patch to the clean post-merge checkout under `runs/post112/quicklook/`, then run `PYTHONPATH=runs/post112/quicklook MPLBACKEND=Agg MEMORY_PER_CPU_GB=6 scripts/limits.sh 1 .venv-null/bin/python -m ttvsurvey.agol_rebenchmark --post112 --figures --workers 1`.
+
+The table covers all 94 archive-flagged planets. Survey recovery uses the planet or visit route. Native vetting uses Quicklook’s final detection flag.
+
+| Method | Decision | Before | After | Change (percentage points) | Gained | Lost |
+|---|---|---|---|---:|---|---|
+| biweight | Survey recovery | 11/94 (11.7%) | 11/94 (11.7%) | +0.0 | None | None |
+| biweight | Native vetting | 4/94 (4.3%) | 4/94 (4.3%) | +0.0 | None | None |
+| gp | Survey recovery | 5/94 (5.3%) | 5/94 (5.3%) | +0.0 | None | None |
+| gp | Native vetting | 2/94 (2.1%) | 2/94 (2.1%) | +0.0 | None | None |
+| gp-joint | Survey recovery | 6/94 (6.4%) | 6/94 (6.4%) | +0.0 | None | None |
+| gp-joint | Native vetting | 5/94 (5.3%) | 5/94 (5.3%) | +0.0 | None | None |
+
+Of 146 planets, 145 had usable photometry for all three methods. The frozen cache had no light curve for Kepler-1625 b.
+
+The historical native-cadence result was 23/94 (24.5%). Its reduction and sampling differ from this paired comparison.
+
+[Per-planet decisions](agol2025_quicklook.csv) · [Paired counts](paired_recovery.csv) · [Method overlap by planet and host](paired_methods.csv)
+
+## Empirical false-alarm probability
+
+| Method | Sample | Planets | Finite before | Finite after | Changed among paired finite values |
+|---|---|---:|---:|---:|---:|
+| biweight | all observed | 145 | 19 | 19 | 0 |
+| biweight | archive flagged | 94 | 16 | 16 | 0 |
+| gp | all observed | 145 | 12 | 12 | 0 |
+| gp | archive flagged | 94 | 10 | 10 | 0 |
+| gp-joint | all observed | 145 | 28 | 28 | 0 |
+| gp-joint | archive flagged | 94 | 18 | 18 | 0 |
+
+Each run requested 20 constant-period injections. The aggregate stores the empirical FAP and final vetting decision. Individual off-phase control scores and usability counts were outside the saved benchmark fields. [Paired FAP coverage and changes](paired_null.csv)
+
+## Figures for planets passing native vetting
+
+Each linked PNG has a river diagram on the left and the measured timing residuals with uncertainties on the right. The archive flag identifies membership in the 94-planet recovery denominator. Each method link gives its number of timed transits.
+
+| Planet | Archive flagged | Biweight | GP | GP-joint |
+| --- | --- | --- | --- | --- |
+| TOI-1130 c | Yes | — | — | [8](TOI-1130_c/gp-joint_river.png) |
+| TOI-199 b | Yes | [9](TOI-199_b/biweight_river.png) | — | [9](TOI-199_b/gp-joint_river.png) |
+| TOI-216.01 | Yes | [12](TOI-216.01/biweight_river.png) | [12](TOI-216.01/gp_river.png) | [12](TOI-216.01/gp-joint_river.png) |
+| TOI-2202 b | Yes | — | [31](TOI-2202_b/gp_river.png) | [31](TOI-2202_b/gp-joint_river.png) |
+| TOI-2525 c | Yes | [6](TOI-2525_c/biweight_river.png) | — | — |
+| TOI-270 c | Yes | [10](TOI-270_c/biweight_river.png) | — | [33](TOI-270_c/gp-joint_river.png) |
+| WASP-39 b | No | — | [6](WASP-39_b/gp_river.png) | — |

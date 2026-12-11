@@ -1,0 +1,13 @@
+decision,unit,first,second,total,both,neither,first_only,second_only,first_only_ids,second_only_ids
+benchmark_pass,planet,biweight,gp,94,5,83,6,0,TOI-1136 d; TOI-1136 e; TOI-270 c; TOI-1266 b; TOI-2525 c; TOI-199 b,
+benchmark_pass,planet,biweight,gp-joint,94,5,82,6,1,TOI-1136 d; TOI-1136 e; TOI-1266 b; KOI-13 b; TOI-2525 b; TOI-2525 c,TOI-1130 c
+benchmark_pass,planet,gp,gp-joint,94,3,86,2,3,KOI-13 b; TOI-2525 b,TOI-1130 c; TOI-270 c; TOI-199 b
+benchmark_pass,host,biweight,gp,41,5,32,4,0,142276270; 259377017; 309792357; 467179528,
+benchmark_pass,host,biweight,gp-joint,41,5,31,4,1,142276270; 149601126; 158324245; 467179528,254113311
+benchmark_pass,host,gp,gp-joint,41,3,33,2,3,149601126; 158324245,254113311; 259377017; 309792357
+vetted,planet,biweight,gp,94,1,89,3,1,TOI-270 c; TOI-2525 c; TOI-199 b,TOI-2202 b
+vetted,planet,biweight,gp-joint,94,3,88,1,2,TOI-2525 c,TOI-1130 c; TOI-2202 b
+vetted,planet,gp,gp-joint,94,2,89,0,3,,TOI-1130 c; TOI-270 c; TOI-199 b
+vetted,host,biweight,gp,41,1,36,3,1,149601126; 259377017; 309792357,358107516
+vetted,host,biweight,gp-joint,41,3,35,1,2,149601126,254113311; 358107516
+vetted,host,gp,gp-joint,41,2,36,0,3,,254113311; 259377017; 309792357
