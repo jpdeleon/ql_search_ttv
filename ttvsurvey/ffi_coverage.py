@@ -56,9 +56,15 @@ def match_sector(path, members, tree):
 
 
 def summarize_inventory(observed, planned, completed, out):
+    from ttvsurvey.sector_gp_vet import benchmark_hosts, recovery_hosts
+
     unique = observed.drop_duplicates("gaia_dr3_id")
+    tics = set(observed.tic_id)
+    recovery = recovery_hosts()
     summary = dict(lists_completed=completed, lists_published=planned,
                    host_sector_pipeline_rows=len(observed), unique_tics=int(observed.tic_id.nunique()),
+                   recovery_tic_overlap=len(tics & recovery),
+                   control_only_tic_overlap=len(tics & (benchmark_hosts() - recovery)),
                    ffi_only_unique_gaia=len(unique), under_100_myr=int(unique.age_myr.lt(100).sum()),
                    age_100_to_under_1000_myr=int(unique.age_myr.between(100,1000,inclusive="left").sum()),
                    possible_tic_aliases=int((observed.groupby("gaia_dr3_id").tic_id.nunique() > 1).sum()),

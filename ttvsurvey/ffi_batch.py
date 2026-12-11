@@ -153,6 +153,16 @@ def summarize(catalog, results, output, manifest=None):
                  f"Quicklook revision `{SEARCH_REVISION}`. Each pipeline is searched separately at each measured cadence. "
                  "Target fits and figures are stored in `TIC<id>/<pipeline>/<cadence>s/`. "
                  "[Host outcomes and errors](host_pipeline_results.csv) · [Machine-readable summary](summary.json)", ""]
+        inventory = Path(manifest).with_name("ffi_summary.json")
+        if Path(manifest).name == "ffi_host_sectors.csv" and inventory.is_file():
+            stats = json.loads(inventory.read_text())
+            if "recovery_tic_overlap" in stats:
+                lines.extend([f"Of {stats['unique_tics']:,} distinct catalog TICs, "
+                              f"{stats['recovery_tic_overlap']} appear in the benchmark list and "
+                              f"{stats['control_only_tic_overlap']} additional TICs appear in the control lists. "
+                              f"{stats['tics_with_conflicting_gaia']} TICs have conflicting Gaia assignments "
+                              "and are excluded from the blind fits. "
+                              f"[Input catalog counts]({os.path.relpath(inventory, output)})", ""])
         (output / "README.md").write_text("\n".join(lines))
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 

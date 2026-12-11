@@ -1,0 +1,13 @@
+{
+  "lists_completed": 190,
+  "lists_published": 190,
+  "host_sector_pipeline_rows": 477605,
+  "unique_tics": 92098,
+  "recovery_tic_overlap": 0,
+  "control_only_tic_overlap": 0,
+  "ffi_only_unique_gaia": 90206,
+  "under_100_myr": 40634,
+  "age_100_to_under_1000_myr": 49572,
+  "possible_tic_aliases": 1774,
+  "tics_with_conflicting_gaia": 26
+}
