@@ -356,6 +356,13 @@ def write_calibration_summary(folder, plan, sde_min):
         raise ValueError("Calibration trial status counts do not partition the plan")
     timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     status = "Partial" if pending else ("Finished with failures" if failed else "Complete")
+    counts = dict(as_of=timestamp, planned_hosts=int(plan.tic_id.nunique()), planned_trials=len(plan),
+                  successful=done, failed=failed, pending=pending, vetted=int(plan.flagged.sum()),
+                  recovered_at_injected_period=int(plan.recovered.sum()))
+    snapshot = folder / "recovery_summary.json"
+    tmp = snapshot.with_suffix(".tmp")
+    tmp.write_text(json.dumps(counts, indent=2) + "\n")
+    tmp.replace(snapshot)
     lines = ["# Stitched injection calibration", "",
              f"{status} as of {timestamp}. Of {len(plan):,} planned trials on "
              f"{plan.tic_id.nunique()} hosts, {done} succeeded, {failed} failed and {pending:,} are pending.",
@@ -374,7 +381,7 @@ def write_calibration_summary(folder, plan, sde_min):
     lines.extend(["", "The 0-minute trials are constant-period controls. A timing detection "
                   "in that group is a false alarm for the injection. Rates use successful trials "
                   "and can change as the remaining periods, depths and hosts are processed. Some trials were run early for their large sampled timing ranges.", "",
-                  "[Seeded trial plan](injection_plan.csv) · [Cached sector products]"
+                  "[Saved-fit counts](recovery_summary.json) · [Seeded trial plan](injection_plan.csv) · [Cached sector products]"
                   "(../discovery_coverage/calibration_spoc_products.csv) · [Counts by injected signal]"
                   "(recovery_by_bin.csv) · [Observing conditions](recovery_by_observing_conditions.csv) · "
                   "[Per-trial timing accuracy, first unmet recovery criterion and vetting flags](timing_recovery.csv) · [Flagged trials and controls](flagged_trials.csv)", "",

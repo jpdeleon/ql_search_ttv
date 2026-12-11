@@ -7,7 +7,7 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 10.0,"[365.0, inf)",216,24,48,168,0,3,2,baseline_days_bin
 30.0,"[0.0, 30.0)",81,9,11,70,0,0,0,baseline_days_bin
 30.0,"[30.0, 365.0)",63,7,10,53,0,2,0,baseline_days_bin
-30.0,"[365.0, inf)",216,24,27,189,0,4,3,baseline_days_bin
+30.0,"[365.0, inf)",216,24,28,188,0,4,3,baseline_days_bin
 0.0,"[0.0, 200.0)",172,40,41,131,0,3,1,modulation_days_bin
 0.0,"[200.0, 400.0)",265,40,63,202,0,3,0,modulation_days_bin
 0.0,"[400.0, inf)",283,40,56,227,0,3,0,modulation_days_bin
@@ -16,7 +16,7 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 10.0,"[400.0, inf)",153,39,31,122,0,1,1,modulation_days_bin
 30.0,"[0.0, 200.0)",73,36,12,61,0,2,1,modulation_days_bin
 30.0,"[200.0, 400.0)",150,40,18,132,0,2,0,modulation_days_bin
-30.0,"[400.0, inf)",137,40,18,119,0,2,2,modulation_days_bin
+30.0,"[400.0, inf)",137,40,19,118,0,2,2,modulation_days_bin
 0.0,"[0.0, 0.25)",187,39,43,144,0,1,0,rotation_phase_bin
 0.0,"[0.25, 0.5)",187,40,40,147,0,4,0,rotation_phase_bin
 0.0,"[0.5, 0.75)",165,39,41,124,0,3,1,rotation_phase_bin
@@ -26,13 +26,13 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 10.0,"[0.5, 0.75)",91,35,18,73,0,1,1,rotation_phase_bin
 10.0,"[0.75, 1.0)",87,35,22,65,0,1,0,rotation_phase_bin
 30.0,"[0.0, 0.25)",92,39,11,81,0,1,0,rotation_phase_bin
-30.0,"[0.25, 0.5)",93,37,11,82,0,1,1,rotation_phase_bin
+30.0,"[0.25, 0.5)",93,37,12,81,0,1,1,rotation_phase_bin
 30.0,"[0.5, 0.75)",86,37,14,72,0,2,1,rotation_phase_bin
 30.0,"[0.75, 1.0)",88,39,12,76,0,2,1,rotation_phase_bin
 30.0,unknown,1,1,0,1,0,0,0,rotation_phase_bin
 0.0,120,720,40,160,560,0,9,1,cadence_s
 10.0,120,360,40,81,279,0,5,2,cadence_s
-30.0,120,360,40,48,312,0,6,3,cadence_s
+30.0,120,360,40,49,311,0,6,3,cadence_s
 0.0,"[0.0, 1.0)",666,40,160,506,0,9,1,sampled_oc_range_min_bin
 0.0,unknown,54,11,0,54,0,0,0,sampled_oc_range_min_bin
 10.0,"[0.0, 1.0)",88,15,23,65,0,0,0,sampled_oc_range_min_bin
@@ -42,6 +42,6 @@ amplitude_min,bin,planned,planned_hosts,successful,pending,failed,flagged,blind_
 10.0,unknown,26,12,0,26,0,0,0,sampled_oc_range_min_bin
 30.0,"[0.0, 1.0)",51,13,11,40,0,0,0,sampled_oc_range_min_bin
 30.0,"[1.0, 5.0)",50,20,5,45,0,0,0,sampled_oc_range_min_bin
-30.0,"[15.0, inf)",169,28,24,145,0,6,3,sampled_oc_range_min_bin
+30.0,"[15.0, inf)",169,28,25,144,0,6,3,sampled_oc_range_min_bin
 30.0,"[5.0, 15.0)",59,22,8,51,0,0,0,sampled_oc_range_min_bin
 30.0,unknown,31,12,0,31,0,0,0,sampled_oc_range_min_bin

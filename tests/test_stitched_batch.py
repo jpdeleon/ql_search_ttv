@@ -81,6 +81,9 @@ def test_blind_injection_recovery_requires_significant_peak_and_correct_timing_p
                   "first_covered_rotation_phase": [0.25] * 36, "cadence_s": [120] * 36}).to_csv(
                       tmp_path / "injection_plan.csv", index=False)
     stitched_batch.calibration_bins(tmp_path, ["42"])
+    counts = json.loads((tmp_path / "recovery_summary.json").read_text())
+    assert (counts["planned_trials"], counts["successful"], counts["failed"], counts["pending"]) == (36, 2, 0, 34)
+    assert counts["vetted"] == 2 and counts["recovered_at_injected_period"] == 0
     bins = pd.read_csv(tmp_path / "recovery_by_bin.csv")
     cell = bins.query("period == 3 and depth == 0.001 and amplitude_min == 0").iloc[0]
     assert cell.successful == cell.period_exact == cell.vetted == 2

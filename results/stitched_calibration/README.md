@@ -1,6 +1,6 @@
 # Stitched injection calibration
 
-Partial as of 2026-12-11 11:32 UTC. Of 1,440 planned trials on 40 hosts, 289 succeeded, 0 failed and 1,151 are pending.
+Partial as of 2026-12-11 11:38 UTC. Of 1,440 planned trials on 40 hosts, 290 succeeded, 0 failed and 1,150 are pending.
 
 Each trial injects a transit train into the masked, cached two-minute SPOC flux before the blind Quicklook search. A recovery requires a blind peak at the injected orbital period with SDE ≥ 7 and a vetted timing signal at that period.
 
@@ -8,11 +8,11 @@ Each trial injects a transit train into the masked, cached two-minute SPOC flux 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 min | 720 | 160 | 0 | 560 | 9/160 | 1/160 |
 | 10 min | 360 | 81 | 0 | 279 | 5/81 | 2/81 |
-| 30 min | 360 | 48 | 0 | 312 | 6/48 | 3/48 |
+| 30 min | 360 | 49 | 0 | 311 | 6/49 | 3/49 |
 
 The 0-minute trials are constant-period controls. A timing detection in that group is a false alarm for the injection. Rates use successful trials and can change as the remaining periods, depths and hosts are processed. Some trials were run early for their large sampled timing ranges.
 
-[Seeded trial plan](injection_plan.csv) · [Cached sector products](../discovery_coverage/calibration_spoc_products.csv) · [Counts by injected signal](recovery_by_bin.csv) · [Observing conditions](recovery_by_observing_conditions.csv) · [Per-trial timing accuracy, first unmet recovery criterion and vetting flags](timing_recovery.csv) · [Flagged trials and controls](flagged_trials.csv)
+[Saved-fit counts](recovery_summary.json) · [Seeded trial plan](injection_plan.csv) · [Cached sector products](../discovery_coverage/calibration_spoc_products.csv) · [Counts by injected signal](recovery_by_bin.csv) · [Observing conditions](recovery_by_observing_conditions.csv) · [Per-trial timing accuracy, first unmet recovery criterion and vetting flags](timing_recovery.csv) · [Flagged trials and controls](flagged_trials.csv)
 
 In the per-trial table, `n_timed` counts measured mid-times and `sampled_injected_epochs` counts injected transits with data during transit. `matched_epochs` counts distinct injected transits with a measured mid-time within half the injected duration. Compare matches with both denominators to assess timing coverage when the blind period is close to the injected orbit. Blank epoch counts indicate unavailable measurements.
 

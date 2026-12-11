@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-11 11:38 UTC",
+  "planned_hosts": 40,
+  "planned_trials": 1440,
+  "successful": 290,
+  "failed": 0,
+  "pending": 1150,
+  "vetted": 20,
+  "recovered_at_injected_period": 6
+}
