@@ -1,0 +1,87 @@
+planet_id,tic_id,timing_route,original_vet,reproduced_vet,updated_vet,flags
+CTOI-13416465.01,13416465,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;low_transit_snr;rotation_alias
+CTOI-13875852.01,13875852,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-144995073.01,144995073,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-147069011.01,147069011,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events
+CTOI-153734545.01,153734545,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-153735144.01,153735144,False,False,False,False,too_few_transits
+CTOI-166540320.01,166540320,False,False,False,False,too_few_transits
+CTOI-238235254.01,238235254,True,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+CTOI-238379370.01,238379370,False,False,False,False,too_few_transits
+CTOI-238611475.01,238611475,True,True,True,True,
+CTOI-238616144.01,238616144,True,False,False,False,one_visit_drives_signal
+CTOI-251975224.01,251975224,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+CTOI-260119000.01,260119000,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events
+CTOI-269519402.01,269519402,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-270022396.01,270022396,True,False,False,False,fails_without_flagged_events;rotation_alias
+CTOI-270618239.01,270618239,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+CTOI-271443321.01,271443321,True,False,False,False,oc_correlates_rotation_sin;oc_correlates_rotation_cos;fails_without_flagged_events;rotation_alias
+CTOI-278341415.01,278341415,False,False,False,False,low_transit_snr
+CTOI-285249796.01,285249796,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events
+CTOI-298292983.01,298292983,True,False,False,False,rotation_alias
+CTOI-306385801.01,306385801,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-308538095.01,308538095,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-312353807.01,312353807,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;low_transit_snr;rotation_alias
+CTOI-316246231.01,316246231,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events
+CTOI-323717669.01,323717669,False,False,False,False,too_few_transits
+CTOI-356451765.01,356451765,False,False,False,False,too_few_transits
+CTOI-356973763.01,356973763,False,False,False,False,too_few_transits
+CTOI-372913337.01,372913337,True,False,False,False,rotation_alias
+CTOI-374732772.01,374732772,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-390252502.01,390252502,False,False,False,False,oc_correlates_depth;one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-413809436.01,413809436,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events
+CTOI-417058223.01,417058223,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;rotation_alias
+CTOI-419091401.01,419091401,False,False,False,False,too_few_transits
+CTOI-42524156.01,42524156,False,False,False,False,too_few_transits
+CTOI-427943483.01,427943483,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+CTOI-46029346.01,46029346,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;low_transit_snr
+CTOI-51022999.01,51022999,False,False,False,False,too_few_transits
+CTOI-516107904.01,516107904,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;low_transit_snr
+CTOI-67424670.01,67424670,True,False,False,False,rotation_alias
+CTOI-81353413.01,81353413,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;low_transit_snr
+CTOI-83377800.01,83377800,False,False,False,False,one_visit_drives_signal;low_transit_snr;rotation_alias
+CTOI-853388144.01,853388144,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;low_transit_snr
+CTOI-859480036.01,859480036,False,False,False,False,too_few_transits
+CTOI-93275779.01,93275779,False,False,False,False,too_few_transits
+CTOI-94423678.01,94423678,False,False,False,False,one_visit_drives_signal;low_transit_snr
+CTOI-94589619.01,94589619,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+EPIC 211822797 b,337632006,False,False,False,False,too_few_transits
+K2-100 b,307733361,False,False,False,False,oc_correlates_local_slope;low_transit_snr
+K2-104 b,175194958,False,False,False,False,too_few_transits
+K2-136 b,18310799,False,False,False,False,too_few_transits
+K2-136 c,18310799,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+K2-25 b,434226736,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;low_transit_snr
+K2-33 b,49040478,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;low_transit_snr
+K2-95 b,195193025,False,False,False,False,too_few_transits
+NGTS-33 b,97921547,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+TIC 150070085 b,150070085,False,False,False,False,too_few_transits
+TIC 434398831 b,434398831,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events
+TIC 434398831 c,434398831,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events
+TOI-1227 b,360156606,True,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;low_transit_snr
+TOI-1588.01,50120414,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+TOI-1641.01,422923265,False,False,False,False,low_transit_snr
+TOI-1880.01,359357695,False,False,False,False,low_transit_snr;rotation_alias
+TOI-1882.01,396368313,True,False,False,False,rotation_alias
+TOI-1981.01,378613125,False,False,False,False,low_transit_snr
+TOI-2538.01,443115574,False,False,False,False,low_transit_snr
+TOI-2595.01,151284882,False,False,False,False,low_transit_snr
+TOI-2905.01,260120451,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;rotation_alias
+TOI-3411.01,150424946,False,False,False,False,too_few_transits
+TOI-3933.01,388393034,False,False,False,False,low_transit_snr
+TOI-4384.01,259230140,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+TOI-450.01,77951245,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+TOI-4510.01,340458804,False,False,False,False,too_few_transits
+TOI-496.01,88977253,True,False,False,False,rotation_alias
+TOI-5090.01,184892124,False,False,False,False,low_transit_snr
+TOI-5358.01,46631742,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events;low_transit_snr
+TOI-5383.01,166053959,False,False,False,False,low_transit_snr
+TOI-6047.01,115451738,True,False,False,False,low_transit_snr
+TOI-6248.01,154304816,False,False,False,False,low_transit_snr;rotation_alias
+TOI-6650.01,64837857,True,False,False,False,oc_correlates_duration;one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+TOI-6650.02,64837857,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+TOI-6705.01,379717270,True,True,True,True,
+TOI-6715.01,460950389,True,False,False,False,oc_correlates_rotation_cos;fails_without_flagged_events
+TOI-7761.01,45636452,False,False,False,False,one_epoch_drives_signal;one_visit_drives_signal;fails_without_flagged_events
+TOI-7930.01,4206066,False,False,False,False,too_few_transits
+TOI-7930.02,4206066,False,False,False,False,one_epoch_drives_signal;fails_without_flagged_events;low_transit_snr
+TOI-837 b,460205581,True,False,False,False,oc_correlates_local_slope;one_visit_drives_signal;fails_without_flagged_events

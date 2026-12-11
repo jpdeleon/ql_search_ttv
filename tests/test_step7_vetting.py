@@ -41,3 +41,16 @@ def test_event_flags_marks_partial_transit_and_gap_edge():
 
 def test_duration_pinned_detects_fits_stuck_at_the_allowed_bounds():
     assert duration_pinned([0.25, 0.1, 0.05], reference=0.1).tolist() == [True, False, True]
+
+
+def test_two_adjacent_positive_excursions_flag_possible_flare():
+    from types import SimpleNamespace
+    from ttvsurvey.vetting import transit_activity_flags
+    rng = np.random.default_rng(91)
+    t = np.arange(-0.3, 0.3, 1/720)
+    f = 1 + rng.normal(0, 0.0002, t.size)
+    f[np.abs(t)<0.04] -= 0.01
+    transit = SimpleNamespace(tc=0, epoch=2, duration=0.09)
+    assert "possible_flare" not in transit_activity_flags(t, f, [transit])[0]
+    f[(t>0.08) & (t<0.09)] += 0.025
+    assert "possible_flare" in transit_activity_flags(t, f, [transit])[0]

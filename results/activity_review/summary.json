@@ -1,0 +1,12 @@
+{
+  "archived_signals": 108,
+  "signals_with_epochs": 86,
+  "epochs": 1127,
+  "spot_assessed": 1127,
+  "flare_assessed": 1127,
+  "possible_flare": 1,
+  "possible_spot_crossing": 56,
+  "original_decision_discrepancies": 0,
+  "old_vetted_timing_leads": 2,
+  "updated_vetted_timing_leads": 2
+}

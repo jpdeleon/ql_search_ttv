@@ -75,6 +75,42 @@ def event_flags(
     return flags
 
 
+def transit_activity_flags(time, flux, times, *, return_assessment=False):
+    """Flag possible crossing anomalies and positive excursions near fitted transits.
+
+    A flare flag requires consecutive samples above five robust local sigmas
+    outside transit within one duration of its edge. The crossing flag uses
+    Quicklook's binned residual test at a shared transit duration.
+    """
+    from quicklook.ttv import anomalous_epochs
+
+    scores, anomalies = anomalous_epochs(time, flux, times)
+    anomalies = set(anomalies)
+    flags, assessed = [], []
+    for score, tt in zip(scores, times):
+        sel = np.abs(time - tt.tc) <= 3 * tt.duration
+        t, f = time[sel] - tt.tc, flux[sel]
+        ok = np.isfinite(t) & np.isfinite(f)
+        t, f = t[ok], f[ok]
+        outside = np.abs(t) > tt.duration / 2
+        labels = ["possible_spot_crossing"] if tt.epoch in anomalies else []
+        flare_assessed = False
+        if outside.sum() >= 10:
+            slope, intercept = np.polyfit(t[outside], f[outside], 1)
+            residual = f - (intercept + slope * t)
+            median = np.median(residual[outside])
+            sigma = 1.4826 * np.median(np.abs(residual[outside] - median))
+            high = outside & (np.abs(t) <= 1.5 * tt.duration) & (residual - median > 5 * sigma)
+            near = outside & (np.abs(t) <= 1.5 * tt.duration)
+            adjacent = np.diff(t) <= 1.5 * np.median(np.diff(t))
+            flare_assessed = bool(sigma > 0 and np.any(near[:-1] & near[1:] & adjacent))
+            if flare_assessed and np.any(high[:-1] & high[1:] & adjacent):
+                labels.append("possible_flare")
+        flags.append(labels)
+        assessed.append((bool(np.isfinite(score)), flare_assessed))
+    return (flags, assessed) if return_assessment else flags
+
+
 def correlation(x, y) -> tuple[float, float]:
     """Spearman rho and p-value; NaN when fewer than five finite pairs."""
     x, y = np.asarray(x, float), np.asarray(y, float)
