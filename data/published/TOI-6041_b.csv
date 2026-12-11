@@ -1,0 +1,7 @@
+tc_bjd,tc_err,err_minus,err_plus,published_epoch,shared_photometry,time_standard,reference,source_url
+2458796.0279,0.00145,.0015,.0014,-42,TESS,BJD (Table 5 scale unspecified),Heidari et al. (2026) Table 5,https://doi.org/10.1051/0004-6361/202556700
+2459890.0860,0.0012,.0012,.0012,0,TESS,BJD (Table 5 scale unspecified),Heidari et al. (2026) Table 5,https://doi.org/10.1051/0004-6361/202556700
+2460254.81990,0.00049,.00049,.00049,14,CHEOPS,BJD (Table 5 scale unspecified),Heidari et al. (2026) Table 5,https://doi.org/10.1051/0004-6361/202556700
+2460306.9173,0.00425,.0047,.0038,16,CHEOPS,BJD (Table 5 scale unspecified),Heidari et al. (2026) Table 5,https://doi.org/10.1051/0004-6361/202556700
+2460619.4775,0.0011,.0011,.0011,28,TESS,BJD (Table 5 scale unspecified),Heidari et al. (2026) Table 5,https://doi.org/10.1051/0004-6361/202556700
+2460645.5292,0.00195,.0022,.0017,29,CHEOPS,BJD (Table 5 scale unspecified),Heidari et al. (2026) Table 5,https://doi.org/10.1051/0004-6361/202556700

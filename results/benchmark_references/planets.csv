@@ -514,7 +514,7 @@ TOI-561 c,False,True,,,0,,,0,,0,0,0,7,0,0,True
 TOI-561 d,False,True,data/published/TOI-561_d.csv,,0,,,0,,0,0,0,0,1,1,True
 TOI-561 e,False,True,data/published/TOI-561_e.csv,,0,,,0,,0,0,0,0,1,1,True
 TOI-5624 e,True,False,,,0,,,0,,0,0,0,0,0,0,False
-TOI-6041 b,True,False,,,0,,,0,,0,0,0,0,0,0,False
+TOI-6041 b,True,False,data/published/TOI-6041_b.csv,,0,,,0,,0,0,0,0,6,0,True
 TOI-6109 b,True,False,data/published/TOI-6109_b.csv,,0,,,0,,0,0,0,0,15,0,True
 TOI-6109 c,True,False,data/published/TOI-6109_c.csv,,0,,,0,,0,0,0,0,11,0,True
 TOI-6695 b,True,False,,,0,,,0,,0,0,0,0,0,0,False
