@@ -1,10 +1,10 @@
 # Matched two-minute SPOC controls
 
-Partial as of 2026-12-11 10:54 UTC. Native Quicklook completed 16/407 control hosts. 0 failed and 391 are pending. The input manifest lists 2,880/2,880 sector products.
+Partial as of 2026-12-11 11:05 UTC. Native Quicklook completed 20/407 control hosts. 0 failed and 387 are pending. The input manifest lists 2,880/2,880 sector products.
 
-Quicklook timed transits on 11/16 completed hosts. Raw TTV flags occurred on 1/16 and vetted flags on 1/16.
+Quicklook timed transits on 13/20 completed hosts. Raw TTV flags occurred on 1/20 and vetted flags on 1/20.
 
-Completed hosts cover 19/474 matched planet rows. 8 match the catalog orbit within 1% and 1 match an orbital alias.
+Completed hosts cover 23/474 matched planet rows. 8 match the catalog orbit within 1% and 1 match an orbital alias.
 
 Quicklook revision `64fbc0814b4335a11a664748659a52cfcad32a9c`. Each blind search uses `ql run --ttv-search` on all available two-minute SPOC sectors for the control host. [Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) · [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)
 
@@ -13,7 +13,7 @@ Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch c
 | Sectors per host | Planned hosts | Completed hosts | Vetted flags on completed hosts |
 | --- | ---: | ---: | ---: |
 | 1 | 5 | 5 | 0 |
-| 2 | 79 | 9 | 1 |
+| 2 | 79 | 13 | 1 |
 | 3 or more | 323 | 2 | 0 |
 
 The single-sector subset has 5/5 completed hosts. 3/5 completed planet rows match the catalog period.
@@ -33,8 +33,12 @@ The single-sector subset has 5/5 completed hosts. 3/5 completed planet rows matc
 | [321857016](TIC321857016/blind.json) | 32 | [river](TIC321857016/blind_river.png) · [ttv](TIC321857016/blind_ttv.png) · [ttv_transits](TIC321857016/blind_ttv_transits.png) |
 | [325335564](TIC325335564/blind.json) | 0 | [river](TIC325335564/blind_river.png) |
 | [351766445](TIC351766445/blind.json) | 2 | [river](TIC351766445/blind_river.png) |
+| [366683184](TIC366683184/blind.json) | 0 | [tls](TIC366683184/blind_tls.png) |
+| [366696612](TIC366696612/blind.json) | 4 | [river](TIC366696612/blind_river.png) · [ttv](TIC366696612/blind_ttv.png) · [ttv_transits](TIC366696612/blind_ttv_transits.png) |
 | [413753029](TIC413753029/blind.json) | 0 | [tls](TIC413753029/blind_tls.png) |
 | [49040478](TIC49040478/blind.json) | 3 | [river](TIC49040478/blind_river.png) · [ttv](TIC49040478/blind_ttv.png) · [ttv_transits](TIC49040478/blind_ttv_transits.png) |
+| [49462779](TIC49462779/blind.json) | 0 | [tls](TIC49462779/blind_tls.png) |
 | [80611440](TIC80611440/blind.json) | 8 | [river](TIC80611440/blind_river.png) · [ttv](TIC80611440/blind_ttv.png) · [ttv_transits](TIC80611440/blind_ttv_transits.png) |
+| [82050863](TIC82050863/blind.json) | 2 | [river](TIC82050863/blind_river.png) |
 | [8260536](TIC8260536/blind.json) | 0 | [tls](TIC8260536/blind_tls.png) |
 | [97714451](TIC97714451/blind.json) | 6 | [river](TIC97714451/blind_river.png) · [ttv](TIC97714451/blind_ttv.png) · [ttv_transits](TIC97714451/blind_ttv_transits.png) |
