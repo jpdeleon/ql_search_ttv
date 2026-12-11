@@ -19,6 +19,8 @@ Luque et al. identify eight HD 110067 d–g transits in TESS sectors 23 and 49. 
 
 For K2-138 b, Vivien et al. list three literature epochs in Table C.1, two at the same cycle. Christiansen et al. report insufficient signal to time individual K2 transits of b, and Vivien et al. report no confirmed b transit in their CHEOPS visits. The three entries therefore supply no verified event-by-event timing series for this comparison. [K2 discovery analysis](https://exoplanetarchive.ipac.caltech.edu/docs/aj_155_2_57.pdf#page=7) · [CHEOPS analysis and Table C.1](https://www.aanda.org/articles/aa/pdf/2024/08/aa48013-23.pdf#page=12)
 
+Kepler-37 e is KOI-245.04 (51.21 days). The cached Holczer and Rowe timing catalogs contain 34 and 35 measurements for Kepler-37 d (KOI-245.01, 39.79 days), respectively, and neither supplies a measured midpoint for e. The HARPS-N analysis treats e as a putative planet and discusses the timing signal measured on d. [Per-planet counts](planets.csv) · [HARPS-N analysis](https://doi.org/10.1093/mnras/stab2192)
+
 ## Measurements and reproduction
 
 The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.

@@ -82,6 +82,11 @@ def write_report(out, table):
                   "therefore supply no verified event-by-event timing series for this comparison. "
                   "[K2 discovery analysis](https://exoplanetarchive.ipac.caltech.edu/docs/aj_155_2_57.pdf#page=7) · "
                   "[CHEOPS analysis and Table C.1](https://www.aanda.org/articles/aa/pdf/2024/08/aa48013-23.pdf#page=12)", "",
+                  "Kepler-37 e is KOI-245.04 (51.21 days). The cached Holczer and Rowe timing catalogs "
+                  "contain 34 and 35 measurements for Kepler-37 d (KOI-245.01, 39.79 days), respectively, "
+                  "and neither supplies a measured midpoint for e. The HARPS-N analysis treats e as a "
+                  "putative planet and discusses the timing signal measured on d. "
+                  "[Per-planet counts](planets.csv) · [HARPS-N analysis](https://doi.org/10.1093/mnras/stab2192)", "",
                   "## Measurements and reproduction", "",
                   "The [planet table](planets.csv) lists timing counts by source and paths to the "
                   "[individual published tables](../../data/published/). A planet counts once if "
