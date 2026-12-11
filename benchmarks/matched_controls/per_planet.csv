@@ -172,7 +172,7 @@ Kepler-229 d,Kepler-487 b,139158696,15.358768403,ok,,TIC139158696/blind_river.pn
 Kepler-23 b,K2-204 b,248351386,7.055908,pending,,,,,,,
 Kepler-23 c,K2-84 b,434133930,6.4215,pending,,,,,,,
 Kepler-23 d,K2-239 d,374339566,10.115,pending,,,,,,,
-Kepler-230 b,TOI-6448 b,320411045,14.844261,pending,,,,,,,
+Kepler-230 b,TOI-6448 b,320411045,14.844261,ok,,TIC320411045/blind_river.png TIC320411045/blind_ttv.png TIC320411045/blind_ttv_transits.png,2.321662170501943,True,True,12.0,mismatch
 Kepler-230 c,K2-17 b,291090078,17.96753,pending,,,,,,,
 Kepler-231 c,KOI-7368 b,27010191,6.8430344,pending,,,,,,,
 Kepler-233 c,K2-268 c,444037742,9.327527,pending,,,,,,,
