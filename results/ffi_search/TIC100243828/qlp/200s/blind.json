@@ -1,0 +1,51 @@
+{
+  "tic_id": "100243828",
+  "gaia_dr3_id": "4127700554893572608",
+  "pipeline": "qlp",
+  "sectors": [
+    91
+  ],
+  "products": [
+    "hlsp_qlp_tess_ffi_s0091-0000000100243828_tess_v01_llc.fits"
+  ],
+  "cadence_s": 200,
+  "manifest": "/mnt_ut2/raid_ut2/home/jerome/github/research/project/ql_search_ttv/results/discovery_coverage/ffi_host_sectors.csv",
+  "quicklook_args": [
+    "run",
+    "--name",
+    "TIC100243828",
+    "--pipeline",
+    "QLP",
+    "--sector",
+    "91",
+    "--exptime",
+    "200",
+    "--cores",
+    "1",
+    "--ttv-search",
+    "--save"
+  ],
+  "quicklook_revision": "64fbc0814b4335a11a664748659a52cfcad32a9c",
+  "all_figures_requested": false,
+  "grid_period_min": 0.6013690166874598,
+  "grid_period_max": 26.88534137106065,
+  "grid_period_count": 2762,
+  "vetting_rotation_period_days": 16.9493478607477,
+  "ttv_rotation_alias": null,
+  "ttv_low_snr": null,
+  "ttv_spot_crossing": null,
+  "ttv_period_match": null,
+  "timed_epochs": [],
+  "found_period": 14.289945627668986,
+  "sde": 13.463992373118463,
+  "tls_t0": 3787.0519326700373,
+  "tls_duration_days": 0.08342923655469094,
+  "timing_source": "",
+  "timing_period": null,
+  "timing_t0": null,
+  "n_timed": 0,
+  "raw_detected": false,
+  "vetted": false,
+  "robust_p": null,
+  "status": "ok"
+}

@@ -32,12 +32,18 @@ def saved_group_matches(tic, pipeline, gaia, sectors, output):
     return json.dumps(sorted(covered)) == sectors
 
 
-def run(manifest, output):
+def run(manifest, output, tics=None):
     catalog = pd.read_csv(manifest, dtype={"tic_id": str, "gaia_dr3_id": str})
     output.mkdir(parents=True, exist_ok=True)
     multiplicity = catalog.groupby("tic_id").gaia_dr3_id.nunique()
     conflicts = set(multiplicity[multiplicity.gt(1)].index)
-    groups = catalog.groupby(["tic_id", "pipeline"], sort=False)
+    selected = catalog
+    if tics:
+        missing = set(tics) - set(catalog.tic_id)
+        if missing:
+            raise ValueError(f"TICs missing from the input catalog: {sorted(missing)}")
+        selected = catalog[catalog.tic_id.isin(tics)]
+    groups = selected.groupby(["tic_id", "pipeline"], sort=False)
     with closing(sqlite3.connect(output / "progress.sqlite")) as db:
         db.execute("""CREATE TABLE IF NOT EXISTS groups
             (tic TEXT, pipeline TEXT, gaia TEXT, sectors TEXT, status TEXT, error TEXT,
@@ -181,6 +187,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=RESULTS_DIR / "discovery_coverage/ffi_host_sectors.csv")
     parser.add_argument("--output", type=Path, default=RESULTS_DIR / "ffi_search")
+    parser.add_argument("--tic", action="append", help="Process this catalog TIC while retaining full-catalog totals (repeatable)")
     parser.add_argument("--summary-only", action="store_true", help="Refresh counts from existing fits and the progress database")
     args = parser.parse_args()
     if args.summary_only:
@@ -195,4 +202,4 @@ if __name__ == "__main__":
         args.output.mkdir(parents=True, exist_ok=True)
         summarize(catalog, results, args.output, args.manifest)
     else:
-        run(args.manifest, args.output)
+        run(args.manifest, args.output, args.tic)
