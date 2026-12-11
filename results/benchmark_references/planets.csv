@@ -496,7 +496,7 @@ TOI-2202 b,True,True,data/published/TOI-2202_b.csv,,0,,,0,,0,0,0,0,18,12,True
 TOI-2447 b,True,False,data/published/TOI-2447_b.csv,,0,,,0,,0,0,0,0,5,0,True
 TOI-2525 b,True,True,,,0,,,0,,0,0,17,0,0,0,True
 TOI-2525 c,True,True,,,0,,,0,,0,0,6,0,0,0,True
-TOI-2535 b,True,False,,,0,,,0,,0,0,0,0,0,0,False
+TOI-2535 b,True,False,data/published/TOI-2535_b.csv,,0,,,0,,0,0,0,0,17,0,True
 TOI-2537 b,True,False,data/published/TOI-2537_b.csv,,0,,,0,,0,0,0,0,3,0,True
 TOI-270 b,False,True,,,0,,,0,,0,0,0,12,0,0,True
 TOI-270 c,True,True,,,0,,,0,,0,0,0,25,0,0,True

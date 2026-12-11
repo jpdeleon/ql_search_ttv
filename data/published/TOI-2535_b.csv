@@ -1,0 +1,18 @@
+tc_bjd,tc_err,err_minus,err_plus,published_epoch,shared_photometry,time_standard,reference,source_url
+2458576.7685,0.00195,0.0020,0.0019,0,TESS Sector 10,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2458593.2139,0.0025,0.0023,0.0027,2,TESS Sector 10,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2459310.0744,0.0017,0.0018,0.0016,89,TESS Sector 37,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2459318.2924,0.0019,0.0017,0.0021,90,TESS Sector 37,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2459326.5163,0.0021,0.0021,0.0021,91,TESS Sector 37,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460017.9982,0.00185,0.0020,0.0017,175,TESS Sector 63,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460026.2266,0.0020,0.0022,0.0018,176,TESS Sector 63,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460034.4524,0.0027,0.0029,0.0025,177,TESS Sector 63,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460067.3348,0.00115,0.0012,0.0011,181,LCO SAAO 1.0m g',BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460067.3323,0.00115,0.0012,0.0011,181,LCO SAAO 1.0m i',BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460075.55599,0.00090,0.00091,0.00089,182,LCO CTIO 1.0m i',BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460355.6733,0.0019,0.0019,0.0019,216,LCO Teide 0.4m g',BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460396.9339,0.0034,0.0032,0.0036,221,LCO Haleakala 0.4m g',BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460751.2015,0.00285,0.0029,0.0028,264,TESS Sector 90,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460759.4607,0.0029,0.0027,0.0031,265,TESS Sector 90,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460767.6912,0.00275,0.0030,0.0025,266,TESS Sector 90,BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4
+2460800.5734,0.0027,0.0028,0.0026,270,LCO CTIO 0.4m i',BJD_TDB,Yee et al. (2026) Table 2,https://doi.org/10.3847/2041-8213/aeb4a4

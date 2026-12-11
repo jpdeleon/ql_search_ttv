@@ -1,19 +1,19 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `da9605f-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `34af1bb-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
 | Input membership | Published timing coverage | Missing |
 | --- | ---: | ---: |
-| Archive only | 393/404 | 11 |
+| Archive only | 394/404 | 10 |
 | Agol list only | 36/52 | 16 |
 | In both lists | 91/94 | 3 |
-| All planets | 520/550 | 30 |
+| All planets | 521/550 | 29 |
 
 ## Planets without a published timing reference
 
-HD 110067 d, HD 110067 e, HD 110067 f, HD 110067 g, HR 858 c, K2-138 b, K2-184 b, K2-342 b, Kepler-1185 b, Kepler-1705 c, Kepler-37 e, LP 791-18 b, TOI-1246 b, TOI-1246 c, TOI-1246 e, TOI-125 d, TOI-1408 b, TOI-1408 c, TOI-178 b, TOI-2076 e, TOI-2535 b, TOI-5404.01, TOI-561 b, TOI-5624 e, TOI-6041 b, TOI-6695 b, TOI-700 b, TOI-700 d, TOI-700 e, TOI-836.01
+HD 110067 d, HD 110067 e, HD 110067 f, HD 110067 g, HR 858 c, K2-138 b, K2-184 b, K2-342 b, Kepler-1185 b, Kepler-1705 c, Kepler-37 e, LP 791-18 b, TOI-1246 b, TOI-1246 c, TOI-1246 e, TOI-125 d, TOI-1408 b, TOI-1408 c, TOI-178 b, TOI-2076 e, TOI-5404.01, TOI-561 b, TOI-5624 e, TOI-6041 b, TOI-6695 b, TOI-700 b, TOI-700 d, TOI-700 e, TOI-836.01
 
 Luque et al. identify eight HD 110067 d–g transits in TESS sectors 23 and 49. The event labels lack per-transit uncertainties and are used for cycle identification. The native-cadence survey timed five of these events. The 30-minute biweight, GP and GP-joint fits timed four, three and two, respectively. All use the same TESS observations. [Published event labels](hd110067_observed_events.csv) · [Native-cadence matches](hd110067_survey_epoch_matches.csv) · [30-minute matches](hd110067_quicklook_post112_epoch_matches.csv) · [Discovery paper](https://doi.org/10.1038/s41586-023-06692-3)
 
