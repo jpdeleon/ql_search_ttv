@@ -1,6 +1,6 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `2075c31-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `835e76d-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
@@ -35,6 +35,6 @@ The [planet table](planets.csv) lists timing counts by source and paths to the [
 
 The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list published and survey times, their differences, and the observing instruments. The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) reports detection rates and links to the fits and figures.
 
-For TOI-1246 e, six survey midtimes through sector 41 match six of the seven bars in [Turtelboom et al. Figure 6](https://doi.org/10.3847/1538-3881/ac69e5). The seventh bar (transit 2) is a partial transit described in the caption. The paper counts six observed transits in section 2.1.1. The [epoch comparison](toi1246_e_figure6_comparison.csv) uses Table 3 (BTJD 1700.7134 and period 37.9216 days) for survey O−C. Figure centers were read to the nearest minute against the labeled linear axis. Both analyses use TESS photometry. These graphical residuals are excluded from tabulated midtime coverage.
+For TOI-1246 b and c, Turtelboom et al. section 4.1 includes transit midpoints in the four-planet fit. Figure 5 shows folded light curves. The event-by-event residuals in section 4.2 and Figure 6 cover d and e. We found no tabulated times with individual uncertainties for b or c in this paper. For TOI-1246 e, six survey midtimes through sector 41 match six of the seven bars in [Turtelboom et al. Figure 6](https://doi.org/10.3847/1538-3881/ac69e5). The seventh bar (transit 2) is a partial transit described in the caption. The paper counts six observed transits in section 2.1.1. The [epoch comparison](toi1246_e_figure6_comparison.csv) uses Table 3 (BTJD 1700.7134 and period 37.9216 days) for survey O−C. Figure centers were read to the nearest minute against the labeled linear axis. Both analyses use TESS photometry. These graphical residuals are excluded from tabulated midtime coverage.
 
 Rebuild from the repository root with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.benchmark_references`.
