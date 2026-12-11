@@ -462,7 +462,7 @@ TOI-1246 d,True,True,,,0,,,0,,0,0,0,29,0,0,True
 TOI-1246 e,True,True,,,0,,,0,,0,0,0,0,0,0,False
 TOI-125 b,False,True,,,0,,,0,,0,0,0,21,0,0,True
 TOI-125 c,False,True,,,0,,,0,,0,0,0,12,0,0,True
-TOI-125 d,False,True,,,0,,,0,,0,0,0,0,0,0,False
+TOI-125 d,False,True,data/published/TOI-125_d.csv,,0,,,0,,0,0,0,0,7,5,True
 TOI-1266 b,True,True,data/published/TOI-1266_b.csv,,0,,,0,,0,0,0,0,29,0,True
 TOI-1266 c,True,True,data/published/TOI-1266_c.csv,,0,,,0,,0,0,0,4,16,0,True
 TOI-1338 b,True,False,data/published/TOI-1338_b.csv,,0,,,0,,0,0,0,0,9,0,True

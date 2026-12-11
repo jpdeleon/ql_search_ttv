@@ -1,0 +1,8 @@
+tc_bjd,tc_err,err_minus,err_plus,shared_photometry,time_standard,reference,source_url
+2458342.8510,0.0031944444,0.0031250000,0.0032638889,TESS,BJD_TDB,Naponiello et al. (2026) Table A.1,https://arxiv.org/abs/2612.02068
+2458362.8304,0.0029166667,0.0029166667,0.0029166667,TESS,BJD_TDB,Naponiello et al. (2026) Table A.1,https://arxiv.org/abs/2612.02068
+2459062.1754,0.0034375000,0.0036805556,0.0031944444,TESS,BJD_TDB,Naponiello et al. (2026) Table A.1,https://arxiv.org/abs/2612.02068
+2459082.1575,0.0032638889,0.0036111111,0.0029166667,TESS,BJD_TDB,Naponiello et al. (2026) Table A.1,https://arxiv.org/abs/2612.02068
+2460161.1518,0.0043055556,0.0043055556,0.0043055556,TESS,BJD_TDB,Naponiello et al. (2026) Table A.1,https://arxiv.org/abs/2612.02068
+2460201.1355,0.0029861111,0.0032638889,0.0027083333,TESS,BJD_TDB,Naponiello et al. (2026) Table A.1,https://arxiv.org/abs/2612.02068
+2460900.4592,0.0030208333,0.0028472222,0.0031944444,TESS,BJD_TDB,Naponiello et al. (2026) Table A.1,https://arxiv.org/abs/2612.02068
