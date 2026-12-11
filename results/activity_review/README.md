@@ -6,7 +6,7 @@ Replaying the original vetting decisions reproduced all 86. With activity flags 
 
 | Signal | Evidence for review |
 | --- | --- |
-| CTOI-238611475.01 | [28 transit panels](../figures/CTOI-238611475.01_transits.pdf) |
-| TOI-6705.01 | [11 transit panels](../figures/TOI-6705.01_transits.pdf) · [SPOC and QLP timing comparison](TOI-6705.01_qlp_comparison.csv) · [Aperture dilution](TOI-6705.01_aperture_dilution.csv) · [Neighbor photometry](TOI-6705.01_tic_photometry.csv) |
+| CTOI-238611475.01 | [28 transit panels](../figures/CTOI-238611475.01_transits.pdf) · [Epochs by PDF page and row](CTOI-238611475.01_epochs.csv) |
+| TOI-6705.01 | [11 transit panels](../figures/TOI-6705.01_transits.pdf) · [Epochs by PDF page and row](TOI-6705.01_epochs.csv) · [SPOC and QLP timing comparison](TOI-6705.01_qlp_comparison.csv) · [Aperture dilution](TOI-6705.01_aperture_dilution.csv) · [Neighbor photometry](TOI-6705.01_tic_photometry.csv) |
 
 The replay uses the [original timing decisions](../discovery_timing.csv), [measured epochs](../discovery_epochs.csv), and cached photometry for the original reduction. Run it with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.activity_review`.

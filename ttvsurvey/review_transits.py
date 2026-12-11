@@ -13,6 +13,19 @@ from ttvsurvey.config import BTJD_OFFSET, RESULTS_DIR
 from ttvsurvey.step_timing import ephemeris
 
 
+EVENTS_PER_PAGE = 5
+
+
+def write_epoch_index(events, path):
+    positions = np.arange(len(events))
+    index = events.loc[:, ["planet_id", "epoch", "sector", "tc_bjd", "oc_min", "depth", "duration_h",
+                           "snr", "spot_assessed", "flare_assessed", "updated_quality_flags"]].copy()
+    index.insert(1, "pdf_page", positions // EVENTS_PER_PAGE + 1)
+    index.insert(2, "row_on_page", positions % EVENTS_PER_PAGE + 1)
+    index.insert(index.columns.get_loc("oc_min"), "timing_error_min", events.tc_err * 1440)
+    index.to_csv(path, index=False)
+
+
 def run():
     os.environ[lightcurves.CACHE_ONLY] = "1"
     leads = pd.read_csv(RESULTS_DIR / "review_table.csv")
@@ -37,8 +50,8 @@ def run():
                 panels.append((author + " pipeline flux", other, other.flux))
         path = folder / (lead.planet_id + "_transits.pdf")
         with PdfPages(path.with_suffix(".tmp")) as pdf:
-            for start in range(0, len(events), 5):
-                visits = events.iloc[start:start + 5]
+            for start in range(0, len(events), EVENTS_PER_PAGE):
+                visits = events.iloc[start:start + EVENTS_PER_PAGE]
                 fig, axes = plt.subplots(len(visits), len(panels), figsize=(3.7*len(panels), 2.05*len(visits)+1.5),
                                          squeeze=False, layout="constrained")
                 fig.suptitle(f"{lead.planet_id}   ·   TIC {lead.tic_id}\n"
@@ -66,6 +79,7 @@ def run():
                 pdf.savefig(fig)
                 plt.close(fig)
         path.with_suffix(".tmp").replace(path)
+        write_epoch_index(events, RESULTS_DIR / "activity_review" / f"{lead.planet_id}_epochs.csv")
 
 
 if __name__ == "__main__":
