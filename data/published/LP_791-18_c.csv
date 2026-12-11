@@ -28,3 +28,6 @@ tc_bjd,tc_err,source_minus_column,source_plus_column,shared_photometry,published
 2459290.00525,0.00082,0.00079,-0.00082,TESS,c27,Peterson et al. 2023 Extended Data Table 1,BJD (time scale unspecified in source CSV),https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-05934-8/MediaObjects/41586_2023_5934_MOESM1_ESM.csv
 2459299.98501,0.001,0.00096,-0.001,TESS,c28,Peterson et al. 2023 Extended Data Table 1,BJD (time scale unspecified in source CSV),https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-05934-8/MediaObjects/41586_2023_5934_MOESM1_ESM.csv
 2459304.97448,0.0012,0.0012,-0.00114,TESS,c29,Peterson et al. 2023 Extended Data Table 1,BJD (time scale unspecified in source CSV),https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-023-05934-8/MediaObjects/41586_2023_5934_MOESM1_ESM.csv
+2460287.987952,0.000070,,,Palomar/WIRC,,Greklek-McKeon et al. (2025) Table 1,BJD (time scale unspecified in Table 1),https://renyuplanet.github.io/greklek2025aj_2.pdf#page=3
+2460317.927413,0.000050,,,Palomar/WIRC,,Greklek-McKeon et al. (2025) Table 1,BJD (time scale unspecified in Table 1),https://renyuplanet.github.io/greklek2025aj_2.pdf#page=3
+2460442.675472,0.000037,,,Palomar/WIRC,,Greklek-McKeon et al. (2025) Table 1,BJD (time scale unspecified in Table 1),https://renyuplanet.github.io/greklek2025aj_2.pdf#page=3
