@@ -85,6 +85,14 @@ def summarize(catalog, results, output, manifest=None):
     gaia_by_tic = alias_rows.set_index("tic_id").gaia_dr3_id.to_dict()
     parents = {(r.tic_id, r.parent_tic, int(r.sector)) for r in dispositions.itertuples()
                if r.flag == "DUPLICATE"}
+    assignments = catalog.groupby("tic_id").gaia_dr3_id.nunique()
+    ambiguous = assignments[assignments.gt(1)].index
+    if len(ambiguous):
+        excluded = (catalog.loc[catalog.tic_id.isin(ambiguous), ["tic_id", "pipeline"]]
+                    .drop_duplicates().rename(columns={"tic_id": "tic"}))
+        excluded = excluded.assign(status="ambiguous_identity", vetted=0, cadence_groups=0,
+                                   error="TIC has conflicting Gaia assignments in the manifest")
+        results = pd.concat([results.loc[~results.tic.isin(ambiguous)], excluded], ignore_index=True)
     flagged = set(zip(results.loc[results.vetted.gt(0), "tic"], results.loc[results.vetted.gt(0), "pipeline"]))
     eligibility = []
     keys = catalog[["tic_id", "pipeline"]].drop_duplicates()
