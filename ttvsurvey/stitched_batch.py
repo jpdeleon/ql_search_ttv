@@ -361,6 +361,9 @@ def write_calibration_summary(folder, plan, sde_min):
                 lines.append(f"| {c.period:g} | {c.depth * 1e6:,.0f} | {c.amplitude_min:g} | {c.paired} | "
                              f"{c.historical_orbit} | {c.native_orbit} | {c.historical_end_to_end} | "
                              f"{c.native_end_to_end} |")
+    if (folder / "shallow_injection_losses.md").exists():
+        lines.extend(["", "[Where the 3-day, 1,000 ppm TTV injections were lost]"
+                      "(shallow_injection_losses.md) compares both timing amplitudes on the same 40 hosts."])
     if (folder / "rotation_replay_3d_1000ppm_10min.csv").exists():
         lines.extend(["", "For the two raw detections rejected by the rotation veto in the first "
                       "39 completed 3-day, 1,000 ppm, 10-minute draws, the "

@@ -1,0 +1,16 @@
+# Recovery losses for 3-day, 1,000 ppm transits
+
+The blind orbital search selected a different period or an alias in **64 of 80** variable-timing trials. Both timing amplitudes were tested on all 40 hosts. Of those hosts, 31 missed the orbit in both draws, seven recovered it in both, one recovered it only at 10 minutes, and one only at 30 minutes. The draws have independently generated transit parameters, so a within-host difference cannot be attributed to amplitude alone.
+
+| First unmet criterion or final outcome | 10-minute semi-amplitude | 30-minute semi-amplitude |
+| --- | ---: | ---: |
+| Different orbital period | 31 | 31 |
+| Orbital alias | 1 | 1 |
+| Raw timing test failed | 6 | 4 |
+| Raw timing flag rejected by vetting | 2 | 3 |
+| Vetted at injected period | 0 | 1 |
+| **Total trials** | **40** | **40** |
+
+Among the eight trials per amplitude that passed the orbital search, 2/8 and 4/8 respectively passed the raw timing test. After vetting, 0/40 and 1/40 were recovered end to end. These counts apply to this orbit and depth. They exclude constant-period controls.
+
+To reproduce the table, select period 3 days, depth 0.001, and amplitudes 10 and 30 minutes from the [per-trial decisions](timing_recovery.csv). Count each amplitude by `recovery_stage`. Pair the two amplitudes by `tic_id` and compare `blind_period_recovered` for the host counts. The [injection plan](injection_plan.csv) records the draws.
