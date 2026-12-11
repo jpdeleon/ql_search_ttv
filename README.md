@@ -74,6 +74,8 @@ One departure from step 4: the release named there (10.5281/zenodo.10779488) car
 - 108 young transit signals on 102 hosts: 86 timed, 18 without a usable transit, 4 without a light curve.
 - 16 signals passed a timing route and 2 also passed automated vetting. Neither is ranked: CTOI-238611475.01 is not a credible planetary transit, and the host of TOI-6705.01 is unresolved. TOI-1227 b has published TTVs and is listed as a published recovery.
 
+Independent review is pending for the two signals that passed automated vetting. The per-transit panels show all 28 timed epochs for CTOI-238611475.01 and all 11 for TOI-6705.01. [CTOI-238611475.01 panels](results/figures/CTOI-238611475.01_transits.pdf) · [TOI-6705.01 panels](results/figures/TOI-6705.01_transits.pdf)
+
 ### Gallery transit-search leads
 
 The gallery marks 866 saved TLS searches as planet candidates. Their Gaia DR2 identifier equals a selected DR3 member for 834; the other 32 are unresolved. Of the 834, 281 have at least three timed transits and 2 pass the planet route: TIC 32608083 (ocsn79, period 0.80 d, amplitude 43 min) and TIC 245819740 (Hyades, 1.03 d, 106 min). Neither is a credible transit signal: both folded light curves (`results/figures/leads/`) show continuous periodic variability with no flat baseline, so the timed events are troughs of that variation. This reading of the figures has not been independently checked. Neither is ranked (`results/leads_timing.csv`).
@@ -119,11 +121,24 @@ returned zero usable visits. Biweight recovered every flagged planet
 recovered by GP, plus TOI-1136 d, TOI-1136 e, TOI-1266 b, TOI-199 b,
 TOI-2525 c and TOI-270 c.
 
+On the post-#112 rerun, at least one method recovered 12/94 flagged planets
+across 10/41 hosts. GP-joint added TOI-1130 c to the 11 biweight recoveries.
+For Quicklook’s final vetting flag, the methods together flagged 6/94 planets
+on six hosts. GP-joint vetted TOI-1130 c and TOI-2202 b in addition to three
+also vetted by biweight. Only biweight vetted TOI-2525 c. These unions describe
+overlap across the three searches. [Paired planet and host outcomes](benchmarks/agol_quicklook_post112/paired_methods.csv)
+
 All three runs used the same cached sectors, catalog ephemerides and 30-minute binned
 fluxes. Binning made the dense Wōtan GP fit feasible. The historical 23/94
 (24.5%) used the original cadence and a different reduction. The matched
 biweight run provides a control at the same cadence.
 The recovery counts exclude the separate cross-sector screen from issue #15.
+
+Repeating the 30-minute benchmark after Quicklook #112 changed zero of the
+94 archive-flagged planets' recovery or final vetting decisions in any method.
+The pre-merge revision was `d497f2635ce1` and the post-merge revision was
+`64fbc0814b43`. Both used identical sectors, input sample counts, catalog
+ephemerides and 20 null injections per requested test. [Paired recovery and false-alarm results](benchmarks/agol_quicklook_post112/rerun_comparison.md) · [Quicklook issue comment](https://github.com/jpdeleon/quicklook/issues/105#issuecomment-7609132111)
 
 The driver invokes the pinned `ql run` command with `--ttv-search`,
 `--custom-ephem`, `--ttv-window 2` and `--ttv-null 20`. The GP uses
