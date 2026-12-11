@@ -301,6 +301,15 @@ def direct_search_report(table, catalog_dir, stamp, revision):
                      for name in saved.get("figures", []) if (run_dir / host / name).is_file()]
             lines.append(f"| {row.tic_id} | {int(row.measured_epochs)} | {' · '.join(links)} |")
         lines.append("")
+    if (catalog_dir / "pilot_flag_epochs_by_sector.csv").is_file():
+        lines.extend(["The pilot inspection attributed the signals on TICs 12743469, 319935128 and "
+                      "91949065 to stellar variability. That interpretation awaits independent inspection. "
+                      "The timing statistic on TIC 319935128 passed after each of five sector omissions, "
+                      "and TIC 91949065 passed after all six. For TIC 12743469, either omission left "
+                      "fewer than three timings. These tests assess timing repeatability. "
+                      "[Pilot inspection](../../README.md#pilot-search-of-other-young-members) · "
+                      "[Epochs and sectors](../discovery_coverage/pilot_flag_epochs_by_sector.csv) · "
+                      "[Omission tests](../discovery_coverage/pilot_flag_sector_omissions.csv)", ""])
     parent_check = run_dir / "TIC301300706/README.md"
     if parent_check.is_file():
         lines.extend(["Sector 39 also produced an automated flag in the archive parent aperture "
