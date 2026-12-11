@@ -397,11 +397,26 @@ def control_report():
 
     pairs = pd.read_csv(RESULTS_DIR/"observed_controls/controls.csv", dtype={"control_tic_id":str})
     pairs = pairs.dropna(subset=["control"])
+    manifest = pd.read_csv(CONTROL_OUTPUT / "spoc_products.csv", dtype={"tic_id": str})
+    product_lists = manifest.sort_values("sector").groupby("tic_id").product.agg(list)
     rows = []
     for tic in sorted(set(pairs.control_tic_id)):
         path = CONTROL_OUTPUT / f"TIC{tic}" / "blind.json"
         row = json.loads(path.read_text()) if path.exists() else {"status":"pending"}
-        rows.append(dict(control_tic_id=tic, status=row["status"], found_period=row.get("found_period"),
+        reason = row.get("error", "")
+        figures = row.get("figures", [])
+        if row["status"] == "ok":
+            if (row.get("tic_id") != tic or row.get("products") != product_lists.get(tic)
+                    or row.get("quicklook_revision") != SEARCH_REVISION):
+                reason = "Saved fit has different inputs or Quicklook revision"
+            elif (not row.get("all_figures_requested") or not figures
+                  or not all((path.parent / name).is_file() for name in figures)):
+                reason = "Saved fit is missing requested figures"
+            if reason:
+                row = {"status": "pending"}
+        rows.append(dict(control_tic_id=tic, status=row["status"], reason=reason,
+                         figures=" ".join(f"TIC{tic}/{name}" for name in figures) if row["status"] == "ok" else "",
+                         found_period=row.get("found_period"),
                          raw=row.get("raw_detected"), vetted=row.get("vetted"), n_timed=row.get("n_timed")))
     hosts = pd.DataFrame(rows)
     planets = pairs[["benchmark","control","control_tic_id","control_pl_orbper"]].merge(
@@ -415,7 +430,42 @@ def control_report():
                   vetted_ttv_hosts=int(hosts.vetted.eq(True).sum()),
                   planets_at_catalog_period=int(planets.period_class.eq("P").sum()),
                   planets_at_period_alias=int(planets.period_class.str.startswith("alias ").sum()))
-    (CONTROL_OUTPUT/"control_summary.json").write_text(json.dumps(counts,indent=2)+"\n")
+    available = int(hosts.status.isin(["ok", "failed"]).sum())
+    planned = counts["planned_hosts"]
+    completed = counts["completed_hosts"]
+    processed_planets = int(planets.status.eq("ok").sum())
+    counts.update(planned_trials=planned, results_available=available, successful=completed,
+                  failed=counts["failed_hosts"], vetted=counts["vetted_ttv_hosts"],
+                  hosts_with_all_products=sum(all(pd.notna(items)) for items in product_lists),
+                  processed_planets=processed_planets)
+    for filename in ("control_summary.json", "summary.json"):
+        (CONTROL_OUTPUT / filename).write_text(json.dumps(counts, indent=2) + "\n")
+    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    state = "Partial" if counts["pending_hosts"] else "Finished"
+    lines = ["# Matched two-minute SPOC controls", "",
+             f"{state} as of {stamp}. Native Quicklook completed {completed}/{planned} control hosts. "
+             f"{counts['failed_hosts']} failed and {counts['pending_hosts']} are pending. "
+             f"The input manifest lists {manifest['product'].notna().sum():,}/{len(manifest):,} sector products.", "",
+             f"Quicklook timed transits on {counts['timed_hosts']}/{completed} completed hosts. "
+             f"Raw TTV flags occurred on {counts['raw_ttv_hosts']}/{completed} and vetted flags on "
+             f"{counts['vetted_ttv_hosts']}/{completed}." if completed else "No control host has completed.", "",
+             f"Completed hosts cover {processed_planets}/{len(planets)} matched planet rows. "
+             f"{counts['planets_at_catalog_period']} match the catalog orbit within 1% and "
+             f"{counts['planets_at_period_alias']} match an orbital alias.", "",
+             f"Quicklook revision `{SEARCH_REVISION}`. Each blind search uses `ql run --ttv-search` "
+             "on all available two-minute SPOC sectors for the control host. "
+             "[Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) "
+             "· [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)", "",
+             "Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch controls-report`.", ""]
+    if completed:
+        lines.extend(["### Completed host fits", "", "| TIC | Timed transits | Figures |", "| --- | ---: | --- |"])
+        for host in hosts.loc[hosts.status.eq("ok")].itertuples():
+            links = " · ".join(f"[{Path(name).stem.removeprefix('blind_')}]({name})"
+                               for name in host.figures.split())
+            lines.append(f"| [{host.control_tic_id}](TIC{host.control_tic_id}/blind.json) | "
+                         f"{int(host.n_timed)} | {links} |")
+        lines.append("")
+    (CONTROL_OUTPUT / "README.md").write_text("\n".join(lines))
     return counts
 
 
@@ -461,7 +511,7 @@ def run(kind, workers, timeout, manifest):
                    planned_trials=len(intended)*n_trials, results_available=0,
                    successful=0, failed=0, vetted=0)
     def save():
-        path = folder / "summary.json"
+        path = folder / ("batch_progress.json" if kind == "controls" else "summary.json")
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(summary, indent=2) + "\n")
         tmp.replace(path)
@@ -474,10 +524,12 @@ def run(kind, workers, timeout, manifest):
             summary["successful" if row["status"] == "ok" else "failed"] += 1
             summary["vetted"] += bool(row.get("vetted", False))
             save()
+            if kind == "controls" and summary["results_available"] % 10 == 0:
+                control_report()
             if kind == "calibration" and summary["results_available"] % len(tics) == 0:
                 calibration_bins(folder, intended)
     if kind == "controls":
-        control_report()
+        summary = control_report()
     if kind == "discovery":
         from ttvsurvey.discovery_coverage import stitched_coverage
         stitched_coverage()
@@ -486,14 +538,16 @@ def run(kind, workers, timeout, manifest):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("kind", choices=[*RUN_OUTPUTS, "calibration-report"])
+    parser.add_argument("kind", choices=[*RUN_OUTPUTS, "calibration-report", "controls-report"])
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--timeout", type=int, default=3600)
     parser.add_argument("--products", type=Path)
     args = parser.parse_args()
     if not 1 <= args.workers <= min(30, len(os.sched_getaffinity(0))):
         parser.error("workers must fit CPU affinity")
-    if args.kind == "calibration-report":
+    if args.kind == "controls-report":
+        control_report()
+    elif args.kind == "calibration-report":
         from ttvsurvey.step_injection import select_hosts
         from ttvsurvey.modulation_recovery import run as measure_modulation
         measure_modulation()

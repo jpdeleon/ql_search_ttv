@@ -99,3 +99,38 @@ def test_blind_injection_recovery_requires_significant_peak_and_correct_timing_p
     assert conditions.groupby("dimension").planned.sum().eq(36).all()
     assert conditions.groupby("dimension").flagged.sum().eq(2).all()
     assert conditions.groupby("dimension").pending.sum().eq(34).all()
+
+
+def test_control_summary_uses_current_catalog_and_available_figures(tmp_path, monkeypatch):
+    import pandas as pd
+
+    output = tmp_path / "benchmarks" / "matched_controls"
+    catalog = tmp_path / "results" / "observed_controls"
+    catalog.mkdir(parents=True)
+    monkeypatch.setattr(stitched_batch, "RESULTS_DIR", catalog.parent)
+    monkeypatch.setattr(stitched_batch, "CONTROL_OUTPUT", output)
+    records = []
+    products = []
+    for tic in ("10", "20"):
+        target = output / f"TIC{tic}"
+        target.mkdir(parents=True)
+        name = f"sector_{tic}.fits"
+        products.append(dict(tic_id=tic, sector=1, product=name))
+        records.append(dict(benchmark=f"benchmark {tic}", control=f"control {tic}",
+                            control_tic_id=tic, control_pl_orbper=3.0))
+        saved = dict(tic_id=tic, products=[name], status="ok", found_period=3.0, n_timed=4,
+                     quicklook_revision=stitched_batch.SEARCH_REVISION,
+                     all_figures_requested=True, figures=["blind_ttv.png"], raw_detected=False, vetted=False)
+        (target / "blind.json").write_text(json.dumps(saved))
+    (output / "TIC10" / "blind_ttv.png").touch()
+    pd.DataFrame(records).to_csv(catalog / "controls.csv", index=False)
+    pd.DataFrame(products).to_csv(output / "spoc_products.csv", index=False)
+    counts = stitched_batch.control_report()
+    assert counts["planned_hosts"] == counts["hosts_with_all_products"] == 2
+    assert counts["completed_hosts"] == counts["planets_at_catalog_period"] == 1
+    assert counts["pending_hosts"] == 1
+    assert json.loads((output / "summary.json").read_text()) == counts
+    assert json.loads((output / "control_summary.json").read_text()) == counts
+    table = pd.read_csv(output / "per_planet.csv").set_index("control_tic_id")
+    assert table.loc[20, "status"] == "pending"
+    assert "figures" in table.loc[20, "reason"]
