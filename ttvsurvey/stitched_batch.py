@@ -302,6 +302,8 @@ def refresh_competing_periods(folder, plan):
                "ttv10_period_days", "ttv30_period_days"]
     mask_counts = plan.set_index(["tic_id", "trial_index"]).masked_cadences
     checked, matched, failed = 0, 0, 0
+    rotation_available = rotation_matches = 0
+    table["uninjected_peak_over_rotation_period"] = float("nan")
     table["uninjected_period_days"] = float("nan")
     table["all_five_within_1pct"] = pd.Series(pd.NA, index=table.index, dtype="boolean")
     for i, row in table.iterrows():
@@ -322,6 +324,12 @@ def refresh_competing_periods(folder, plan):
                     or abs(injected["found_period"] - row[column]) > 1e-9):
                 raise ValueError(f"Unmatched baseline or injected period for TIC {row.tic_id}, trial {trial}")
             peaks.append(injected["found_period"])
+        rotation = result.get("vetting_rotation_period_days")
+        if rotation is not None and rotation > 0:
+            ratio = peaks[0] / rotation
+            table.loc[i, "uninjected_peak_over_rotation_period"] = ratio
+            rotation_available += 1
+            rotation_matches += int(any(abs(ratio / factor - 1) <= 0.01 for factor in (0.5, 1, 2)))
         agrees = max(peaks) / min(peaks) <= 1.01
         table.loc[i, "uninjected_period_days"] = peaks[0]
         table.loc[i, "all_five_within_1pct"] = agrees
@@ -333,6 +341,8 @@ def refresh_competing_periods(folder, plan):
     return (f"Uninjected fits completed for {checked}/{len(table)} hosts that missed both variable-timing "
             f"injections. {failed} failed and {len(table) - checked - failed} are pending. On {matched}/{checked} "
             "completed hosts the pre-injection peak and all four injected peaks span at most 1% in period. "
+            f"Among the {rotation_available} baselines with a rotation estimate, {rotation_matches} had "
+            "a peak within 1% of half, once or twice that rotation period. "
             "[Per-host periods](shallow_competing_periods.csv)")
 
 
