@@ -1,0 +1,15 @@
+{
+  "positive_planets": 498,
+  "measured_eligible_positives": 474,
+  "matched": 474,
+  "measured_pool": 1381,
+  "observed_sectors": 11301,
+  "identical_sector_count": 112,
+  "median_benchmark_to_control_variability": 1.8634763479223055,
+  "status_counts": {
+    "matched": 474,
+    "missing depth_ppm": 15,
+    "no measured 120s sector": 9
+  },
+  "coverage_basis": "107 SPOC target lists plus measured 120s sectors; variability from usable cached PDCSAP"
+}

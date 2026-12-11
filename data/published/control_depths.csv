@@ -1,0 +1,3 @@
+pl_name,tic_id,depth_ppm,depth_err_ppm,bandpass,reference
+V1298 Tau c,15756231,965,53,CHEOPS,https://doi.org/10.1093/mnras/stag1277 Table 2
+V1298 Tau d,15756231,2160,55,CHEOPS,https://doi.org/10.1093/mnras/stag1277 Table 2
