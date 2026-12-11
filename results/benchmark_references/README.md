@@ -1,6 +1,6 @@
 # Published transit timing inventory
 
-Inventory completed 2026-12-11 at revision `7a68628-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
+Inventory completed 2026-12-11 at revision `8b1e257-dirty`. Processed all 550 planned planets, with 0 failed and 0 pending lookups in this catalog run. Literature coverage remains incomplete.
 
 The inputs are the [frozen archive-flagged planets](../benchmarks.csv) and the [resolved Agol planets](../agol2025_planets.csv). Membership is counted by planet.
 
@@ -33,7 +33,7 @@ Two K2 targets have published detections with timing residuals plotted against t
 
 The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.
 
-The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list published and survey times, their differences, and the observing instruments. The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) reports detection rates and links to the fits and figures.
+The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list published and survey times, their differences, and the observing instruments. The within_half_duration flag compares the absolute timing difference with half the catalog transit duration. A blank flag means the comparison could not be evaluated. The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) reports detection rates and links to the fits and figures.
 
 For TOI-125 b and c, the quarter-period matching window pairs 13 and 8 survey timings with the same orbital cycle in [Naponiello et al. Table A.1](https://arxiv.org/pdf/2612.02068#page=12). Only 11 and 6, respectively, fall within half the catalog transit duration of the designated planet. Two sector 68 survey times labeled b fall 5.2 and 7.6 minutes before published transits of c and d. The sector 69 survey time labeled c falls 1.0 minute after a published transit of d. The remaining discrepant sector 95 timing falls 1.41 days from the nearest tabulated event of any of the four planets. The [per-epoch differences](local_published_agol_comparison.csv) retain the survey labels so these discrepancies remain visible.
 

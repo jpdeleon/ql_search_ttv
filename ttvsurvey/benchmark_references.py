@@ -34,6 +34,10 @@ def compare_local_tables(table, out):
     pairs = pair_cycles(epochs[["planet","epoch","sector","tc_bjd","tc_err","author"]],
                         comparable, planets.set_index("planet_id").period)
     pairs["diff_err_min"] = 1440 * np.hypot(pairs.tc_err, pairs.published_err_days)
+    duration = pairs.planet.map(planets.set_index("planet_id").duration_h)
+    pairs["catalog_half_duration_min"] = (30 * duration).where(np.isfinite(duration) & duration.gt(0))
+    pairs["within_half_duration"] = pairs.diff_min.abs().le(pairs.catalog_half_duration_min).astype("boolean")
+    pairs.loc[pairs.catalog_half_duration_min.isna() | pairs.diff_min.isna(), "within_half_duration"] = pd.NA
     pairs.to_csv(out / "local_published_agol_comparison.csv", index=False)
     table["published_table_rows"] = table.planet.map(published.groupby("planet").size()).fillna(0).astype(int)
     table["agol_pairs_with_local_tables"] = table.planet.map(pairs.groupby("planet").size()).fillna(0).astype(int)
@@ -118,6 +122,8 @@ def write_report(out, table):
                   "The [snapshot metadata](summary.json) records their source and checksum.", "",
                   "The [Agol same-cycle comparisons](local_published_agol_comparison.csv) list "
                   "published and survey times, their differences, and the observing instruments. "
+                  "The within_half_duration flag compares the absolute timing difference with half the catalog "
+                  "transit duration. A blank flag means the comparison could not be evaluated. "
                   "The [Quicklook benchmark](../../benchmarks/agol_quicklook_post112/rerun_comparison.md) "
                   "reports detection rates and links to the fits and figures.", "",
                   'For TOI-125 b and c, the quarter-period matching window pairs 13 and 8 survey timings '
