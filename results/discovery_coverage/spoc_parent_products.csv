@@ -1,0 +1,3 @@
+tic_id,sector,product,planned_tic,gaia_dr3_id,association,source
+69883377,39,tess2021146024351-s0039-0000000069883377-0210-s_lc.fits,1247277024,5996941824729995392,archive_parent,https://archive.stsci.edu/missions/tess/catalogs/targetinfo/tess_sector_39_drn56_artdupnolc_v01.txt
+301300706,39,tess2021146024351-s0039-0000000301300706-0210-s_lc.fits,1310815606,5814281332380506240,archive_parent,https://archive.stsci.edu/missions/tess/catalogs/targetinfo/tess_sector_39_drn56_artdupnolc_v01.txt
