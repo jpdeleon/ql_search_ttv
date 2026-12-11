@@ -1,8 +1,8 @@
 period,depth,amplitude_min,planned,pending,failed,successful,period_exact,period_alias,blind_period_recovered,blind_and_raw_at_true_period,blind_and_vetted_at_true_period,raw_assessed,raw_detected,vetted,vetted_at_true_period,successful_hosts,flagged_hosts,fully_assessed_hosts,flagged_fully_assessed_hosts,fully_assessed_host_flag_fraction,fully_assessed_host_flag_upper95,fully_assessed_hosts_vetted_at_true_period,fully_assessed_host_true_period_upper95,blind_and_vetted_at_true_period_fraction,vetted_fraction,vetted_upper95_binomial
 3.0,0.001,0.0,80,0,0,80,17,2,17,4,0,80,23,4,0,40,2,40,2,0.05,0.14915196127321298,0,0.07215752450551455,0.0,0.05,0.11077195194253932
 3.0,0.001,10.0,40,0,0,40,8,1,8,2,0,40,11,2,0,40,2,40,2,0.05,0.14915196127321298,0,0.07215752450551455,0.0,0.05,0.14915196127321298
-3.0,0.001,30.0,40,1,0,39,8,1,8,4,1,39,15,3,1,39,3,39,3,0.07692307692307693,0.1869795051004589,1,0.1159521487579241,0.02564102564102564,0.07692307692307693,0.1869795051004589
-3.0,0.003,0.0,80,75,0,5,0,0,0,0,0,5,1,1,0,5,1,0,0,,,0,,0.0,0.2,0.6574083180011386
+3.0,0.001,30.0,40,0,0,40,8,1,8,4,1,40,15,3,1,40,3,40,3,0.075,0.18258685001590122,1,0.11318836094473754,0.025,0.075,0.18258685001590122
+3.0,0.003,0.0,80,73,0,7,2,0,2,0,0,7,1,1,0,7,1,0,0,,,0,,0.0,0.14285714285714285,0.5207029735913071
 3.0,0.003,10.0,40,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,0,,,,
 3.0,0.003,30.0,40,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,0,,,,
 3.0,0.01,0.0,80,80,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,,,0,,,,

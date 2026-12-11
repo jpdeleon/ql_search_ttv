@@ -176,7 +176,7 @@ diagram and O−C panel for each method under `benchmarks/agol_quicklook/TOI-113
 - Rows with no injected TTV are false alarms. They are far more frequent than the p < 0.001 cut implies.
 - The discovery sample ran 94 timing tests (67 planet-level, 27 visit-level), so about 3 passes are expected by chance (`results/trial_accounting.json`).
 
-The native Quicklook calibration uses the same 40 hosts and seeded draws. For 3-day, 1,000 ppm transits with a 10-minute timing semi-amplitude, it recovered the injected orbit on 8/40 hosts and the timing variation on 0/40. The historical workflow recovered 10/40 orbits and 1/40 timing variations. The native run is ongoing across the remaining conditions. [Calibration checkpoint and per-trial measurements](results/stitched_calibration/README.md)
+The native Quicklook calibration uses the same 40 hosts and seeded draws. For 3-day, 1,000 ppm transits with a 10-minute timing semi-amplitude, it recovered the injected orbit on 8/40 hosts and the timing variation on 0/40. The historical workflow recovered 10/40 orbits and 1/40 timing variations. For 30-minute timing variations at the same period and depth, native Quicklook recovered 8/40 orbits and 1/40 TTVs. The historical workflow recovered 9/40 orbits and 2/40 TTVs. On the 80 constant-period draws, the two workflows produced 0/80 and 1/80 vetted timing signals at the injected orbit, respectively. The native run is ongoing across the remaining depths and periods. [Calibration checkpoint and per-trial measurements](results/stitched_calibration/README.md)
 
 ### Blend checks
 
