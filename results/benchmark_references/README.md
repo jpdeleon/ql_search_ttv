@@ -27,6 +27,8 @@ For TOI-6695 b, Eberhardt labels the transits in TESS sectors 8, 34 and 61 at 24
 
 TOI-2076 e is the innermost planet, on a 3.02-day orbit. Barber et al. attempted to fit its individual transit times, but the shallow transits frequently gave unconverged fits and the TTV amplitude remained unconstrained. The inventory has timing references for b, c and d. [Barber et al., §5.1](https://ui.adsabs.harvard.edu/abs/2025AJ....170...32B) · [Released data](https://cdsarc.cds.unistra.fr/viz-bin/ReadMe/J/AJ/170/32)
 
+Two K2 targets have published detections with timing residuals plotted against transit number. K2-184 b is EPIC 211594205.01, on a 16.98-day orbit. The K2-OjOS data availability statement directs readers to the corresponding author. K2-342 b is EPIC 212058012.01, on an 11.56-day orbit. The individual midpoints and their errors remain unverified for both targets. [K2-184 b analysis](https://arxiv.org/pdf/2109.03346#page=18) · [K2-342 b analysis](https://doi.org/10.1093/mnras/stab2305)
+
 ## Measurements and reproduction
 
 The [planet table](planets.csv) lists timing counts by source and paths to the [individual published tables](../../data/published/). A planet counts once if it has a published table or a matching catalog timing. The separate [Exoplanet Watch observations](archive_observations.csv) include contributed fits. The [snapshot metadata](summary.json) records their source and checksum.
