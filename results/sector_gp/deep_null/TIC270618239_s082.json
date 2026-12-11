@@ -3,11 +3,11 @@
   "sector": 82,
   "family_size": 8333,
   "planned": 199992,
-  "attempted": 2370,
-  "usable": 2369,
+  "attempted": 4670,
+  "usable": 4668,
   "exceedances": 0,
   "observed_statistic": 1.2253740835683704e-05,
   "status": "running",
   "reproduced_original": true,
-  "best_possible_final_adjusted_p": 0.041666666666666664
+  "best_possible_final_adjusted_p": 0.04166687500937542
 }

@@ -100,6 +100,39 @@ def evaluate(row, draw_limit=None, *, verify_archive=False):
     return state
 
 
+def audit_phase_sampling():
+    """Replay the phase draws through the saved report checkpoint without fitting transits."""
+    summary = pd.read_csv(OUT / "summary.csv", dtype={"tic_id": str})
+    rows = []
+    for row in summary.dropna(subset=["attempted"]).sort_values(["tic_id", "sector"]).itertuples():
+        folder = original.RUNS / f"TIC{row.tic_id}" / f"s{row.sector:03}"
+        product, = folder.glob("*_tls.h5")
+        data = h5io.load(str(product))
+        duration = float(np.median(data["ttv_durations"]))
+        period = float(data["period"])
+        delta = data["ttv_delta"]
+        gap = delta + duration / 2
+        exclusion = gap + delta + duration
+        width = 1 - 2 * exclusion / period
+        planned, attempted = int(row.planned), int(row.attempted)
+        draws = injection_phases(planned, period, exclusion, np.random.default_rng(NULL_SEED))
+        prefix = injection_phases(attempted, period, exclusion, np.random.default_rng(NULL_SEED))
+        if len(draws) != planned or not 0 < attempted <= planned:
+            raise ValueError(f"Invalid phase sample for TIC {row.tic_id}")
+        offsets = (prefix - exclusion / period) / width
+        counts, _ = np.histogram(offsets, bins=np.linspace(0, 1, 11))
+        rows.append(dict(tic_id=row.tic_id, sector=row.sector, attempted=attempted, planned=planned,
+                         eligible_orbital_phase_fraction=width, exclusion_each_side_days=exclusion,
+                         all_planned_offsets_distinct=len(np.unique(draws)) == planned,
+                         checkpoint_matches_full_prefix=np.array_equal(prefix, draws[:attempted]),
+                         min_draws_per_eligible_phase_decile=counts.min(),
+                         max_draws_per_eligible_phase_decile=counts.max(),
+                         largest_gap_fraction_of_eligible_range=np.diff(np.r_[0, np.sort(offsets), 1]).max(),
+                         period_days=period, exposure_seconds=data["exptime"],
+                         eligible_offset_span_seconds=width * period * 86400))
+    pd.DataFrame(rows).to_csv(OUT / "phase_sampling_audit.csv", index=False)
+
+
 def summarize(table):
     all_survivors = table[table.screen.eq("passes_screen")]
     states = [json.loads(p.read_text()) for p in OUT.glob("TIC*_s*.json")]
@@ -136,7 +169,8 @@ def summarize(table):
                       "86.4 seconds (0.130% of the orbit), shorter than a 120-second exposure. "
                       "More draws refine the conditional probability within that interval. "
                       "Phases outside it remain untested. [Sampling audit for all ten sectors]"
-                      "(phase_sampling_audit.csv)"])
+                      "(phase_sampling_audit.csv). Reproduce the table from the saved summary with "
+                      "the same command below using `--phase-audit`."])
     lines.extend(["", "[Original screen](../empirical_vetted.csv) · [Detailed counts and final "
                   "p-value bounds](summary.csv) · [Original injection replay](archive_replay.csv)", "",
                   f"Quicklook revision `{original.QUICKLOOK_NULL_REVISION}`. Refresh the checkpoint with "
@@ -152,6 +186,7 @@ if __name__ == "__main__":
     parser.add_argument("--tic")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--report-only", action="store_true", help="Summarize saved checkpoints without evaluating any draws")
+    mode.add_argument("--phase-audit", action="store_true", help="Audit the saved summary using the pinned phase sampler")
     mode.add_argument("--verify-archive", action="store_true", help="Replay only the original injections without changing deep-null checkpoints")
     mode.add_argument("--draw-limit", type=int, help="Checkpoint after this many cumulative draws per survivor")
     args = parser.parse_args()
@@ -169,6 +204,8 @@ if __name__ == "__main__":
         parser.error("No matching individual-screen survivor")
     if args.report_only:
         summarize(table)
+    elif args.phase_audit:
+        audit_phase_sampling()
     elif args.verify_archive:
         audit = pd.DataFrame(evaluate(row, verify_archive=True) for row in survivors.itertuples())
         name = f"archive_replay_TIC{args.tic}.csv" if args.tic else "archive_replay.csv"
