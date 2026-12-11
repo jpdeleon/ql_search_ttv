@@ -484,13 +484,17 @@ def control_report():
                 row = {"status": "pending"}
         rows.append(dict(control_tic_id=tic, status=row["status"], reason=reason,
                          figures=" ".join(f"TIC{tic}/{name}" for name in figures) if row["status"] == "ok" else "",
-                         found_period=row.get("found_period"),
+                         found_period=row.get("found_period"), timing_period=row.get("timing_period"),
                          raw=row.get("raw_detected"), vetted=row.get("vetted"), n_timed=row.get("n_timed")))
     hosts = pd.DataFrame(rows)
     planets = pairs[["benchmark","control","control_tic_id","control_pl_orbper"]].merge(
         hosts,on="control_tic_id",validate="many_to_one")
     planets["period_class"] = [classify_period(r.found_period,r.control_pl_orbper) if r.status=="ok"
                                else "" for r in planets.itertuples()]
+    planets["timing_period_class"] = [
+        classify_period(r.timing_period, r.control_pl_orbper)
+        if r.status == "ok" and pd.notna(r.timing_period) and r.n_timed > 0 else ""
+        for r in planets.itertuples()]
     orbit_path = CONTROL_OUTPUT / "catalog_orbits.csv"
     if orbit_path.is_file():
         orbits = pd.read_csv(orbit_path, dtype={"tic_id": str})
@@ -507,6 +511,8 @@ def control_report():
                   failed_hosts=int(hosts.status.eq("failed").sum()), pending_hosts=int(hosts.status.eq("pending").sum()),
                   timed_hosts=int(hosts.n_timed.fillna(0).gt(0).sum()), raw_ttv_hosts=int(hosts.raw.eq(True).sum()),
                   vetted_ttv_hosts=int(hosts.vetted.eq(True).sum()),
+                  timed_at_catalog_period=int(planets.timing_period_class.eq("P").sum()),
+                  vetted_at_catalog_period=int((planets.timing_period_class.eq("P") & planets.vetted.eq(True)).sum()),
                   planets_at_catalog_period=int(planets.period_class.eq("P").sum()),
                   planets_at_period_alias=int(planets.period_class.str.startswith("alias ").sum()))
     available = int(hosts.status.isin(["ok", "failed"]).sum())
@@ -536,6 +542,9 @@ def control_report():
              "[Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) "
              "· [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)", "",
              "Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch controls-report`.", ""]
+    if counts["timed_at_catalog_period"]:
+        lines.extend([f"Of {counts['timed_at_catalog_period']} completed planet rows with events timed "
+                      f"at the designated orbit, {counts['vetted_at_catalog_period']} passed final TTV vetting.", ""])
     if orbit_path.is_file() and processed_planets:
         other_only = planets.period_class.ne("P") & planets.other_catalog_period_matches.ne("")
         lines.extend([f"On {int(other_only.sum())}/{processed_planets} completed planet rows, the blind peak "
