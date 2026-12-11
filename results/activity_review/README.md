@@ -11,6 +11,10 @@ Replaying the original vetting decisions reproduced all 86. With activity flags 
 
 The replay uses the [original timing decisions](../discovery_timing.csv), [measured epochs](../discovery_epochs.csv), and cached photometry for the original reduction. Run it with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.activity_review`.
 
+## CTOI-238611475.01
+
+The 28 timed dips span depths of 2.64–8.00%. The median depth was 5.47% across 13 events in sector 61 and 5.65% across 15 in sector 62. One event in each sector has a possible spot-crossing flag. The difference-image check returned a median offset of 45.5 arcseconds across two sectors (2.17 TESS pixels). The archived offset is a scalar separation and gives no sky direction to identify the dimming source. The original inspection recorded variable V-shaped dips and rejected a planetary interpretation. The independent review remains open. [Per-event measurements](CTOI-238611475.01_epochs.csv) · [Transit panels](../figures/CTOI-238611475.01_transits.pdf) · [Centroid measurements](../blend_checks.csv) · [Original inspection](../../data/inspection_log.csv)
+
 ## Which star hosts the TOI-6705.01 transit?
 
 The eleven SPOC aperture measurements have median depths of 0.290% in sector 38 (three events), 0.309% in sector 65 (three), 0.355% in sector 99 (two), and 0.257% in sector 101 (three). The event counts are small and these depths have no quoted uncertainties. Sector-to-sector differences alone cannot identify the host. [Per-event depths and aperture crowding](TOI-6705.01_aperture_dilution.csv)
