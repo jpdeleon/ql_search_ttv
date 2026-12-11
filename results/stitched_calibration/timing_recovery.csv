@@ -64,6 +64,7 @@ tic_id,trial_index,period,depth,amplitude_min,recovery_stage,low_snr,blind_sde,i
 238235254,1,3.0,0.001,0.0,different orbital period,,9.029403160772926,,,,False,mismatch,47,,,,,,True,,,True
 238235254,2,3.0,0.001,10.0,different orbital period,False,8.925202849641655,,,,False,mismatch,47,0.0,,,,,True,False,2.456119024736494,True
 238235254,3,3.0,0.001,30.0,different orbital period,False,8.612345903906597,,,,False,mismatch,48,3.0,20.89106166145939,3.1115420976154056,,,True,False,2.456119024736494,True
+238235254,4,3.0,0.003,0.0,different orbital period,False,8.928320249481711,6.06236164258295,2.9710908655635166,835.0,False,mismatch,52,1.0,39.60051257323357,,,,True,False,2.456119024736494,True
 238611475,0,3.0,0.001,0.0,different orbital period,,13.604410546875368,,,,False,mismatch,18,,,,,,True,,,False
 238611475,1,3.0,0.001,0.0,different orbital period,,13.658749559634186,,,,False,mismatch,18,,,,,,True,,,False
 238611475,2,3.0,0.001,10.0,different orbital period,False,13.650386950253386,,,,False,mismatch,18,1.0,24.54882732447004,,,,True,True,0.94701763002476,False

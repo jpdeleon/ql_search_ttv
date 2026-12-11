@@ -294,6 +294,48 @@ def compare_historical_trials(folder, plan, timing_rows, blind_path, timing_path
     tmp.replace(path)
 
 
+def refresh_competing_periods(folder, plan):
+    """Compare the fixed shallow-injection sample with its masked, uninjected fits."""
+    path = folder / "shallow_competing_periods.csv"
+    table = pd.read_csv(path, dtype={"tic_id": str}, float_precision="round_trip")
+    periods = ["constant_draw0_period_days", "constant_draw1_period_days",
+               "ttv10_period_days", "ttv30_period_days"]
+    mask_counts = plan.set_index(["tic_id", "trial_index"]).masked_cadences
+    checked, matched, failed = 0, 0, 0
+    table["uninjected_period_days"] = float("nan")
+    table["all_five_within_1pct"] = pd.Series(pd.NA, index=table.index, dtype="boolean")
+    for i, row in table.iterrows():
+        host = folder / ("TIC" + row.tic_id)
+        baseline = host / "no_injection" / "blind.json"
+        if not baseline.exists():
+            continue
+        result = json.loads(baseline.read_text())
+        if result["status"] != "ok":
+            failed += 1
+            continue
+        keys = ["tic_id", "products", "sectors", "quicklook_revision", "quicklook_args"]
+        peaks = [result["found_period"]]
+        for trial, column in enumerate(periods):
+            injected = json.loads((host / f"trial_{trial:02}.json").read_text())
+            masked = injected.get("masked_cadences", mask_counts.loc[(row.tic_id, trial)])
+            if (result["masked_cadences"] != masked or result["injection"] is not None or any(result[k] != injected[k] for k in keys)
+                    or abs(injected["found_period"] - row[column]) > 1e-9):
+                raise ValueError(f"Unmatched baseline or injected period for TIC {row.tic_id}, trial {trial}")
+            peaks.append(injected["found_period"])
+        agrees = max(peaks) / min(peaks) <= 1.01
+        table.loc[i, "uninjected_period_days"] = peaks[0]
+        table.loc[i, "all_five_within_1pct"] = agrees
+        checked += 1
+        matched += int(agrees)
+    tmp = path.with_suffix(".tmp")
+    table.to_csv(tmp, index=False)
+    tmp.replace(path)
+    return (f"Uninjected fits completed for {checked}/{len(table)} hosts that missed both variable-timing "
+            f"injections. {failed} failed and {len(table) - checked - failed} are pending. On {matched}/{checked} "
+            "completed hosts the pre-injection peak and all four injected peaks span at most 1% in period. "
+            "[Per-host periods](shallow_competing_periods.csv)")
+
+
 def write_calibration_summary(folder, plan, sde_min):
     """Write a checkpoint from the same per-trial decisions used by the recovery tables."""
     done = int(plan.successful.sum())
@@ -364,6 +406,8 @@ def write_calibration_summary(folder, plan, sde_min):
     if (folder / "shallow_injection_losses.md").exists():
         lines.extend(["", "[Where the 3-day, 1,000 ppm TTV injections were lost]"
                       "(shallow_injection_losses.md) compares both timing amplitudes on the same 40 hosts."])
+    if (folder / "shallow_competing_periods.csv").exists():
+        lines.extend(["", refresh_competing_periods(folder, plan)])
     if (folder / "rotation_replay_3d_1000ppm_10min.csv").exists():
         lines.extend(["", "For the two raw detections rejected by the rotation veto in the first "
                       "39 completed 3-day, 1,000 ppm, 10-minute draws, the "
