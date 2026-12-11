@@ -1,0 +1,78 @@
+{
+  "planet_id": "TOI-1136 b",
+  "method": "biweight",
+  "status": "ok",
+  "args": [
+    "run",
+    "--name",
+    "TIC142276270",
+    "--pipeline",
+    "SPOC",
+    "--sector",
+    "all",
+    "--exptime",
+    "1800",
+    "--cores",
+    "1",
+    "--flatten-method",
+    "biweight",
+    "--edge-cutoff",
+    "0",
+    "--window-length",
+    "1",
+    "--period-limits",
+    "4.089246",
+    "4.2561539999999995",
+    "--custom-ephem",
+    "1684.7000000001863",
+    "0.001",
+    "4.1727",
+    "0.00001",
+    "0.08625",
+    "0.008624999999999999",
+    "--ttv-search",
+    "--ttv-window",
+    "8",
+    "--ttv-null",
+    "20",
+    "--save"
+  ],
+  "n_native": 120055,
+  "n_input": 8088,
+  "epochs": [
+    {
+      "tc_bjd": 2458713.7433799533,
+      "tc_err": 0.009121236199366896,
+      "epoch": 7
+    },
+    {
+      "tc_bjd": 2459615.0208868585,
+      "tc_err": 0.018530614732026045,
+      "epoch": 223
+    },
+    {
+      "tc_bjd": 2459627.540735615,
+      "tc_err": 0.011767050755476316,
+      "epoch": 226
+    },
+    {
+      "tc_bjd": 2460341.0297061657,
+      "tc_err": 0.00791503740582161,
+      "epoch": 397
+    }
+  ],
+  "n_timed": 4,
+  "n_visits": 0,
+  "prot_days": 8.726080452837273,
+  "p": 0.5384526723347127,
+  "robust_p": 0.5639899251842567,
+  "median_snr": 5.243776717831585,
+  "fitted_period": 4.172528657687521,
+  "visit_p": null,
+  "raw": false,
+  "vetted": false,
+  "null_fap": null,
+  "planet_route": false,
+  "visit_route": false,
+  "benchmark_pass": false
+}
