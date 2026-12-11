@@ -457,6 +457,13 @@ def control_report():
              "[Matched catalog](../../results/observed_controls/controls.csv) · [Sector products](spoc_products.csv) "
              "· [Planet outcomes, figures and errors](per_planet.csv) · [Counts](summary.json)", "",
              "Refresh with `scripts/limits.sh 1 .venv/bin/python -m ttvsurvey.stitched_batch controls-report`.", ""]
+    single = hosts[hosts.control_tic_id.isin(product_lists[product_lists.str.len().eq(1)].index)]
+    if len(single):
+        planets_single = planets[planets.control_tic_id.isin(single.control_tic_id) & planets.status.eq("ok")]
+        lines.extend([f"The single-sector subset has {single.status.eq('ok').sum()}/{len(single)} completed hosts. "
+                      f"{planets_single.period_class.eq('P').sum()}/{len(planets_single)} completed planet rows "
+                      "match the catalog period." if len(planets_single) else
+                      f"The single-sector subset has 0/{len(single)} completed hosts.", ""])
     if completed:
         lines.extend(["### Completed host fits", "", "| TIC | Timed transits | Figures |", "| --- | ---: | --- |"])
         for host in hosts.loc[hosts.status.eq("ok")].itertuples():

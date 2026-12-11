@@ -1,0 +1,17 @@
+{
+  "reference": "https://doi.org/10.3847/1538-4365/ae7a34",
+  "sha256": {
+    "table4.txt": "0f8a3e1947163a4ce544e5f27c22ea4dd7ed44f94b69817d3df70d7299693849",
+    "table5.txt": "5fa42c21b1ce703c1a045e588960749714c041e26ad7a7f611986143983087c3"
+  },
+  "sectors": [
+    1,
+    69
+  ],
+  "published_hosts": 20,
+  "timing_rows": 357,
+  "individual": 322,
+  "paired_epochs": 30,
+  "benchmark_planets": 12,
+  "paired_planets": 6
+}

@@ -141,17 +141,34 @@ INDEX_COLUMNS = (
 )
 
 
-def benchmark_hosts() -> set[str]:
-    """All resolved recovery and control hosts, including held-out systems."""
+def recovery_hosts() -> set[str]:
+    """Resolved literature and recovery hosts across the frozen reference samples."""
     # Four Agol systems have no transiting-planet row but do have host IDs.
     # NASA Archive alias lookup: GJ 876, KOI-120, KOI-1822. SIMBAD: CVSO 30
     # (PTFO 8-8695). PSR B1257+12 has no TIC in the archive alias record.
     hosts = {sgn.TOI580_TIC, "188580272", "27187870", "170236331", "264461976"}
-    for name in ("benchmarks", "controls", "agol2025_planets"):
+    published = pd.read_csv(sg.ROOT / "data/published/nabbie2026_ttv_hosts.csv", dtype=str)
+    hosts.update(published.tic_id.dropna().map(clean_tic))
+    for name in ("benchmarks", "agol2025_planets"):
         ids = pd.read_csv(RESULTS_DIR / f"{name}.csv", usecols=["tic_id"], dtype=str)
         hosts.update(ids.tic_id.dropna().map(clean_tic))
     gallery = pd.read_csv(RESULTS_DIR / "recovery_gallery.csv", usecols=["product"])
     hosts.update(gallery["product"].str.extract(r"^TIC(\d+)_", expand=False).dropna())
+    return hosts - {""}
+
+
+def benchmark_hosts(include_ffi_controls=True) -> set[str]:
+    """Recovery hosts and every host selected as a control."""
+    hosts = recovery_hosts()
+    ids = pd.read_csv(RESULTS_DIR / "controls.csv", usecols=["tic_id"], dtype=str)
+    hosts.update(ids.tic_id.dropna().map(clean_tic))
+    observed = RESULTS_DIR / "observed_controls" / "controls.csv"
+    if observed.exists():
+        matched = pd.read_csv(observed, usecols=["control_tic_id"], dtype=str)
+        hosts.update(matched.control_tic_id.dropna().map(clean_tic))
+    ffi = RESULTS_DIR / "observed_controls" / "ffi_controls.csv"
+    if include_ffi_controls and ffi.exists():
+        hosts.update(pd.read_csv(ffi, usecols=["control_tic_id"], dtype=str).control_tic_id.dropna().map(clean_tic))
     return hosts - {""}
 
 
